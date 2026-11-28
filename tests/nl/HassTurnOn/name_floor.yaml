@@ -14,6 +14,7 @@ entities:
     domain: "valve"
 floors:
   - name: "Eerste Verdieping"
+  - name: "Beneden"
 
 tests:
   # lights / on-able
@@ -27,6 +28,16 @@ tests:
       floor: "Eerste Verdieping"
     response: "Aangezet"
 
+  - sentences:
+      - "Doe de bovenlamp beneden aan"
+      - "Zet beneden de bovenlamp aan"
+      - "schakel de bovenlamp beneden in"
+      - "de bovenlamp beneden aanzetten"
+    slots:
+      name: "Bovenlamp"
+      floor: "Beneden"
+    response: "Aangezet"
+
   # covers
   - sentences:
       - "Open het gordijn links op de eerste verdieping"
@@ -37,6 +48,15 @@ tests:
       floor: "Eerste Verdieping"
     response: "Geopend"
 
+  - sentences:
+      - "Open het gordijn links beneden"
+      - "Doe het gordijn links beneden open"
+      - "het gordijn links beneden optrekken"
+    slots:
+      name: "Gordijn Links"
+      floor: "Beneden"
+    response: "Geopend"
+
   # valves
   - sentences:
       - "open de hoofdkraan op de eerste verdieping"
@@ -44,4 +64,12 @@ tests:
     slots:
       name: "Hoofdkraan"
       floor: "Eerste Verdieping"
+    response: "Geopend"
+
+  - sentences:
+      - "open de hoofdkraan beneden"
+      - "draai de hoofdkraan beneden open"
+    slots:
+      name: "Hoofdkraan"
+      floor: "Beneden"
     response: "Geopend"

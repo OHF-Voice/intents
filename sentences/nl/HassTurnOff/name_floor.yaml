@@ -7,29 +7,37 @@
 
 language: "nl"
 data:
-  # off-able domains (light, switch, fan, media_player, input_boolean)
+  # on-able domains (light, switch, fan, media_player, input_boolean)
   - sentences:
-      - "[<change>] [de|het] {name} [in|op|van|bij] [de|het] {floor} [<to>] uit"
-      - "[<change>] [in|op|van|bij] [de|het] {floor} [de|het] {name} [<to>] uit"
-      - "[de|het] {name} [in|op|van|bij] [de|het] {floor} (uit[ ](zetten|doen)|uit[ ]schakelen|doen)"
+      - "[<on_off_verb>] [de|het] {name} <on_floor> uit"
+      - "[<on_off_verb>] [de|het] {name} {floor} uit"
+      - "[<on_off_verb>] <on_floor_first> [de|het] {name} uit"
+      - "[<on_off_verb>] {floor} [de|het] {name} uit"
+      - "[de|het] {name} <on_floor> <off_infinitive>"
+      - "[de|het] {name} {floor} <off_infinitive>"
     example: "doe de bovenlamp op de eerste verdieping uit"
     name_domains: "default"
     response: "default"
 
   # covers
   - sentences:
-      - "sluit [de|het] {name} [in|op|van|bij] [de|het] {floor}"
-      - "[de|het] {name} [in|op|van|bij] [de|het] {floor} (sluiten|dicht doen)"
-      - "[<change>] [de|het] {name} [in|op|van|bij] [de|het] {floor} <closed>"
-    example: "sluit de schuifdeur op de eerste verdieping"
+      - "sluit [de|het] {name} <cover_on_floor>"
+      - "sluit [de|het] {name} {floor}"
+      - "[<cover_change>] [de|het] {name} <cover_on_floor> <cover_closed_particle>"
+      - "[<cover_change>] [de|het] {name} {floor} <cover_closed_particle>"
+      - "[de|het] {name} <cover_on_floor> <cover_closed_infinitive>"
+      - "[de|het] {name} {floor} <cover_closed_infinitive>"
+    example: "sluit het gordijn links op de eerste verdieping"
     name_domains:
       - "cover"
     response: "cover"
 
   # valves
   - sentences:
-      - "sluit [de|het] {name} [in|op|van|bij] [de|het] {floor}"
-      - "[draai|doe|zet] [de|het] {name} [in|op|van|bij] [de|het] {floor} dicht"
+      - "sluit [de|het] {name} <on_floor>"
+      - "sluit [de|het] {name} {floor}"
+      - "[draai|doe|zet] [de|het] {name} <on_floor> dicht"
+      - "[draai|doe|zet] [de|het] {name} {floor} dicht"
     example: "sluit de hoofdkraan op de eerste verdieping"
     name_domains:
       - "valve"
