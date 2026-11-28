@@ -73,3 +73,71 @@ tests:
       name: "Hoofdkraan"
       floor: "Beneden"
     response: "Geopend"
+
+  # lights: floor first
+  - sentences:
+      - "op de eerste verdieping de bovenlamp aanzetten"
+      - "Schakel op de eerste verdieping de bovenlamp in"
+    slots:
+      name: "Bovenlamp"
+      floor: "Eerste Verdieping"
+    response: "Aangezet"
+
+  # lights: floor first, adverb
+  - sentences:
+      - "beneden de bovenlamp aanzetten"
+      - "Schakel beneden de bovenlamp in"
+    slots:
+      name: "Bovenlamp"
+      floor: "Beneden"
+    response: "Aangezet"
+
+  # covers: trek/haal, floor first
+  - sentences:
+      - "Trek het gordijn links op de eerste verdieping open"
+      - "Haal het gordijn links op de eerste verdieping op"
+      - "Open op de eerste verdieping het gordijn links"
+      - "Doe op de eerste verdieping het gordijn links open"
+      - "Trek op de eerste verdieping het gordijn links open"
+      - "Haal op de eerste verdieping het gordijn links omhoog"
+      - "op de eerste verdieping het gordijn links openen"
+    slots:
+      name: "Gordijn Links"
+      floor: "Eerste Verdieping"
+    response: "Geopend"
+
+  # covers: floor as adverb
+  - sentences:
+      - "Trek het gordijn links beneden open"
+      - "Haal het gordijn links beneden op"
+      - "Open beneden het gordijn links"
+      - "Doe beneden het gordijn links open"
+      - "Trek beneden het gordijn links op"
+      - "Haal beneden het gordijn links op"
+      - "beneden het gordijn links openen"
+    slots:
+      name: "Gordijn Links"
+      floor: "Beneden"
+    response: "Geopend"
+
+  # valves: infinitive, floor first
+  - sentences:
+      - "de hoofdkraan op de eerste verdieping opendraaien"
+      - "Open op de eerste verdieping de hoofdkraan"
+      - "Draai op de eerste verdieping de hoofdkraan open"
+      - "op de eerste verdieping de hoofdkraan openen"
+    slots:
+      name: "Hoofdkraan"
+      floor: "Eerste Verdieping"
+    response: "Geopend"
+
+  # valves: floor as adverb
+  - sentences:
+      - "de hoofdkraan beneden opendraaien"
+      - "Open beneden de hoofdkraan"
+      - "Draai beneden de hoofdkraan open"
+      - "beneden de hoofdkraan openen"
+    slots:
+      name: "Hoofdkraan"
+      floor: "Beneden"
+    response: "Geopend"

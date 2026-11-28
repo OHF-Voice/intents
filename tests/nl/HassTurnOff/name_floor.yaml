@@ -71,3 +71,73 @@ tests:
       name: "Hoofdkraan"
       floor: "Beneden"
     response: "Gesloten"
+
+  # lights: floor first
+  - sentences:
+      - "op de eerste verdieping de bovenlamp uitzetten"
+    slots:
+      name: "Bovenlamp"
+      floor: "Eerste Verdieping"
+    response: "Uitgezet"
+
+  # lights: floor first, adverb
+  - sentences:
+      - "beneden de bovenlamp uitzetten"
+    slots:
+      name: "Bovenlamp"
+      floor: "Beneden"
+    response: "Uitgezet"
+
+  # covers: trek/haal/laat, floor first
+  - sentences:
+      - "Trek het gordijn links op de eerste verdieping dicht"
+      - "Haal het gordijn links op de eerste verdieping neer"
+      - "Laat het gordijn links op de eerste verdieping zakken"
+      - "Sluit op de eerste verdieping het gordijn links"
+      - "Doe op de eerste verdieping het gordijn links dicht"
+      - "Trek op de eerste verdieping het gordijn links dicht"
+      - "Haal op de eerste verdieping het gordijn links neer"
+      - "Laat op de eerste verdieping het gordijn links omlaag"
+      - "op de eerste verdieping het gordijn links sluiten"
+    slots:
+      name: "Gordijn Links"
+      floor: "Eerste Verdieping"
+    response: "Gesloten"
+
+  # covers: floor as adverb
+  - sentences:
+      - "Trek het gordijn links beneden dicht"
+      - "Haal het gordijn links beneden neer"
+      - "Laat het gordijn links beneden zakken"
+      - "Sluit beneden het gordijn links"
+      - "Doe beneden het gordijn links dicht"
+      - "Trek beneden het gordijn links dicht"
+      - "Haal beneden het gordijn links neer"
+      - "Laat beneden het gordijn links zakken"
+      - "beneden het gordijn links sluiten"
+    slots:
+      name: "Gordijn Links"
+      floor: "Beneden"
+    response: "Gesloten"
+
+  # valves: infinitive, floor first
+  - sentences:
+      - "de hoofdkraan op de eerste verdieping dichtdraaien"
+      - "Sluit op de eerste verdieping de hoofdkraan"
+      - "Draai op de eerste verdieping de hoofdkraan dicht"
+      - "op de eerste verdieping de hoofdkraan sluiten"
+    slots:
+      name: "Hoofdkraan"
+      floor: "Eerste Verdieping"
+    response: "Gesloten"
+
+  # valves: floor as adverb
+  - sentences:
+      - "de hoofdkraan beneden dichtdraaien"
+      - "Sluit beneden de hoofdkraan"
+      - "Draai beneden de hoofdkraan dicht"
+      - "beneden de hoofdkraan sluiten"
+    slots:
+      name: "Hoofdkraan"
+      floor: "Beneden"
+    response: "Gesloten"
