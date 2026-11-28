@@ -7,31 +7,48 @@
 
 language: "nl"
 data:
-  # off-able domains (light, switch, fan, media_player, input_boolean)
+  # on-able domains (light, switch, fan, media_player, input_boolean)
   - sentences:
-      - "[<change>] [de|het] {name} [in|op|van|bij] [de|het] {area} [<to>] uit"
-      - "[<change>] [in|op|van|bij] [de|het] {area} [de|het] {name} [<to>] uit"
-      - "[de|het] {name} [in|op|van|bij] [de|het] {area} (uit[ ](zetten|doen)|uit[ ]schakelen|doen)"
-      - "[in|op|van|bij] [de|het] {area} [de|het] {name} (uit[ ](zetten|doen)|uit[ ]schakelen|doen)"
+      - "[<on_off_verb>] [de|het] {name} <in_area> uit"
+      - "[<on_off_verb>] <in_area_first> [de|het] {name} uit"
+      - "[de|het] {name} <in_area> <off_infinitive>"
+      - "<in_area_first> [de|het] {name} <off_infinitive>"
+      - "[<on_off_verb>] [de|het] {area} {name} uit"
+      - "[de|het] {area} {name} <off_infinitive>"
     example: "doe de bovenlamp in de keuken uit"
     name_domains: "default"
     response: "default"
 
   # covers
   - sentences:
-      - "sluit [de|het] {name} [in|op|van|bij] [de|het] {area}"
-      - "[de|het] {name} [in|op|van|bij] [de|het] {area} (sluiten|dicht doen)"
-      - "[<change>] [de|het] {name} [in|op|van|bij] [de|het] {area} <closed>"
-    example: "sluit de schuifdeur in de woonkamer"
+      - "sluit [de|het] {name} <cover_in_area>"
+      - "[<cover_change>] [de|het] {name} <cover_in_area> <cover_closed_particle>"
+      - "[de|het] {name} <cover_in_area> <cover_closed_infinitive>"
+      - "trek [de|het] {name} (dicht;<cover_in_area>)"
+      - "haal [de|het] {name} (neer;<cover_in_area>)"
+      - "laat [de|het] {name} ((zakken|neer|omlaag);<cover_in_area>)"
+      - "sluit <cover_in_area_first> [de|het] {name}"
+      - "[<cover_change>] <cover_in_area_first> [de|het] {name} <cover_closed_particle>"
+      - "trek <cover_in_area_first> [de|het] {name} dicht"
+      - "haal <cover_in_area_first> [de|het] {name} neer"
+      - "laat <cover_in_area_first> [de|het] {name} (zakken|neer|omlaag)"
+      - "<cover_in_area_first> [de|het] {name} <cover_closed_infinitive>"
+      - "sluit [de|het] {area} {name}"
+      - "[<cover_change>] [de|het] {area} {name} <cover_closed_particle>"
+      - "[de|het] {area} {name} <cover_closed_infinitive>"
+    example: "sluit het gordijn links in de woonkamer"
     name_domains:
       - "cover"
     response: "cover"
 
   # locks
   - sentences:
-      - "ontgrendel [de|het] {name} [in|op|van|bij] [de|het] {area}"
-      - "[de|het] {name} [in|op|van|bij] [de|het] {area} ontgrendelen"
-      - "[<change>] [de|het] {name} [in|op|van|bij] [de|het] {area} <unlocked>"
+      - "ontgrendel [de|het] {name} <in_area>"
+      - "[<unlock_verb>] [de|het] {name} <in_area> van [het] slot"
+      - "[de|het] {name} <in_area> <unlock_infinitive>"
+      - "ontgrendel <in_area_first> [de|het] {name}"
+      - "[<unlock_verb>] <in_area_first> [de|het] {name} van [het] slot"
+      - "<in_area_first> [de|het] {name} <unlock_infinitive>"
     example: "ontgrendel de voordeur in de hal"
     name_domains:
       - "lock"
@@ -39,8 +56,12 @@ data:
 
   # valves
   - sentences:
-      - "sluit [de|het] {name} [in|op|van|bij] [de|het] {area}"
-      - "[draai|doe|zet] [de|het] {name} [in|op|van|bij] [de|het] {area} dicht"
+      - "sluit [de|het] {name} <in_area>"
+      - "[draai|doe|zet] [de|het] {name} <in_area> dicht"
+      - "[de|het] {name} <in_area> (sluiten|dicht[ ](draaien|doen|zetten))"
+      - "sluit <in_area_first> [de|het] {name}"
+      - "[draai|doe|zet] <in_area_first> [de|het] {name} dicht"
+      - "<in_area_first> [de|het] {name} (sluiten|dicht[ ](draaien|doen|zetten))"
     example: "sluit de hoofdkraan in de keuken"
     name_domains:
       - "valve"

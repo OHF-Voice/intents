@@ -72,3 +72,43 @@ tests:
       name: "Hoofdkraan"
       area: "Keuken"
     response: "Gesloten"
+
+  # covers: trek/haal/laat, area first, compound
+  - sentences:
+      - "Trek het gordijn links in de woonkamer dicht"
+      - "Haal het gordijn links in de woonkamer neer"
+      - "Laat het gordijn links in de woonkamer zakken"
+      - "Sluit in de woonkamer het gordijn links"
+      - "Doe in de woonkamer het gordijn links dicht"
+      - "Trek in de woonkamer het gordijn links dicht"
+      - "Haal in de woonkamer het gordijn links neer"
+      - "Laat in de woonkamer het gordijn links zakken"
+      - "in de woonkamer het gordijn links sluiten"
+      - "Sluit de woonkamer gordijn links"
+      - "Doe de woonkamer gordijn links dicht"
+      - "de woonkamer gordijn links neerlaten"
+    slots:
+      name: "Gordijn Links"
+      area: "Woonkamer"
+    response: "Gesloten"
+
+  # locks: area first
+  - sentences:
+      - "Ontgrendel in de hal de voordeur"
+      - "Haal in de hal de voordeur van het slot"
+      - "in de hal de voordeur ontgrendelen"
+    slots:
+      name: "Voordeur"
+      area: "Hal"
+    response: "Ontgrendeld"
+
+  # valves: infinitive, area first
+  - sentences:
+      - "de hoofdkraan in de keuken dichtdraaien"
+      - "Sluit in de keuken de hoofdkraan"
+      - "Draai in de keuken de hoofdkraan dicht"
+      - "in de keuken de hoofdkraan sluiten"
+    slots:
+      name: "Hoofdkraan"
+      area: "Keuken"
+    response: "Gesloten"
