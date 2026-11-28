@@ -6,10 +6,11 @@
 
 language: "nl"
 data:
+  # lights
   - sentences:
-      - "[<change>] [<all>] <light> [<to>] uit in [het] (huis|hele huis)"
-      - "[<change>] [<all>] <light> in [het] (huis|hele huis) [<to>] uit"
-      - "[<all>] <light> in [het] (huis|hele huis) uit[ ](zetten|doen|schakelen)"
+      - "<on_off_verb> <the_lights> (<in_house> uit|uit <in_house>)"
+      - "(<the_lights>|<light_no_article>) (<in_house> uit|uit <in_house>)"
+      - "(<the_lights>|<light_no_article>) (<in_house> <off_infinitive>|<off_infinitive> <in_house>)"
     example: "doe alle lichten in het huis uit"
     inferred_domain: "light"
     response: "light_all"

@@ -16,3 +16,8 @@ expansion_rules:
   in_area_first: "(in|op) [de|het] {area}"
   on_floor: "(in|op|van) [de|het] {floor}"
   on_floor_first: "(in|op) [de|het] {floor}"
+  # TurnOn/TurnOff by domain: "overal" only together with an explicit "here"
+  # (doe hier overal het licht aan); without it, it means the whole house.
+  everywhere_here: (overal <here>|hier overal)
+  # The whole house, for HassTurnOff domain_all
+  in_house: (in huis|in het [hele] huis|in heel het huis|in de hele woning|overal [in huis])

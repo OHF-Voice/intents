@@ -6,21 +6,29 @@
 language: "nl"
 data:
   # lights
+  # "alle lichten" without "hier" is the whole house (domain_all)
   - sentences:
-      - "[<change>] [<here>] <light> [<to>] uit"
-      - "[<change>] [<all>] <light> [<to>] uit [<here>]"
-      - "[<all>] <light> [<to>] (uit[ ](zetten|doen|schakelen)) [<here>]"
-      - "[<here>] [<all>] <light> uit[ ](zetten|doen|schakelen)"
+      - "<on_off_verb> [<here>] <the_lights> uit"
+      - "<on_off_verb> <the_lights> uit <here>"
+      - "<on_off_verb> <everywhere_here> <the_light> uit"
+      - "[<here>] (<the_lights>|<light_no_article>) uit"
+      - "(<the_lights>|<light_no_article>) uit <here>"
+      - "[<here>] (<the_lights>|<light_no_article>) <off_infinitive>"
+      - "(<the_lights>|<light_no_article>) <off_infinitive> <here>"
     example: "doe de lichten uit"
     inferred_domain: "light"
     response: "lights_area"
 
   # fans
+  # "alle ventilatoren" without "hier" is the whole house (domain_all)
   - sentences:
-      - "[<change>] [<here>] <fan> [<to>] uit"
-      - "[<change>] [alle] <fan> [<to>] uit [<here>]"
-      - "[alle] <fan> (uit[ ](zetten|doen)|uitschakelen) [<here>]"
-      - "[<here>] [alle] <fan> (uit[ ](zetten|doen)|uitschakelen)"
+      - "<on_off_verb> [<here>] <the_fans> uit"
+      - "<on_off_verb> <the_fans> uit <here>"
+      - "<on_off_verb> <everywhere_here> <the_fan> uit"
+      - "[<here>] (<the_fans>|<fan_noun>) uit"
+      - "(<the_fans>|<fan_noun>) uit <here>"
+      - "[<here>] (<the_fans>|<fan_noun>) <off_infinitive>"
+      - "(<the_fans>|<fan_noun>) <off_infinitive> <here>"
     example: "doe de ventilatoren uit"
     inferred_domain: "fan"
     response: "fans_area"

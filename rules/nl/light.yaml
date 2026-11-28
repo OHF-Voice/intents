@@ -2,7 +2,11 @@ language: nl
 expansion_rules:
   light_no_article: (lamp[en]|licht[en]|verlichting)
   light: ([de] lamp[en]|[het] licht|[de] lichten|[de] verlichting)
-  all_light: ((elke|iedere) lamp|(elk|ieder|al het) licht|(alle|al de) verlichting|(alle|al de) lampen|(alle|al de) lichten)
+  all_light: (<all_light_sg>|<all_light_pl>)
+  # Split by number, for verbs that agree with the lights as subject
+  # (het licht mag aan / de lichten mogen aan)
+  all_light_sg: ((elke|iedere) lamp|(elk|ieder|al het) licht|(alle|al de) verlichting)
+  all_light_pl: ((alle|al de) lampen|(alle|al de) lichten)
   brightness_no_article: (helderheid|felheid|intensiteit|sterkte|lichtsterkte|lichtintensiteit)
 
   # Strict rules for HassLightSet.
@@ -16,7 +20,9 @@ expansion_rules:
   # dim de lamp naar 30% / dim de lampen tot 30 procent
   light_dim_to: (naar|tot|op)
   # The lights, always with an article
-  the_light: (de lamp[en]|het licht|de lichten|de verlichting)
+  the_light: (<the_light_sg>|<the_light_pl>)
+  the_light_sg: (de lamp|het licht|de verlichting)
+  the_light_pl: (de lampen|de lichten)
   the_lights: (<the_light>|<all_light>)
   # Singular lights, for "mag het licht in de keuken aan"
   the_light_single: (de lamp|het licht|de verlichting)
