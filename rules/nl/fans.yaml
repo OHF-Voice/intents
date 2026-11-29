@@ -1,14 +1,21 @@
 language: nl
 expansion_rules:
-  fan: "[de|een] (ventilator[s|en]|fan[s])"
   # Strict rules for HassFanSetSpeed: no indefinite article, and "snelheid"
   # is only compounded with the singular (ventilatorsnelheid, fan snelheid).
   fan_noun: (ventilator[s|en]|fan[s])
   fan_speed_noun: (<fan_noun>|(ventilator|fan)[ ]snelheid)
   fan_percentage: "{fan_speed:percentage}[%| procent]"
+  # Strict rules for TurnOn/TurnOff by domain: fixed article, and a quantifier
+  # only with the matching number (alle ventilatoren / elke ventilator)
+  the_fan_sg: de (ventilator|fan)
+  the_fan_pl: de (ventilatoren|ventilators|fans)
+  the_fan: (<the_fan_sg>|<the_fan_pl>)
+  all_fan_sg: (elke|iedere) (ventilator|fan)
+  all_fan_pl: alle (ventilatoren|ventilators|fans)
+  all_fan: (<all_fan_sg>|<all_fan_pl>)
+  the_fans: (<the_fan>|<all_fan>)
+  the_fans_sg: (<the_fan_sg>|<all_fan_sg>)
+  the_fans_pl: (<the_fan_pl>|<all_fan_pl>)
   # Strict rules for TurnOn/TurnOff by area/floor: fixed article, quantifier agrees in number
   the_fan_single: (de ventilator|de fan)
-  the_fan: (de ventilator[s|en]|de fan[s])
   all_fan_noun: (ventilators|ventilatoren|fans)
-  all_fan: (alle <all_fan_noun>|(elke|iedere) (ventilator|fan))
-  the_fans: (<the_fan>|<all_fan>)
