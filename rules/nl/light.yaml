@@ -8,11 +8,8 @@ expansion_rules:
   all_light_pl: ((alle|al de) lampen|(alle|al de) lichten)
   brightness_no_article: (helderheid|felheid|intensiteit|sterkte|lichtsterkte|lichtintensiteit)
 
-  # Strict rules for HassLightSet.
-  # Each verb only with the particle it takes in front of the target value:
-  # zet de lamp op 50% / verander de helderheid naar 50% / mag de lamp op 50%
-  light_set_op: (zet|doe|draai|mag)
-  light_set_naar: (zet|draai|verander|verhoog|verlaag)
+  # Strict rules for HassLightSet. The finite verbs are <value_set_op> and
+  # <value_set_naar> in verbs.yaml; the infinitives also allow "kunnen".
   # de lamp op 50% zetten / de helderheid naar 50% verhogen
   light_set_op_infinitive: "[kunnen] (zetten|doen|draaien|instellen)"
   light_set_naar_infinitive: "[kunnen] (zetten|draaien|veranderen|verhogen|verlagen)"
