@@ -20,6 +20,14 @@ lists:
         out: purple
       - in: braun
         out: brown
+  # digits only, so that "ein" is not read as 1 in verb-less sentences
+  # like "Licht ein" or "Schlafzimmerlampe ein"
+  brightness_ziffern:
+    range:
+      type: "percentage"
+      from: 0
+      to: 100
+      words: false
   brightness_level:
     values:
       - in: (max[imal[e]|imum]|höchste|volle|grö(ss|ß)te|hell[ste])
