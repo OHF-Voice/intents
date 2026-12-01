@@ -1,4 +1,12 @@
 language: nl
 expansion_rules:
-  numeric_value_set: (zet|doe|mag|verander|maak|draai|verhoog|verlaag)
-  open: (open|omhoog|naar boven|opwaarts|op|optrekken|ophalen)
+  # Verbs for setting a target value, each only with the particle it takes
+  # in front of that value (climate, fans and lights).
+  # zet de verwarming op 21 graden / verander de helderheid naar 50%
+  value_set_op: (zet|draai|doe|mag)
+  value_set_naar: (zet|draai|verander|verhoog|verlaag)
+  # Shorter list for covers and light colors: zet de gordijnen op 50% / zet de lamp op blauw
+  set_op_short: (zet|doe|mag)
+  # de verwarming op 21 graden zetten / de temperatuur naar 21 graden verhogen
+  value_set_op_infinitive: (zetten|draaien|doen|instellen)
+  value_set_naar_infinitive: (zetten|draaien|veranderen|verhogen|verlagen)
