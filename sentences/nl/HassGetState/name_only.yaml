@@ -6,13 +6,18 @@
 language: "nl"
 data:
   - sentences:
-      - "<what_is> [de [huidige] <state> van] [de|het] {name}"
-      - "<how_is> [de|het] {name}"
+      - "wat is <gs_value_of> [de|het] {name}"
+      - "(wat|hoeveel|hoe (hoog|laag)) is [de|het] {name}"
+      - "(hoe is|hoe staat het met) [de|het] {name}"
+      - "(vertel|geef) me [<gs_value_of>] [de|het] {name}"
+      - "weet je [de|het] {name}"
     example: "wat is de buitentemperatuur"
     name_domains: "default"
     response: "one"
   - sentences:
       - "wat is de waarde van [de|het] {name}"
+      - "wat is [de|het] {name}"
+      - "vertel me [de|het] {name}"
     example: "wat is de waarde van de Buitentemperatuur"
     name_domains:
       - sensor

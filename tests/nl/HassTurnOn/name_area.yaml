@@ -30,6 +30,8 @@ tests:
       - "in de keuken de waterkoker inschakelen"
       - "schakel de waterkoker in de keuken in"
       - "schakel in de keuken de waterkoker in"
+      - "schakel de keuken waterkoker in"
+      - "de keuken waterkoker aanzetten"
     slots:
       name: "Waterkoker"
       area: "Keuken"
@@ -68,6 +70,46 @@ tests:
   - sentences:
       - "open de hoofdkraan in de keuken"
       - "draai de hoofdkraan in de keuken open"
+    slots:
+      name: "Hoofdkraan"
+      area: "Keuken"
+    response: "Geopend"
+
+  # covers: trek/haal, area first, compound
+  - sentences:
+      - "Trek het gordijn links in de woonkamer open"
+      - "Haal het gordijn links in de woonkamer op"
+      - "Open in de woonkamer het gordijn links"
+      - "Doe in de woonkamer het gordijn links omhoog"
+      - "Trek in de woonkamer het gordijn links open"
+      - "Haal in de woonkamer het gordijn links op"
+      - "in de woonkamer het gordijn links openen"
+      - "Open de woonkamer gordijn links"
+      - "Doe de woonkamer gordijn links open"
+      - "de woonkamer gordijn links optrekken"
+    slots:
+      name: "Gordijn Links"
+      area: "Woonkamer"
+    response: "Geopend"
+
+  # locks: area first
+  - sentences:
+      - "Sluit de voordeur in de hal af"
+      - "Vergrendel in de hal de voordeur"
+      - "Sluit in de hal de voordeur af"
+      - "Doe in de hal de voordeur op slot"
+      - "in de hal de voordeur vergrendelen"
+    slots:
+      name: "Voordeur"
+      area: "Hal"
+    response: "Vergrendeld"
+
+  # valves: infinitive, area first
+  - sentences:
+      - "de hoofdkraan in de keuken opendraaien"
+      - "Open in de keuken de hoofdkraan"
+      - "Draai in de keuken de hoofdkraan open"
+      - "in de keuken de hoofdkraan openen"
     slots:
       name: "Hoofdkraan"
       area: "Keuken"
