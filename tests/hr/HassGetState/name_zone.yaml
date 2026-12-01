@@ -9,14 +9,28 @@ entities:
   - name: "Ivan"
     domain: "person"
     state: "Ured"
+  - name: "Marko"
+    domain: "person"
+    state: "not_home"
 
 tests:
   - sentences:
       - "je li Ana kod kuće"
       - "da li je Ana kod kuće"
+      - "je li Ana doma"
+      - "da li je Ana u stanu"
+      - "je li Ana kući"
     slots:
       name: "Ana"
       state: "home"
+    response: "Da"
+
+  - sentences:
+      - "je li Marko izvan stana"
+      - "da li je Marko van kuće"
+    slots:
+      name: "Marko"
+      state: "not_home"
     response: "Da"
 
   - sentences:

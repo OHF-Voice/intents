@@ -74,9 +74,9 @@ responses:
           Ne poznajem osobu po imenu {{ slots.name | capitalize }}
         {% else: %}
           {% set location = state.state | lower %}
-          {% if location in ["home", "kod kuće"] %}
+          {% if location in ["home", "kod kuće", "kući", "u kući", "u stanu", "doma"] %}
             {{ slots.name | capitalize }} je kod kuće
-          {% elif location in ["not_home", "izvan kuće", "izvan doma"] %}
+          {% elif location in ["not_home", "izvan kuće", "van kuće", "izvan doma", "van doma", "izvan stana", "van stana"] %}
             {{ slots.name | capitalize }} nije kod kuće
           {% elif location in ["unknown", "unavailable", "nepoznato", "nedostupno"] %}
             Ne znam gdje je {{ slots.name | capitalize }}
