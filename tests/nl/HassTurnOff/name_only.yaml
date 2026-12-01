@@ -60,7 +60,6 @@ tests:
       - "ontgrendel de voordeur"
       - "de voordeur ontgrendelen"
       - "doe de voordeur van het slot"
-      - "de voordeur open doen"
     slots:
       name: "Voordeur"
     response: "Ontgrendeld"
@@ -70,6 +69,34 @@ tests:
       - "sluit de hoofdkraan"
       - "doe de hoofdkraan dicht"
       - "de hoofdkraan dicht draaien"
+    slots:
+      name: "Hoofdkraan"
+    response: "Gesloten"
+
+  # covers: trek/haal/laat
+  - sentences:
+      - "Trek het gordijn links dicht"
+      - "Haal het gordijn links neer"
+      - "Laat het gordijn links zakken"
+    slots:
+      name: "Gordijn Links"
+    response: "Gesloten"
+
+  # locks: van het slot / het slot van
+  - sentences:
+      - "Draai de voordeur van het slot"
+      - "Haal de voordeur van het slot"
+      - "de voordeur van het slot halen"
+      - "Open het slot van de voordeur"
+      - "Doe het slot van de voordeur open"
+      - "het slot van de voordeur openen"
+    slots:
+      name: "Voordeur"
+    response: "Ontgrendeld"
+
+  # valves: compound infinitive
+  - sentences:
+      - "de hoofdkraan dichtdraaien"
     slots:
       name: "Hoofdkraan"
     response: "Gesloten"

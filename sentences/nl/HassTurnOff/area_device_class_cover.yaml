@@ -1,18 +1,32 @@
 ---
 # HassTurnOff - area_device_class_cover
-# example: sluit de gordijnen in de woonkamer
-# slots:
-# - {area}
-# - {domain}
-# - {device_class}
+# slots: {area}, {domain}, {device_class}
 
 language: "nl"
 data:
   - sentences:
-      - "sluit ([de|het] {cover_classes:device_class};[in|op|van|bij] [de|het] {area})"
-      - "([de|het] {cover_classes:device_class};[in|op|van|bij] [de|het] {area}) (sluiten|dicht doen)"
-      - "[<change>] [in|op|van|bij] [de|het] {area} [de|het] {cover_classes:device_class} <closed>"
-      - "[<change>] [de|het] {cover_classes:device_class} (<closed>;[in|op|van|bij] [de|het] {area})"
+      # sluit de gordijnen / doe de gordijnen dicht / de gordijnen dicht
+      - "sluit {cover_classes_the:device_class} <in_area>"
+      - "<cover_change> {cover_classes_the:device_class} (<cover_closed_particle>;<in_area>)"
+      - "trek {cover_classes_the:device_class} (dicht;<in_area>)"
+      - "haal {cover_classes_the:device_class} (neer;<in_area>)"
+      - "laat {cover_classes_the:device_class} ((zakken|neer|omlaag);<in_area>)"
+      - "{cover_classes_the:device_class} (<cover_closed_particle>;<in_area>)"
+      - "{cover_classes_the:device_class} <in_area> <cover_closed_infinitive>"
+      - "sluit <in_area_strict> {cover_classes_the:device_class}"
+      - "<cover_change> <in_area_strict> {cover_classes_the:device_class} <cover_closed_particle>"
+      - "trek <in_area_strict> {cover_classes_the:device_class} dicht"
+      - "haal <in_area_strict> {cover_classes_the:device_class} neer"
+      - "laat <in_area_strict> {cover_classes_the:device_class} (zakken|neer|omlaag)"
+      - "<in_area_strict> {cover_classes_the:device_class} <cover_closed_particle>"
+      - "<in_area_strict> {cover_classes_the:device_class} <cover_closed_infinitive>"
+      - "sluit [de|het] {area}[ ]{cover_classes:device_class}"
+      - "<cover_change> [de|het] {area}[ ]{cover_classes:device_class} <cover_closed_particle>"
+      - "trek [de|het] {area}[ ]{cover_classes:device_class} dicht"
+      - "haal [de|het] {area}[ ]{cover_classes:device_class} neer"
+      - "laat [de|het] {area}[ ]{cover_classes:device_class} (zakken|neer|omlaag)"
+      - "[de|het] {area}[ ]{cover_classes:device_class} <cover_closed_particle>"
+      - "[de|het] {area}[ ]{cover_classes:device_class} <cover_closed_infinitive>"
     example: "sluit de gordijnen in de woonkamer"
     inferred_domain: "cover"
     response: "cover_device_class"

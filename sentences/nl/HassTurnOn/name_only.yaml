@@ -7,9 +7,9 @@ language: "nl"
 data:
   # on-able domains (light, switch, fan, media_player, input_boolean)
   - sentences:
-      - "[<change>] [de|het] {name} [<to>] aan"
-      - "schakel [de|het] {name} [<to>] in"
-      - "[de|het] {name} (aan[ ](zetten|doen)|in[ ]schakelen)"
+      - "[<on_off_verb>] [de|het] {name} aan"
+      - "schakel [de|het] {name} in"
+      - "[de|het] {name} <on_infinitive>"
     example: "doe de bovenlamp aan"
     name_domains: "default"
     response: "default"
@@ -17,8 +17,10 @@ data:
   # covers
   - sentences:
       - "open [de|het] {name}"
-      - "[de|het] {name} (openen|open doen)"
-      - "[<change>] [de|het] {name} <open>"
+      - "[<cover_change>] [de|het] {name} <cover_open_particle>"
+      - "trek [de|het] {name} (open|op)"
+      - "haal [de|het] {name} (op|omhoog)"
+      - "[de|het] {name} <cover_open_infinitive>"
     example: "open het gordijn links"
     name_domains:
       - "cover"
@@ -27,9 +29,12 @@ data:
   # locks
   - sentences:
       - "vergrendel [de|het] {name}"
-      - "[de|het] {name} vergrendelen"
-      - "[<change>] [de|het] {name} <locked>"
-      - "[de|het] {name} (dicht[ ](doen|zetten|draaien)|sluiten)"
+      - "[<lock_verb>] [de|het] {name} op slot"
+      - "sluit [de|het] {name} af"
+      - "sluit <slot_of>"
+      - "doe <slot_of> dicht"
+      - "<slot_of> (sluiten|dicht[ ]doen)"
+      - "[de|het] {name} <lock_infinitive>"
     example: "vergrendel de voordeur"
     name_domains:
       - "lock"
@@ -39,7 +44,7 @@ data:
   - sentences:
       - "open [de|het] {name}"
       - "[draai|doe|zet] [de|het] {name} open"
-      - "[de|het] {name} (openen|open (draaien|doen|zetten))"
+      - "[de|het] {name} (openen|open[ ](draaien|doen|zetten))"
     example: "open de hoofdkraan"
     name_domains:
       - "valve"
