@@ -8,29 +8,29 @@
 language: "nl"
 data:
   - sentences:
-      # activeer (de scène) feestmodus in de woonkamer
-      - "(activeer|start) [[de] (scene|scène)] [de|het] {name}[ ][scene|scène] (in|op|van|bij|voor) [de|het] {area}"
-      # activeer in de woonkamer (de scène) feestmodus
-      - "(activeer|start) (in|op|van|bij|voor) [de|het] {area} [[de] (scene|scène)] [de|het] {name}[ ][scene|scène]"
+      # activeer (de scène) feestmodus in de woonkamer / activeer in de woonkamer feestmodus
+      - "(activeer|start) <scene_name> <scene_in_area>"
+      - "(activeer|start) <scene_in_area_first> <scene_name>"
       # activeer de woonkamer feestmodus (scène)
-      - "(activeer|start) [de|het] {area} [scene|scène] {name}[ ][scene|scène]"
+      - "(activeer|start) [de|het] {area} {name}[[ ](scene|scène)]"
       # zet (de scène) feestmodus in de woonkamer aan
-      - "[<change>] [[de] (scene|scène)] [de|het] {name}[ ][scene|scène] (in|op|van|bij|voor) [de|het] {area} aan"
-      - "[<change>] (in|op|van|bij|voor) [de|het] {area} [[de] (scene|scène)] [de|het] {name}[ ][scene|scène] aan"
-      - "[<change>] [de|het] {area} [scene|scène] {name}[ ][scene|scène] aan"
+      - "[zet|doe] <scene_name> <scene_in_area> aan"
+      - "[zet|doe] <scene_in_area_first> <scene_name> aan"
+      - "[zet|doe] [de|het] {area} {name}[[ ](scene|scène)] aan"
       # schakel (de scène) feestmodus in de woonkamer in
-      - "schakel [[de] (scene|scène)] [de|het] {name}[ ][scene|scène] (in|op|van|bij|voor) [de|het] {area} in"
-      - "schakel (in|op|van|bij|voor) [de|het] {area} [[de] (scene|scène)] [de|het] {name}[ ][scene|scène] in"
+      - "schakel <scene_name> <scene_in_area> in"
+      - "schakel <scene_in_area_first> <scene_name> in"
       # (de scène) feestmodus in de woonkamer activeren
-      - "[[de] (scene|scène)] [de|het] {name}[ ][scene|scène] (in|op|van|bij|voor) [de|het] {area} (aan[ ](zetten|doen)|in[ ]schakelen|starten|activeren)"
-      - "(in|op|van|bij|voor) [de|het] {area} [[de] (scene|scène)] [de|het] {name}[ ][scene|scène] (aan[ ](zetten|doen)|in[ ]schakelen|starten|activeren)"
+      - "<scene_name> <scene_in_area> (aan[ ](zetten|doen)|in[ ]schakelen|starten|activeren)"
+      - "<scene_in_area_first> <scene_name> (aan[ ](zetten|doen)|in[ ]schakelen|starten|activeren)"
       # schakel (over) naar (de scène) feestmodus in de woonkamer
-      - "(schakel|verander|wissel|ga) [over] naar [[de] (scene|scène)] [de|het] {name}[ ][scene|scène] (in|op|van|bij|voor) [de|het] {area}"
-      - "(schakel|verander|wissel|ga) (in|op|van|bij|voor) [de|het] {area} [over] naar [[de] (scene|scène)] [de|het] {name}[ ][scene|scène]"
-      # zet de woonkamer op (de scène) feestmodus
-      - "(zet|schakel|verander) [de|het] {area} (op|naar) [[de] (scene|scène)] [de|het] {name}[ ][scene|scène]"
+      - "(schakel|verander|wissel|ga) [over] naar <scene_name> <scene_in_area>"
+      - "(schakel|verander|wissel|ga) <scene_in_area_first> [over] naar <scene_name>"
+      # zet de woonkamer op (de scène) feestmodus / verander de woonkamer naar feestmodus
+      - "zet [de|het] {area} op <scene_name>"
+      - "verander [de|het] {area} naar <scene_name>"
       # scène feestmodus in de woonkamer
-      - "[de] (scene|scène) [de|het] {name} (in|op|van|bij|voor) [de|het] {area}"
+      - "[de] (scene|scène) {name} <scene_in_area>"
     example: "activeer de scène feestmodus in de woonkamer"
     name_domains:
       - "scene"

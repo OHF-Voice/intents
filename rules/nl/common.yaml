@@ -1,11 +1,23 @@
 language: nl
 expansion_rules:
-  of: (van|bij|voor|op)
   here: (hier|in de[ze] (kamer|ruimte))
-  change: (zet|mag|mogen|doe|verander|maak|schakel)
-  change_infinitive: "[kunnen] (zetten|doen|veranderen|maken|aanpassen)"
-  numeric_value_set_infinitive: "[kunnen] (zetten|doen|veranderen|aanpassen|maken|draaien|verhogen|verlagen|instellen)"
   to: (naar|op)
-  is: (zijn|is|staa(n|t)|zit[ten]|word[t|en]|lig(t|gen))
-  all: (alle|elke|iedere|overal)
-  my: (de|mijn|m'n)
+  # Strict rules for TurnOn/TurnOff by name
+  # doe/zet/maak/schakel de bovenlamp aan|uit / mag de bovenlamp aan
+  on_off_verb: (doe|zet|maak|schakel|mag|mogen)
+  # TurnOn/TurnOff by area/floor: mag only on separate lines with a singular device
+  turn_verb: (doe|zet|maak|schakel)
+  on_infinitive: (aan[ ](zetten|doen)|in[ ]schakelen)
+  off_infinitive: uit[ ](zetten|doen|schakelen)
+  # Places, always with a preposition. <in_area>/<on_floor> also allow "van"
+  # (de lamp van de keuken); the strict rules only in/op (in de keuken de lamp,
+  # is de lamp in de keuken aan).
+  in_area: "(in|op|van) [de|het] {area}"
+  in_area_strict: "(in|op) [de|het] {area}"
+  on_floor: "(in|op|van) [de|het] {floor}"
+  on_floor_strict: "(in|op) [de|het] {floor}"
+  # TurnOn/TurnOff by domain: "overal" only together with an explicit "here"
+  # (doe hier overal het licht aan); without it, it means the whole house.
+  everywhere_here: (overal <here>|hier overal)
+  # The whole house, for HassTurnOff domain_all
+  in_house: (in huis|in het [hele] huis|in heel het huis|in de hele woning|overal [in huis])
