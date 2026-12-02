@@ -1,9 +1,14 @@
 language: el
 data:
   - sentences:
-      - "αφαίρεσε {timer_minutes:minutes} (λεπτό|λεπτά) [και] {timer_seconds:seconds} (δευτερόλεπτο|δευτερόλεπτα) από [(το|μου)] χρονόμετρο [μου]"
-      - "μείωσε [(το|μου)] χρονόμετρο [μου] κατά {timer_minutes:minutes} (λεπτό|λεπτά) [και] {timer_seconds:seconds} (δευτερόλεπτο|δευτερόλεπτα)"
-      - "αφαίρεσε {timer_minutes:minutes} (λεπτό|λεπτά) και {timer_half:seconds} από [(το|μου)] χρονόμετρο [μου]"
-      - "μείωσε [(το|μου)] χρονόμετρο [μου] κατά {timer_minutes:minutes} (λεπτό|λεπτά) και {timer_half:seconds}"
+      - "αφαίρεσε {timer_minutes:minutes} (λεπτό|λεπτά) [και] {timer_seconds:seconds} (δευτερόλεπτο|δευτερόλεπτα) από [(το|την|μου)] <timer> [μου]"
+      - "μείωσε [(το|την|μου)] <timer> [μου] κατά {timer_minutes:minutes} (λεπτό|λεπτά) [και] {timer_seconds:seconds} (δευτερόλεπτο|δευτερόλεπτα)"
+      - "αφαίρεσε {timer_minutes:minutes} (λεπτό|λεπτά) και {timer_half:seconds} από [(το|την|μου)] <timer> [μου]"
+      - "μείωσε [(το|την|μου)] <timer> [μου] κατά {timer_minutes:minutes} (λεπτό|λεπτά) και {timer_half:seconds}"
     example: αφαίρεσε 5 λεπτά και 30 δευτερόλεπτα από το χρονόμετρο
+    response: default
+  - sentences:
+      - "αφαίρεσε {timer_and_half:minutes}{timer_half_ending:seconds} (λεπτό|λεπτά) από [(το|την|μου)] <timer> [μου]"
+      - "μείωσε [(το|την|μου)] <timer> [μου] κατά {timer_and_half:minutes}{timer_half_ending:seconds} (λεπτό|λεπτά)"
+    example: αφαίρεσε ενάμισι λεπτό από το χρονόμετρο
     response: default

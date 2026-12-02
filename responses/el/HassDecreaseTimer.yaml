@@ -7,6 +7,10 @@ responses:
         {% set h = slots.hours if slots.hours is defined else none %}
         {% set m = slots.minutes if slots.minutes is defined else none %}
         {% set s = slots.seconds if slots.seconds is defined else none %}
+        {% set words = {"μιά": "1", "ενά": "1", "δυό": "2", "τρεισή": "3", "τριά": "3", "τεσσερισή": "4", "τεσσερά": "4", "πεντέ": "5", "εξί": "6", "εξή": "6", "εφτά": "7", "επτά": "7", "οχτώ": "8", "οκτώ": "8", "εννιά": "9", "εννεά": "9", "δεκά": "10", "μισι": "30", "μιση": "30"} %}
+        {% set h = words.get(h | string, h) if h else h %}
+        {% set m = words.get(m | string, m) if m else m %}
+        {% set s = words.get(s | string, s) if s else s %}
         {% set h_text = h ~ (' ώρα'  if h in [ "1", 'one'] else ' ώρες') if h else '' %}
         {% set m_text = (30 if m in ['half', '1/2', 'μισή', 'μισό'] else m) ~ (' λεπτό' if m in [ "1", 'one'] else ' λεπτά') if m else '' %}
         {% set s_text = (30 if s in ['half', '1/2', 'μισή', 'μισό'] else s) ~ (' δευτερόλεπτο' if s in [ "1", 'one'] else ' δευτερόλεπτα') if s else '' %}

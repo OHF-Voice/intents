@@ -1,11 +1,16 @@
 language: el
 data:
   - sentences:
-      - "<timer_set> [(ένα|το|μου)] χρονόμετρο για {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά)"
-      - "<timer_set> [(ένα|το|μου)] {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά) χρονόμετρο"
-      - "{timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά) χρονόμετρο"
-      - "χρονόμετρο για {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά)"
-      - "<timer_set> [(ένα|το|μου)] χρονόμετρο για {timer_hours:hours} (ώρα|ώρες) και {timer_half:minutes}"
-      - "χρονόμετρο για {timer_hours:hours} (ώρα|ώρες) και {timer_half:minutes}"
+      - "<timer_set> [(ένα|μια|μία|το|την|μου)] <timer> για {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά)"
+      - "<timer_set> [(ένα|μια|μία|το|την|μου)] {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά) <timer>"
+      - "{timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά) <timer>"
+      - "<timer> για {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά)"
+      - "<timer_set> [(ένα|μια|μία|το|την|μου)] <timer> για {timer_hours:hours} (ώρα|ώρες) και {timer_half:minutes}"
+      - "<timer> για {timer_hours:hours} (ώρα|ώρες) και {timer_half:minutes}"
     example: χρονόμετρο για 1 ώρα 5 λεπτά
+    response: default
+  - sentences:
+      - "<timer_set> [(ένα|μια|μία|το|την|μου)] <timer> για {timer_and_half:hours}{timer_half_ending:minutes} (ώρα|ώρες)"
+      - "<timer> για {timer_and_half:hours}{timer_half_ending:minutes} (ώρα|ώρες)"
+    example: βάλε χρονόμετρο για μιάμιση ώρα
     response: default
