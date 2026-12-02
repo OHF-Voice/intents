@@ -11,6 +11,15 @@ entities:
   - name: Μπαρ
     domain: light
     area: Κουζίνα
+  - name: Πόρτα Γκαράζ
+    domain: cover
+    area: Κουζίνα
+  - name: Βαλβίδα
+    domain: valve
+    area: Κουζίνα
+  - name: Κλειδαριά
+    domain: lock
+    area: Κουζίνα
 tests:
   - sentences:
       - άναψε το Φωτιστικό στην Κουζίνα
@@ -32,3 +41,21 @@ tests:
       name: Μπαρ
       area: Κουζίνα
     response: Άνοιξε
+  - sentences:
+      - άνοιξε την Πόρτα Γκαράζ στην Κουζίνα
+    slots:
+      name: Πόρτα Γκαράζ
+      area: Κουζίνα
+    response: Ανοίγει
+  - sentences:
+      - άνοιξε τη Βαλβίδα στην Κουζίνα
+    slots:
+      name: Βαλβίδα
+      area: Κουζίνα
+    response: Ανοίγει
+  - sentences:
+      - κλείδωσε την Κλειδαριά στην Κουζίνα
+    slots:
+      name: Κλειδαριά
+      area: Κουζίνα
+    response: Κλειδωμένο

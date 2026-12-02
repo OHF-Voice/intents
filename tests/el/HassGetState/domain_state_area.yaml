@@ -6,6 +6,18 @@ entities:
     domain: light
     state: "on"
     area: Κουζίνα
+  - name: Ανεμιστήρας Α
+    domain: fan
+    state: "on"
+    area: Κουζίνα
+  - name: Διακόπτης Α
+    domain: switch
+    state: "on"
+    area: Κουζίνα
+  - name: Πόρτα Α
+    domain: lock
+    state: unlocked
+    area: Κουζίνα
 tests:
   - sentences:
       - είναι κάποια φώτα αναμμένα στην Κουζίνα
@@ -35,5 +47,89 @@ tests:
     slots:
       domain: light
       state: "on"
+      area: Κουζίνα
+    response: "1"
+  - sentences:
+      - είναι κάποιοι ανεμιστήρες αναμμένοι στην Κουζίνα
+    slots:
+      domain: fan
+      state: "on"
+      area: Κουζίνα
+    response: Ναι, Ανεμιστήρας Α
+  - sentences:
+      - είναι όλοι οι ανεμιστήρες αναμμένοι στην Κουζίνα
+    slots:
+      domain: fan
+      state: "on"
+      area: Κουζίνα
+    response: Ναι
+  - sentences:
+      - ποιοι ανεμιστήρες είναι αναμμένοι στην Κουζίνα
+    slots:
+      domain: fan
+      state: "on"
+      area: Κουζίνα
+    response: Ανεμιστήρας Α
+  - sentences:
+      - πόσοι ανεμιστήρες είναι αναμμένοι στην Κουζίνα
+    slots:
+      domain: fan
+      state: "on"
+      area: Κουζίνα
+    response: "1"
+  - sentences:
+      - είναι κάποιοι διακόπτες αναμμένοι στην Κουζίνα
+    slots:
+      domain: switch
+      state: "on"
+      area: Κουζίνα
+    response: Ναι, Διακόπτης Α
+  - sentences:
+      - είναι όλοι οι διακόπτες αναμμένοι στην Κουζίνα
+    slots:
+      domain: switch
+      state: "on"
+      area: Κουζίνα
+    response: Ναι
+  - sentences:
+      - ποιοι διακόπτες είναι αναμμένοι στην Κουζίνα
+    slots:
+      domain: switch
+      state: "on"
+      area: Κουζίνα
+    response: Διακόπτης Α
+  - sentences:
+      - πόσοι διακόπτες είναι αναμμένοι στην Κουζίνα
+    slots:
+      domain: switch
+      state: "on"
+      area: Κουζίνα
+    response: "1"
+  - sentences:
+      - είναι κάποιες πόρτες ξεκλείδωτες στην Κουζίνα
+    slots:
+      domain: lock
+      state: unlocked
+      area: Κουζίνα
+    response: Ναι, Πόρτα Α
+  - sentences:
+      - είναι όλες οι πόρτες ξεκλείδωτες στην Κουζίνα
+    slots:
+      domain: lock
+      state: unlocked
+      area: Κουζίνα
+    response: Ναι
+  - sentences:
+      - ποιες πόρτες είναι ξεκλείδωτες στην Κουζίνα
+    slots:
+      domain: lock
+      state: unlocked
+      area: Κουζίνα
+    response: Πόρτα Α
+  - sentences:
+      - πόσες πόρτες είναι ξεκλείδωτες στην Κουζίνα
+    slots:
+      domain: lock
+      state: unlocked
       area: Κουζίνα
     response: "1"

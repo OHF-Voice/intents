@@ -42,6 +42,27 @@ data:
     example: πόσοι ανεμιστήρες είναι αναμμένοι
     inferred_domain: fan
     response: how_many
+  # switches
+  - sentences:
+      - "<are_any> <switches> {on_off_states:state}"
+    example: είναι κάποιοι διακόπτες αναμμένοι
+    inferred_domain: switch
+    response: any
+  - sentences:
+      - "<are_all> <switches> {on_off_states:state}"
+    example: είναι όλοι οι διακόπτες σβηστοί
+    inferred_domain: switch
+    response: all
+  - sentences:
+      - "<which> <switches> <is> {on_off_states:state}"
+    example: ποιοι διακόπτες είναι αναμμένοι
+    inferred_domain: switch
+    response: which
+  - sentences:
+      - "<how_many> <switches> <is> {on_off_states:state}"
+    example: πόσοι διακόπτες είναι αναμμένοι
+    inferred_domain: switch
+    response: how_many
   # locks
   - sentences:
       - "<are_any> <lockable> {lock_states:state}"
