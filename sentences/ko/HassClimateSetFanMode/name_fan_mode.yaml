@@ -1,0 +1,14 @@
+---
+# HassClimateSetFanMode - name_fan_mode
+# example: 사무실 온도 조절기 팬 모드 자동으로 설정
+
+language: "ko"
+data:
+  # "팬 모드" is climate vocabulary. Fans are 송풍기, so a bare "팬" stays with
+  # the fan domain.
+  - sentences:
+      - "{name}[의] 팬 모드[를] {fan_mode}[으로|로] <set>"
+    example: "사무실 온도 조절기 팬 모드 자동으로 설정"
+    name_domains:
+      - "climate"
+    response: "default"
