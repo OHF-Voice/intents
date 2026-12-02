@@ -5,13 +5,25 @@ responses:
       # the number of names returned is limited to 4, in case there are more, the first 3 names and the remaining count is returned
       # with 4 names or less, the names are joined with a comma ", " and the last name is joined with " and "
       one: |
-        {{ slots.name | capitalize }} έχει κατάσταση {{ state.state_with_unit }}
+        {% set states = {
+          "on": "ενεργό", "off": "ανενεργό",
+          "open": "ανοιχτό", "closed": "κλειστό", "opening": "ανοίγει", "closing": "κλείνει",
+          "locked": "κλειδωμένο", "unlocked": "ξεκλείδωτο",
+          "home": "στο σπίτι", "not_home": "εκτός σπιτιού"
+        } %}
+        {{ slots.name | capitalize }} έχει κατάσταση {{ states.get(state.state, state.state_with_unit) }}
 
       one_yesno: |
         {% if query.matched %}
           Ναι
         {% else %}
-          Όχι, {{ state.state_with_unit }}
+          {% set states = {
+            "on": "ενεργό", "off": "ανενεργό",
+            "open": "ανοιχτό", "closed": "κλειστό", "opening": "ανοίγει", "closing": "κλείνει",
+            "locked": "κλειδωμένο", "unlocked": "ξεκλείδωτο",
+            "home": "στο σπίτι", "not_home": "εκτός σπιτιού"
+          } %}
+          Όχι, {{ states.get(state.state, state.state_with_unit) }}
         {% endif %}
 
       any: |
