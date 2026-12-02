@@ -65,8 +65,12 @@ responses:
         {{ query.matched | length }}
 
       where: |
-        {% if state == "not_home" %}
+        {% if not query.matched %}
+          Δεν γνωρίζω κάποιο άτομο με το όνομα {{ slots.name | capitalize }}
+        {% elif state.state == "not_home" %}
           {{ slots.name | capitalize }} είναι εκτός σπιτιού
+        {% elif state.state == "home" %}
+          {{ slots.name | capitalize }} είναι στο σπίτι
         {% else %}
           {{ slots.name | capitalize }} είναι στο {{ state.state }}
         {% endif %}
