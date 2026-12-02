@@ -9,6 +9,12 @@ responses:
       fans_area: "Έκλεισαν οι ανεμιστήρες"
       fans_floor: "Έκλεισαν οι ανεμιστήρες"
       cover: "Κλείνει"
-      cover_device_class: "Κλείνει {{ slots.device_class }}"
+      cover_device_class: >
+        {% set covers = {
+          "awning": "Κλείνουν οι τέντες", "blind": "Κλείνουν τα ρολά", "curtain": "Κλείνουν οι κουρτίνες",
+          "door": "Κλείνουν οι πόρτες", "garage": "Κλείνει η γκαραζόπορτα", "gate": "Κλείνει η πύλη",
+          "shade": "Κλείνουν τα σκίαστρα", "shutter": "Κλείνουν τα παντζούρια", "window": "Κλείνουν τα παράθυρα"
+        } %}
+        {{ covers.get(slots.device_class, "Κλείνει") }}
       lock: "Ξεκλειδώθηκε"
       valve: "Έκλεισε"
