@@ -22,3 +22,23 @@ data:
     example: πόσα παράθυρα είναι ανοιχτά στον δεύτερο όροφο
     inferred_domain: cover
     response: how_many
+  - sentences:
+      - "{cover_moving_states:state} <any> {cover_classes:device_class} [<in>] [<the>] {floor} [όροφο]"
+    example: κλείνουν κάποιες τέντες στον δεύτερο όροφο
+    inferred_domain: cover
+    response: any
+  - sentences:
+      - "{cover_moving_states:state} <all> {cover_classes:device_class} [<in>] [<the>] {floor} [όροφο]"
+    example: κλείνουν όλες οι τέντες στον δεύτερο όροφο
+    inferred_domain: cover
+    response: all
+  - sentences:
+      - "<which> {cover_classes:device_class} {cover_moving_states:state} [<in>] [<the>] {floor} [όροφο]"
+    example: ποιες τέντες κλείνουν στον δεύτερο όροφο
+    inferred_domain: cover
+    response: which
+  - sentences:
+      - "<how_many> {cover_classes:device_class} {cover_moving_states:state} [<in>] [<the>] {floor} [όροφο]"
+    example: πόσες τέντες κλείνουν στον δεύτερο όροφο
+    inferred_domain: cover
+    response: how_many

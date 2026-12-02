@@ -11,6 +11,12 @@ entities:
     area: Σοφίτα
     attributes:
       device_class: window
+  - name: Τέντα Α
+    domain: cover
+    state: closing
+    area: Σοφίτα
+    attributes:
+      device_class: awning
 tests:
   - sentences:
       - είναι κάποια παράθυρα ανοιχτά στο δεύτερο όροφο
@@ -44,5 +50,37 @@ tests:
       domain: cover
       device_class: window
       state: open
+      floor: δεύτερο
+    response: "1"
+  - sentences:
+      - κλείνουν κάποιες τέντες στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      floor: δεύτερο
+    response: Ναι, Τέντα Α
+  - sentences:
+      - κλείνουν όλες οι τέντες στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      floor: δεύτερο
+    response: Ναι
+  - sentences:
+      - ποιες τέντες κλείνουν στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      floor: δεύτερο
+    response: Τέντα Α
+  - sentences:
+      - πόσες τέντες κλείνουν στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
       floor: δεύτερο
     response: "1"
