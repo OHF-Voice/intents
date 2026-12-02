@@ -6,6 +6,9 @@ entities:
   - name: Ανεμιστήρας Α
     domain: fan
     state: "on"
+  - name: Διακόπτης Α
+    domain: switch
+    state: "on"
   - name: Πόρτα Α
     domain: lock
     state: unlocked
@@ -108,4 +111,28 @@ tests:
     slots:
       domain: person
       state: σπίτι
+    response: "1"
+  - sentences:
+      - είναι κάποιοι διακόπτες αναμμένοι
+    slots:
+      domain: switch
+      state: "on"
+    response: Ναι, Διακόπτης Α
+  - sentences:
+      - είναι όλοι οι διακόπτες αναμμένοι
+    slots:
+      domain: switch
+      state: "on"
+    response: Ναι
+  - sentences:
+      - ποιοι διακόπτες είναι αναμμένοι
+    slots:
+      domain: switch
+      state: "on"
+    response: Διακόπτης Α
+  - sentences:
+      - πόσοι διακόπτες είναι αναμμένοι
+    slots:
+      domain: switch
+      state: "on"
     response: "1"
