@@ -1,0 +1,16 @@
+---
+# HassClimateSetFanMode - area_fan_mode
+# example: pon el modo del ventilador del dormitorio en bajo
+# slots:
+# - {area}
+# - {fan_mode}
+
+language: "es"
+data:
+  # "modo" is required: a bare "ventilador" collides with HassFanSetSpeed.
+  - sentences:
+      - "<establece> [el] modo (del ventilador|de [la] ventilación) <area> (en|a) {fan_mode}"
+      - "<establece> <area> [el] modo (del ventilador|de [la] ventilación) (en|a) {fan_mode}"
+      - "<establece> [el] modo (del ventilador|de [la] ventilación) (en|a) {fan_mode} <area>"
+    example: "pon el modo del ventilador del dormitorio en bajo"
+    response: "default"

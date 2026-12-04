@@ -1,0 +1,14 @@
+---
+# HassClimateSetFanMode - fan_mode_only
+# example: pon el modo del ventilador en automático
+# slots: {fan_mode}
+# context_area: true
+
+language: "es"
+data:
+  # "modo" is required: a bare "ventilador" would claim utterances meant for
+  # fan entities in the same area (HassFanSetSpeed).
+  - sentences:
+      - "<establece> [el] modo (del ventilador|de [la] ventilación) (en|a) {fan_mode}"
+    example: "pon el modo del ventilador en automático"
+    response: "default"
