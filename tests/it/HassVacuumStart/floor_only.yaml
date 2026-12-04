@@ -1,0 +1,22 @@
+---
+# HassVacuumStart - floor_only
+
+language: it
+floors:
+  - name: Primo piano
+areas:
+  - name: Cucina
+    floor: Primo piano
+entities:
+  - name: Maggiordomo
+    domain: vacuum
+    state: idle
+    area: Cucina
+tests:
+  - sentences:
+      - avvia l'aspirapolvere del primo piano
+      - fai partire il robot al primo piano
+      - attiva il robot aspirapolvere del primo piano
+    slots:
+      floor: Primo piano
+    response: Pulizia avviata
