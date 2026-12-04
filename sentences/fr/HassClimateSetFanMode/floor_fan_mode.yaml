@@ -1,0 +1,15 @@
+---
+# HassClimateSetFanMode - floor_fan_mode
+# example: règle le mode de ventilation du premier étage sur faible
+# slots:
+# - {floor}
+# - {fan_mode}
+language: fr
+data:
+  - sentences:
+      # Règle le mode de ventilation du premier étage sur faible
+      - "(<regle>|<mets>) [<le>]<mode_ventilation> <dans> [<le>]{floor} (sur|à|en) [mode] {fan_mode}"
+      # Mets la ventilation en mode faible au premier étage
+      - "(<regle>|<mets>) [<le>]<mode_ventilation> (sur|à|en) [mode] {fan_mode} <dans> [<le>]{floor}"
+    example: "règle le mode de ventilation du premier étage sur faible"
+    response: "default"
