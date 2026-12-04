@@ -1,0 +1,18 @@
+language: es
+responses:
+  intents:
+    HassClimateSetFanMode:
+      default: >-
+        {% set translations = {
+          "auto": "automático",
+          "on": "encendido",
+          "off": "apagado",
+          "low": "bajo",
+          "medium": "medio",
+          "high": "alto",
+          "top": "superior",
+          "middle": "intermedio",
+          "focus": "enfocado",
+          "diffuse": "difuso"
+        } %}
+        Modo del ventilador ajustado a {{ translations.get(slots.fan_mode, slots.fan_mode) }}
