@@ -1,0 +1,17 @@
+---
+# HassClimateGetTemperature - floor_only
+# example: quelle est la température au premier étage
+# slots: {floor}
+language: fr
+data:
+  - sentences:
+      - "Quelle est la température <dans> [<le>]{floor}"
+      - "Combien fait-il <dans> [<le>]{floor}"
+      - "Il fait combien <dans> [<le>]{floor}"
+    example: "quelle est la température au premier étage"
+    response: "default"
+  - sentences:
+      - "Quelle est la température dans [<le>]{floor}"
+    example: "Quelle est la température dans le Premier Étage"
+    response: "default"
+    speech_to_phrase: true
