@@ -1,8 +1,12 @@
 language: el
 data:
   - sentences:
-      - "<turn_on> [<all>] [<the>] {floor} [όροφο] <lights>"
       - "<turn_on> [<all>] [<the>] <lights> <in> [<the>] {floor} [όροφο]"
     example: άναψε τα φώτα στον πρώτο όροφο
     inferred_domain: light
     response: lights_floor
+  - sentences:
+      - "<turn_on> [<all>] [<the>] <fans> <in> [<the>] {floor} [όροφο]"
+    example: άνοιξε τους ανεμιστήρες στον πρώτο όροφο
+    inferred_domain: fan
+    response: fans_floor

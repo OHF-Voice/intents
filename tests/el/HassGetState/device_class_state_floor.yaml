@@ -11,10 +11,15 @@ entities:
     area: Σοφίτα
     attributes:
       device_class: window
+  - name: Τέντα Α
+    domain: cover
+    state: closing
+    area: Σοφίτα
+    attributes:
+      device_class: awning
 tests:
   - sentences:
-      - είναι κάποια παράθυρα ανοιχτά στο δεύτερο όροφο
-      - είναι κάποια δεύτερο όροφο παράθυρα ανοιχτά
+      - είναι κάποια παράθυρα ανοιχτά στον δεύτερο όροφο
     slots:
       domain: cover
       device_class: window
@@ -22,8 +27,7 @@ tests:
       floor: δεύτερο
     response: Ναι, Παράθυρο Α
   - sentences:
-      - είναι όλα τα παράθυρα ανοιχτά στο δεύτερο όροφο
-      - είναι όλα τα δεύτερο όροφο παράθυρα ανοιχτά
+      - είναι όλα τα παράθυρα ανοιχτά στον δεύτερο όροφο
     slots:
       domain: cover
       device_class: window
@@ -31,7 +35,7 @@ tests:
       floor: δεύτερο
     response: Ναι
   - sentences:
-      - ποια παράθυρα είναι ανοιχτά στο δεύτερο όροφο
+      - ποια παράθυρα είναι ανοιχτά στον δεύτερο όροφο
     slots:
       domain: cover
       device_class: window
@@ -39,10 +43,42 @@ tests:
       floor: δεύτερο
     response: Παράθυρο Α
   - sentences:
-      - πόσα παράθυρα είναι ανοιχτά στο δεύτερο όροφο
+      - πόσα παράθυρα είναι ανοιχτά στον δεύτερο όροφο
     slots:
       domain: cover
       device_class: window
       state: open
+      floor: δεύτερο
+    response: "1"
+  - sentences:
+      - κλείνουν κάποιες τέντες στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      floor: δεύτερο
+    response: Ναι, Τέντα Α
+  - sentences:
+      - κλείνουν όλες οι τέντες στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      floor: δεύτερο
+    response: Ναι
+  - sentences:
+      - ποιες τέντες κλείνουν στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      floor: δεύτερο
+    response: Τέντα Α
+  - sentences:
+      - πόσες τέντες κλείνουν στον δεύτερο όροφο
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
       floor: δεύτερο
     response: "1"

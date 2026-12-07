@@ -9,34 +9,128 @@ entities:
     domain: light
     state: "on"
     area: Κουζίνα
+  - name: Ανεμιστήρας Α
+    domain: fan
+    state: "on"
+    area: Κουζίνα
+  - name: Διακόπτης Α
+    domain: switch
+    state: "on"
+    area: Κουζίνα
+  - name: Πόρτα Α
+    domain: lock
+    state: unlocked
+    area: Κουζίνα
 tests:
   - sentences:
-      - είναι κάποια φώτα αναμμένα στο πρώτο όροφο
-      - είναι κάποια πρώτο όροφο φώτα αναμμένα
+      - είναι κάποια φώτα αναμμένα στον πρώτο όροφο
     slots:
       domain: light
       state: "on"
       floor: πρώτο
     response: Ναι, Φως Α
   - sentences:
-      - είναι όλα τα φώτα αναμμένα στο πρώτο όροφο
-      - είναι όλα τα πρώτο όροφο φώτα αναμμένα
+      - είναι όλα τα φώτα αναμμένα στον πρώτο όροφο
     slots:
       domain: light
       state: "on"
       floor: πρώτο
     response: Ναι
   - sentences:
-      - ποια φώτα είναι αναμμένα στο πρώτο όροφο
+      - ποια φώτα είναι αναμμένα στον πρώτο όροφο
     slots:
       domain: light
       state: "on"
       floor: πρώτο
     response: Φως Α
   - sentences:
-      - πόσα φώτα είναι αναμμένα στο πρώτο όροφο
+      - πόσα φώτα είναι αναμμένα στον πρώτο όροφο
     slots:
       domain: light
       state: "on"
+      floor: πρώτο
+    response: "1"
+  - sentences:
+      - είναι κάποιοι ανεμιστήρες αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: fan
+      state: "on"
+      floor: πρώτο
+    response: Ναι, Ανεμιστήρας Α
+  - sentences:
+      - είναι όλοι οι ανεμιστήρες αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: fan
+      state: "on"
+      floor: πρώτο
+    response: Ναι
+  - sentences:
+      - ποιοι ανεμιστήρες είναι αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: fan
+      state: "on"
+      floor: πρώτο
+    response: Ανεμιστήρας Α
+  - sentences:
+      - πόσοι ανεμιστήρες είναι αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: fan
+      state: "on"
+      floor: πρώτο
+    response: "1"
+  - sentences:
+      - είναι κάποιοι διακόπτες αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: switch
+      state: "on"
+      floor: πρώτο
+    response: Ναι, Διακόπτης Α
+  - sentences:
+      - είναι όλοι οι διακόπτες αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: switch
+      state: "on"
+      floor: πρώτο
+    response: Ναι
+  - sentences:
+      - ποιοι διακόπτες είναι αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: switch
+      state: "on"
+      floor: πρώτο
+    response: Διακόπτης Α
+  - sentences:
+      - πόσοι διακόπτες είναι αναμμένοι στον πρώτο όροφο
+    slots:
+      domain: switch
+      state: "on"
+      floor: πρώτο
+    response: "1"
+  - sentences:
+      - είναι κάποιες πόρτες ξεκλείδωτες στον πρώτο όροφο
+    slots:
+      domain: lock
+      state: unlocked
+      floor: πρώτο
+    response: Ναι, Πόρτα Α
+  - sentences:
+      - είναι όλες οι πόρτες ξεκλείδωτες στον πρώτο όροφο
+    slots:
+      domain: lock
+      state: unlocked
+      floor: πρώτο
+    response: Ναι
+  - sentences:
+      - ποιες πόρτες είναι ξεκλείδωτες στον πρώτο όροφο
+    slots:
+      domain: lock
+      state: unlocked
+      floor: πρώτο
+    response: Πόρτα Α
+  - sentences:
+      - πόσες πόρτες είναι ξεκλείδωτες στον πρώτο όροφο
+    slots:
+      domain: lock
+      state: unlocked
       floor: πρώτο
     response: "1"

@@ -1,0 +1,27 @@
+---
+# HassTurnOff - floor_domain
+# example: 1층에 모든 조명 꺼줘
+# slots: {floor}, {domain}
+
+language: "ko"
+data:
+  # lights
+  - sentences:
+      - "{floor}[에|의] [<all>] <light> [다|전부|모두|좀] [<turn>] 꺼[줘|줄래]"
+      - "[<all>] {floor} <light> [다|전부|모두|좀] [<turn>] 꺼[줘|줄래]"
+      - "{floor}에 있는 [<all>] <light> [다|전부|모두|좀] [<turn>] 꺼[줘|줄래]"
+      - "{floor}에 있는 [<all>] <light> 종료"
+      - "[<all>] {floor} <light> 종료"
+    example: "1층에 모든 조명 꺼줘"
+    inferred_domain: "light"
+    response: "lights_floor"
+
+  # fans
+  - sentences:
+      - "{floor}[에] [<all>] <fan> [다|전부|모두|좀] [<turn>] 꺼[줘|줄래]"
+      - "[<all>] {floor} <fan> [다|전부|모두|좀] [<turn>] 꺼[줘|줄래]"
+      - "{floor}에 [<all>] <fan> 종료"
+      - "[<all>] {floor} <fan> 종료"
+    example: "2층에 송풍기 꺼줘"
+    inferred_domain: "fan"
+    response: "fans_floor"

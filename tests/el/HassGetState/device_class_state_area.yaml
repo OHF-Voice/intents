@@ -8,10 +8,15 @@ entities:
     area: Κουζίνα
     attributes:
       device_class: window
+  - name: Τέντα Α
+    domain: cover
+    state: closing
+    area: Κουζίνα
+    attributes:
+      device_class: awning
 tests:
   - sentences:
       - είναι κάποια παράθυρα ανοιχτά στην Κουζίνα
-      - είναι κάποια Κουζίνα παράθυρα ανοιχτά
     slots:
       domain: cover
       device_class: window
@@ -20,7 +25,6 @@ tests:
     response: Ναι, Παράθυρο Α
   - sentences:
       - είναι όλα τα παράθυρα ανοιχτά στην Κουζίνα
-      - είναι όλα τα Κουζίνα παράθυρα ανοιχτά
     slots:
       domain: cover
       device_class: window
@@ -41,5 +45,37 @@ tests:
       domain: cover
       device_class: window
       state: open
+      area: Κουζίνα
+    response: "1"
+  - sentences:
+      - κλείνουν κάποιες τέντες στην Κουζίνα
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      area: Κουζίνα
+    response: Ναι, Τέντα Α
+  - sentences:
+      - κλείνουν όλες οι τέντες στην Κουζίνα
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      area: Κουζίνα
+    response: Ναι
+  - sentences:
+      - ποιες τέντες κλείνουν στην Κουζίνα
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+      area: Κουζίνα
+    response: Τέντα Α
+  - sentences:
+      - πόσες τέντες κλείνουν στην Κουζίνα
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
       area: Κουζίνα
     response: "1"

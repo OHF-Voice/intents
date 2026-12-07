@@ -6,7 +6,11 @@ entities:
     domain: "light"
   - name: "Кухонный выключатель"
     domain: "switch"
+  - name: "Кухонную ленту"
+    domain: "light"
   - name: "Левая штора"
+    domain: "cover"
+  - name: "Правую штору"
     domain: "cover"
   - name: "Вентиль"
     domain: "valve"
@@ -28,12 +32,23 @@ tests:
     slots:
       name: "Кухонный выключатель"
     response: "Выключатель выключен"
+  # name ending in "у" is converted to nominative "а"
+  - sentences:
+      - "выключи Кухонную ленту"
+    slots:
+      name: "Кухонную ленту"
+    response: "Лента выключена"
   # covers
   - sentences:
       - "закрой Левая штора"
       - "опусти Левая штора"
     slots:
       name: "Левая штора"
+    response: "Штора закрывается"
+  - sentences:
+      - "закрой Правую штору"
+    slots:
+      name: "Правую штору"
     response: "Штора закрывается"
   # valves
   - sentences:

@@ -3,10 +3,26 @@ entities:
   - name: Μαρία
     domain: person
     state: home
+  - name: Γιάννης
+    domain: person
+    state: not_home
+  - name: Ελένη
+    domain: person
+    state: Γραφείο
 tests:
   - sentences:
       - πού είναι η Μαρία
       - πού βρίσκεται η Μαρία
     slots:
       name: Μαρία
-    response: Μαρία είναι στο home
+    response: Μαρία είναι στο σπίτι
+  - sentences:
+      - πού είναι ο Γιάννης
+    slots:
+      name: Γιάννης
+    response: Γιάννης είναι εκτός σπιτιού
+  - sentences:
+      - πού βρίσκεται η Ελένη
+    slots:
+      name: Ελένη
+    response: Ελένη είναι στο Γραφείο

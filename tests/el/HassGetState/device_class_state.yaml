@@ -5,6 +5,11 @@ entities:
     state: open
     attributes:
       device_class: window
+  - name: Τέντα Α
+    domain: cover
+    state: closing
+    attributes:
+      device_class: awning
 tests:
   - sentences:
       - είναι κάποια παράθυρα ανοιχτά
@@ -33,4 +38,32 @@ tests:
       domain: cover
       device_class: window
       state: open
+    response: "1"
+  - sentences:
+      - κλείνουν κάποιες τέντες
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+    response: Ναι, Τέντα Α
+  - sentences:
+      - κλείνουν όλες οι τέντες
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+    response: Ναι
+  - sentences:
+      - ποιες τέντες κλείνουν
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
+    response: Τέντα Α
+  - sentences:
+      - πόσες τέντες κλείνουν
+    slots:
+      domain: cover
+      device_class: awning
+      state: closing
     response: "1"

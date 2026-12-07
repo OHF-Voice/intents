@@ -5,8 +5,17 @@ entities:
   - name: Φωτιστικό
     domain: light
     area: Κουζίνα
-  - name: Λάμπα Πάρκινγκ
+  - name: Μπαρ
     domain: light
+    area: Κουζίνα
+  - name: Πόρτα Γκαράζ
+    domain: cover
+    area: Κουζίνα
+  - name: Βαλβίδα
+    domain: valve
+    area: Κουζίνα
+  - name: Κλειδαριά
+    domain: lock
     area: Κουζίνα
 tests:
   - sentences:
@@ -17,8 +26,27 @@ tests:
       area: Κουζίνα
     response: Έκλεισε
   - sentences:
-      - σβήσε τα Λάμπα Πάρκινγκ φώτα στην Κουζίνα
+      - σβήσε τα φώτα του Μπαρ στην Κουζίνα
+      - σβήσε το φως Μπαρ στην Κουζίνα
     slots:
-      name: Λάμπα Πάρκινγκ
+      name: Μπαρ
       area: Κουζίνα
     response: Έκλεισε
+  - sentences:
+      - κλείσε την Πόρτα Γκαράζ στην Κουζίνα
+    slots:
+      name: Πόρτα Γκαράζ
+      area: Κουζίνα
+    response: Κλείνει
+  - sentences:
+      - κλείσε τη Βαλβίδα στην Κουζίνα
+    slots:
+      name: Βαλβίδα
+      area: Κουζίνα
+    response: Έκλεισε
+  - sentences:
+      - ξεκλείδωσε την Κλειδαριά στην Κουζίνα
+    slots:
+      name: Κλειδαριά
+      area: Κουζίνα
+    response: Ξεκλειδώθηκε
