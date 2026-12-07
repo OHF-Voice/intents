@@ -1,0 +1,25 @@
+---
+# HassMediaSearchAndPlay - name_area
+
+language: "ko"
+areas:
+  - name: "거실"
+entities:
+  - name: "거실 스피커"
+    domain: "media_player"
+    area: "거실"
+  - name: "티비"
+    domain: "media_player"
+    area: "거실"
+media:
+  - title: "무한도전"
+
+tests:
+  - sentences:
+      - "거실에 있는 티비에서 무한도전 틀어줘"
+      - "거실 티비로 무한도전 보여줘"
+    slots:
+      area: "거실"
+      name: "티비"
+      search_query: "무한도전"
+    response: "재생합니다"

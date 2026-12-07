@@ -1,0 +1,25 @@
+---
+# HassMediaSearchAndPlay - name_media_class
+
+language: "ko"
+areas:
+  - name: "거실"
+entities:
+  - name: "거실 스피커"
+    domain: "media_player"
+    area: "거실"
+  - name: "티비"
+    domain: "media_player"
+    area: "거실"
+media:
+  - title: "아이유"
+
+tests:
+  - sentences:
+      - "거실 스피커에서 아이유 플레이리스트 틀어줘"
+      - "거실 스피커로 재생 목록 아이유 재생해줘"
+    slots:
+      name: "거실 스피커"
+      search_query: "아이유"
+      media_class: "playlist"
+    response: "재생합니다"
