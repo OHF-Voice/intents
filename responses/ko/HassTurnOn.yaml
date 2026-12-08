@@ -2,12 +2,12 @@ language: ko
 responses:
   intents:
     HassTurnOn:
-      default: "{{ slots.name|default('') }} 켰습니다"
+      default: "{{ (slots.name ~ ' ') if slots.name else '' }}켰습니다"
       lights_area: "조명을 켰습니다"
       fans_area: "송풍기를 켰습니다"
       lights_floor: "조명을 켰습니다"
       fans_floor: "송풍기를 켰습니다"
-      cover: "{{ slots.name|default('') }} 열었습니다"
+      cover: "{{ (slots.name ~ ' ') if slots.name else '' }}열었습니다"
       cover_device_class: >-
         {% set names = {
           "awning": "차양",

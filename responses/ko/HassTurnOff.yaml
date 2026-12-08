@@ -2,12 +2,12 @@ language: ko
 responses:
   intents:
     HassTurnOff:
-      default: "{{ slots.name|default('') }} 껐습니다"
+      default: "{{ (slots.name ~ ' ') if slots.name else '' }}껐습니다"
       lights_area: "조명을 껐습니다"
       fans_area: "송풍기를 껐습니다"
       lights_floor: "조명을 껐습니다"
       fans_floor: "송풍기를 껐습니다"
-      cover: "{{ slots.name|default('') }} 닫았습니다"
+      cover: "{{ (slots.name ~ ' ') if slots.name else '' }}닫았습니다"
       cover_device_class: >-
         {% set names = {
           "awning": "차양",
@@ -21,4 +21,4 @@ responses:
           "window": "창문"
         } %}
         {{ names.get(slots.device_class, slots.device_class) }} 닫았습니다
-      lock: "잠금 해제되었습니다"
+      lock: "잠금을 해제했습니다"
