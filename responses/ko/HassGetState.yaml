@@ -7,7 +7,18 @@ responses:
 
       default: "{{ state.state_with_unit }}"
 
-      one: "{{ slots.name }}의 상태는 {{ state.state_with_unit }}입니다"
+      one: |
+        {% if state.domain == 'person' %}
+          {% if state.state == 'not_home' %}
+            {{ slots.name }}님은 외출 중입니다
+          {% elif state.state == 'home' %}
+            {{ slots.name }}님은 집에 있습니다
+          {% else %}
+            {{ slots.name }}님은 {{ state.state }}에 있습니다
+          {% endif %}
+        {% else %}
+          {{ slots.name }}의 상태는 {{ state.state_with_unit }}입니다
+        {% endif %}
 
       one_yesno: |
         {% set state_names = {
@@ -24,6 +35,14 @@ responses:
         } %}
         {% if query.matched %}
           네
+        {% elif state.domain == 'person' %}
+          {% if state.state == 'not_home' %}
+            아니요, {{ slots.name }}님은 외출 중입니다
+          {% elif state.state == 'home' %}
+            아니요, {{ slots.name }}님은 집에 있습니다
+          {% else %}
+            아니요, {{ slots.name }}님은 {{ state.state }}에 있습니다
+          {% endif %}
         {% else %}
           아니요, {{ slots.name }}의 상태는 {{ state_names.get(state.state, state.state_with_unit) }}입니다
         {% endif %}
