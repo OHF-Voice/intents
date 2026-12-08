@@ -85,3 +85,14 @@ responses:
         } %}
         {% set is_ = yes.get(slots.state, '그렇습니다') %}
         {{ query.matched | length }}개가 {{ is_ }}
+
+      where: |
+        {% if not query.matched %}
+          {{ slots.name }}의 위치를 찾을 수 없습니다
+        {% elif state.state == "not_home" %}
+          {{ slots.name }} 외출 중입니다
+        {% elif state.state == "home" %}
+          {{ slots.name }} 집에 있습니다
+        {% else %}
+          {{ slots.name }} {{ state.state }}에 있습니다
+        {% endif %}
