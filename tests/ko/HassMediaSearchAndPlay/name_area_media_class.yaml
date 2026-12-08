@@ -1,0 +1,26 @@
+---
+# HassMediaSearchAndPlay - name_area_media_class
+
+language: "ko"
+areas:
+  - name: "거실"
+entities:
+  - name: "거실 스피커"
+    domain: "media_player"
+    area: "거실"
+  - name: "티비"
+    domain: "media_player"
+    area: "거실"
+media:
+  - title: "기생충"
+
+tests:
+  - sentences:
+      - "거실 티비에서 기생충 영화 틀어줘"
+      - "거실에 있는 티비로 영화 기생충 보여줘"
+    slots:
+      area: "거실"
+      name: "티비"
+      search_query: "기생충"
+      media_class: "movie"
+    response: "재생합니다"

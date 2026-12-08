@@ -1,0 +1,14 @@
+---
+# HassMediaSearchAndPlay - name_area_media_class
+# example: 거실 티비에서 기생충 영화 틀어줘
+# slots: {area}, {name}, {search_query}, {media_class}
+
+language: "ko"
+data:
+  - sentences:
+      - "{area}[에 있는|의] {name}(에서|으로|로) {search_query} {media_class}[을|를] <play>"
+      - "{area}[에 있는|의] {name}(에서|으로|로) {media_class} {search_query}[을|를] <play>"
+    example: "거실 티비에서 기생충 영화 틀어줘"
+    name_domains:
+      - "media_player"
+    response: "default"
