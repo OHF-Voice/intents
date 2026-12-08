@@ -1,0 +1,21 @@
+---
+# HassLightSet - temperature_only
+
+language: "ko"
+areas:
+  - name: "거실"
+    context_area: true
+
+tests:
+  - sentences:
+      - "색온도 2700k로 설정"
+      - "여기 조명 색온도를 2700켈빈으로 맞춰줘"
+    slots:
+      temperature: 2700
+    response: "색온도를 설정했습니다"
+  - sentences:
+      - "색온도 주광색으로 설정"
+      - "여기 조명 주광색으로 바꿔줘"
+    slots:
+      temperature: 6500
+    response: "색온도를 설정했습니다"
