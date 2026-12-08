@@ -74,10 +74,17 @@ tests:
   # cover
   - sentences:
       - "왼쪽 커튼 닫혀있어"
+      - "왼쪽 커튼이 닫혀 있어"
     slots:
       name: "왼쪽 커튼"
       state: "closed"
     response: "네"
+  - sentences:
+      - "왼쪽 커튼 열리는 중이야"
+    slots:
+      name: "왼쪽 커튼"
+      state: "opening"
+    response: "아니요, 왼쪽 커튼의 상태는 닫힘입니다"
 
   # lock
   - sentences:
@@ -110,16 +117,21 @@ tests:
       name: "수도관"
       state: "on"
     response: "네"
+  - sentences:
+      - "수도관 정상이야"
+    slots:
+      name: "수도관"
+      state: "off"
+    response: "아니요, 수도관의 상태는 켜짐입니다"
 
   # binary sensor - 있어 group
   - sentences:
       - "창고 창문 열려있어"
+      - "창고 창문이 열려 있어"
     slots:
       name: "창고 창문"
       state: "on"
     response: "네"
-
-  # binary sensor - 져있어 group
   - sentences:
       - "표시등이 켜져있어"
     slots:
@@ -137,7 +149,15 @@ tests:
 
   # binary sensor - 야 group
   - sentences:
-      - "노트북 업데이트 가능야"
+      - "노트북 최신 업데이트야"
+    slots:
+      name: "노트북"
+      state: "off"
+    response: "아니요, 노트북의 상태는 켜짐입니다"
+
+  # binary sensor - update group
+  - sentences:
+      - "노트북 업데이트 있어"
     slots:
       name: "노트북"
       state: "on"
