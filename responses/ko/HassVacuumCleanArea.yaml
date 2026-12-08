@@ -2,4 +2,4 @@ language: ko
 responses:
   intents:
     HassVacuumCleanArea:
-      default: "청소를 시작합니다"
+      default: "{{ (slots.area ~ ' ') if slots.area else '' }}청소를 시작합니다"
