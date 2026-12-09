@@ -15,4 +15,5 @@ responses:
           "focus": "집중으로",
           "diffuse": "발산으로"
         } %}
-        팬 모드를 {{ names.get(slots.fan_mode, slots.fan_mode) }} 설정했습니다
+        {% set mode = names.get(slots.fan_mode) %}
+        {% if mode %}팬 모드를 {{ mode }} 설정했습니다{% else %}팬 모드를 {{ slots.fan_mode }} 모드로 설정했습니다{% endif %}

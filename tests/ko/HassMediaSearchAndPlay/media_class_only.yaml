@@ -1,0 +1,42 @@
+---
+# HassMediaSearchAndPlay - media_class_only
+
+language: "ko"
+areas:
+  - name: "거실"
+entities:
+  - name: "거실 스피커"
+    domain: "media_player"
+    area: "거실"
+  - name: "티비"
+    domain: "media_player"
+    area: "거실"
+media:
+  - title: "아이유"
+
+tests:
+  - sentences:
+      - "아이유 앨범 틀어줘"
+      - "앨범 아이유를 재생해줘"
+    slots:
+      search_query: "아이유"
+      media_class: "album"
+    response: "재생합니다"
+  - sentences:
+      - "아이유 가수 틀어줘"
+    slots:
+      search_query: "아이유"
+      media_class: "artist"
+    response: "재생합니다"
+  - sentences:
+      - "팟캐스트 아이유 들려줘"
+    slots:
+      search_query: "아이유"
+      media_class: "podcast"
+    response: "재생합니다"
+  - sentences:
+      - "아이유 드라마 보여줘"
+    slots:
+      search_query: "아이유"
+      media_class: "tv_show"
+    response: "재생합니다"

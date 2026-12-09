@@ -1,0 +1,20 @@
+---
+# HassBroadcast - message_only
+
+language: "ko"
+tests:
+  - sentences:
+      - "저녁 준비됐다고 방송해줘"
+      - "저녁 준비됐다고 방송해주세요"
+      - "저녁 준비됐다고 방송해라"
+      - "저녁 준비됐다고 방송하세요"
+      - "저녁 준비됐다고 전체 방송"
+    slots:
+      message: "저녁 준비됐다"
+    response: "방송했습니다"
+  - sentences:
+      - "방송해줘 저녁 먹으러 와"
+      - "안내 방송 저녁 먹으러 와"
+    slots:
+      message: "저녁 먹으러 와"
+    response: "방송했습니다"

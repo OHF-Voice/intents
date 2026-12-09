@@ -1,0 +1,30 @@
+---
+# HassMediaSearchAndPlay - default
+
+language: "ko"
+areas:
+  - name: "거실"
+entities:
+  - name: "거실 스피커"
+    domain: "media_player"
+    area: "거실"
+  - name: "티비"
+    domain: "media_player"
+    area: "거실"
+media:
+  - title: "아이유"
+
+tests:
+  - sentences:
+      - "아이유 틀어줘"
+      - "아이유를 재생해줘"
+    slots:
+      search_query: "아이유"
+    response: "재생합니다"
+
+  - sentences:
+      - "없는 제목 틀어줘"
+    media: []
+    slots:
+      search_query: "없는 제목"
+    response: "미디어를 찾을 수 없습니다"
