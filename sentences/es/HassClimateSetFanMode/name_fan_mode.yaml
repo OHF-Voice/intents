@@ -1,0 +1,17 @@
+---
+# HassClimateSetFanMode - name_fan_mode
+# example: pon el ventilador del termostato oficina en automático
+# slots:
+# - {name}
+# - {fan_mode}
+
+language: "es"
+data:
+  # A bare "ventilador" is safe here: {name} is scoped to climate, so a fan
+  # entity cannot match it.
+  - sentences:
+      - "<establece> ([el] ventilador|[la] ventilación|[el] modo (del ventilador|de [la] ventilación)) [de [el|la]|del] {name} (en|a) {fan_mode}"
+    example: "pon el ventilador del termostato oficina en automático"
+    name_domains:
+      - "climate"
+    response: "default"
