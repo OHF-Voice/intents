@@ -1,0 +1,51 @@
+---
+language: "hr"
+floors:
+  - name: "Prizemlje"
+areas:
+  - name: "Dnevna soba"
+    floor: "Prizemlje"
+entities:
+  - name: "zastor"
+    domain: "cover"
+    area: "Dnevna soba"
+    attributes:
+      device_class: "curtain"
+  - name: "venecijaner"
+    domain: "cover"
+    area: "Dnevna soba"
+    attributes:
+      device_class: "blind"
+  - name: "zaklopka"
+    domain: "cover"
+    area: "Dnevna soba"
+    attributes:
+      device_class: "damper"
+tests:
+  - sentences:
+      - "postavi zastore na katu Prizemlje na 50%"
+      - "namjesti sve zastore na 50 posto na katu Prizemlje"
+    slots:
+      floor: "Prizemlje"
+      domain: "cover"
+      device_class: "curtain"
+      position: 50
+    response: "Pozicija (curtain) postavljena"
+  - sentences:
+      - "postavi venecijanere na katu Prizemlje na 40%"
+      - "namjesti sve venecijanere na 40 posto na katu Prizemlje"
+    slots:
+      floor: "Prizemlje"
+      domain: "cover"
+      device_class: "blind"
+      position: 40
+    response: "Pozicija (blind) postavljena"
+  - sentences:
+      - "postavi zaklopke na katu Prizemlje na 25%"
+      - "namjesti prigušnice na 25 posto na katu Prizemlje"
+    slots:
+      floor: "Prizemlje"
+      domain: "cover"
+      device_class: "damper"
+      position: 25
+    response: "Pozicija (damper) postavljena"
