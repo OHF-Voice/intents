@@ -1,0 +1,54 @@
+---
+language: tr
+responses:
+  intents:
+    HassGetCurrentTime:
+      # Konuşulduğu gibi: "dokuzu çeyrek geçiyor", "dokuz buçuk", "dokuz otuz
+      # beş", "ona çeyrek var". "Var" kırktan sonra: "ona yirmi dokuz var"
+      # dinleyene hesap yaptırır. 12 saatlik okunduğu için günün bölümü hep
+      # söylenir; "var" derken söylenen saate göre: 05:50 "sabah altıya on var".
+      # Sayılar yazıyla: TTS "9'u" gibi kesmeli ekleri doğru okumuyor.
+      default: >
+        {% set nominative = ['on iki', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı',
+          'yedi', 'sekiz', 'dokuz', 'on', 'on bir'] %}
+        {% set accusative = ['on ikiyi', 'biri', 'ikiyi', 'üçü', 'dördü', 'beşi',
+          'altıyı', 'yediyi', 'sekizi', 'dokuzu', 'onu', 'on biri'] %}
+        {% set dative = ['on ikiye', 'bire', 'ikiye', 'üçe', 'dörde', 'beşe',
+          'altıya', 'yediye', 'sekize', 'dokuza', 'ona', 'on bire'] %}
+        {% set units = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi',
+          'sekiz', 'dokuz'] %}
+        {% set tens = ['', 'on', 'yirmi', 'otuz'] %}
+        {% set hour = slots.time.hour %}
+        {% set minute = slots.time.minute %}
+        {% set named = hour + 1 if minute >= 40 else hour %}
+        {% set named = named % 24 %}
+        {% if named < 5 or named > 22 %}
+        {% set part = 'gece' %}
+        {% elif named < 12 %}
+        {% set part = 'sabah' %}
+        {% elif named == 12 %}
+        {% set part = 'öğlen' %}
+        {% elif named < 18 %}
+        {% set part = 'öğleden sonra' %}
+        {% else %}
+        {% set part = 'akşam' %}
+        {% endif %}
+        {% set h = named % 12 %}
+        {% set left = 60 - minute if minute >= 40 else minute %}
+        {% set count = 'çeyrek' if left == 15 else
+          (tens[left // 10] ~ ' ' ~ units[left % 10]) | trim %}
+        {% if hour == 0 and minute == 0 %}
+        Gece yarısı
+        {% elif minute == 0 %}
+        {{ part | capitalize }} saat {{ nominative[h] }}
+        {% elif minute == 30 and hour == 12 %}
+        {{ part | capitalize }} yarım
+        {% elif minute == 30 %}
+        {{ part | capitalize }} {{ nominative[h] }} buçuk
+        {% elif minute < 30 %}
+        {{ part | capitalize }} {{ accusative[h] }} {{ count }} geçiyor
+        {% elif minute < 40 %}
+        {{ part | capitalize }} {{ nominative[h] }} {{ count }}
+        {% else %}
+        {{ part | capitalize }} {{ dative[h] }} {{ count }} var
+        {% endif %}
