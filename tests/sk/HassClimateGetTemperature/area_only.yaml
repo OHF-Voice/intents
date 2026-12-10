@@ -1,18 +1,71 @@
 language: sk
 areas:
-  - name: "Obývačka"
+  - name: "obývačke"
+  - name: "balkóne"
+  - name: "pivnici"
+  - name: "garáži"
+  - name: "kúpeľni"
+  - name: "spálni"
 entities:
   - name: "Termostat"
     domain: climate
-    area: "Obývačka"
+    area: "obývačke"
     state: "22"
     attributes:
       current_temperature: 22
+  - name: "Vonkajší teplomer"
+    domain: climate
+    area: "balkóne"
+    attributes:
+      current_temperature: 1.2
+  - name: "Teplomer v pivnici"
+    domain: climate
+    area: "pivnici"
+    attributes:
+      current_temperature: -3
+  - name: "Teplomer v garáži"
+    domain: climate
+    area: "garáži"
+    attributes:
+      current_temperature: -1
+  - name: "Teplomer v kúpeľni"
+    domain: climate
+    area: "kúpeľni"
+    state: "unavailable"
+  - name: "Termostat v spálni"
+    domain: climate
+    area: "spálni"
+    state: "heat"
 tests:
   - sentences:
-      - "aká je teplota v Obývačka"
-      - "aká teplota je v Obývačka"
-      - "koľko stupňov je v Obývačka"
+      - "aká je teplota v obývačke"
+      - "aká teplota je v obývačke"
+      - "koľko stupňov je v obývačke"
     slots:
-      area: "Obývačka"
+      area: "obývačke"
     response: "22 stupňov"
+  - sentences:
+      - "aká je teplota na balkóne"
+    slots:
+      area: "balkóne"
+    response: "1,2 stupňa"
+  - sentences:
+      - "aká je teplota v pivnici"
+    slots:
+      area: "pivnici"
+    response: "mínus 3 stupne"
+  - sentences:
+      - "aká je teplota v garáži"
+    slots:
+      area: "garáži"
+    response: "mínus 1 stupeň"
+  - sentences:
+      - "aká je teplota v kúpeľni"
+    slots:
+      area: "kúpeľni"
+    response: "Prepáč, teplotu sa nepodarilo zistiť."
+  - sentences:
+      - "aká je teplota v spálni"
+    slots:
+      area: "spálni"
+    response: "Prepáč, teplotu sa nepodarilo zistiť."
