@@ -1,0 +1,17 @@
+---
+# HassVacuumCleanArea - name_area
+# example: pulisci la cucina con Maggiordomo
+# slots:
+# - {name}
+# - {area}
+
+language: "it"
+data:
+  - sentences:
+      - "(pulisci|aspira) [<the>] {area} con [<the>] {name}"
+      - "(manda|invia) [<the>] {name} a pulire [<the>] {area}"
+      - "<start> [<the>] {name} <in> {area}"
+    example: "pulisci la cucina con Maggiordomo"
+    name_domains:
+      - "vacuum"
+    response: "default"

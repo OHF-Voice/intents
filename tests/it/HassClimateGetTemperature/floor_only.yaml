@@ -1,0 +1,28 @@
+---
+# HassClimateGetTemperature - floor_only
+
+language: it
+floors:
+  - name: Primo piano
+areas:
+  - name: Soggiorno
+    floor: Primo piano
+entities:
+  - name: Termostato Soggiorno
+    domain: climate
+    area: Soggiorno
+    state: "20"
+    attributes:
+      current_temperature: 20
+tests:
+  - sentences:
+      - qual è la temperatura al primo piano?
+      - quale è la temperatura del primo piano?
+      - che temperatura c'è al primo piano?
+      - quanto fa caldo al primo piano?
+      - quanto è freddo il primo piano?
+      - quanto caldo fa al primo piano?
+      - quanti gradi ci sono al primo piano?
+    slots:
+      floor: Primo piano
+    response: 20 gradi

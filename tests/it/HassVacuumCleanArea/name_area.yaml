@@ -1,0 +1,19 @@
+---
+# HassVacuumCleanArea - name_area
+
+language: it
+areas:
+  - name: Cucina
+entities:
+  - name: Maggiordomo
+    domain: vacuum
+    state: idle
+tests:
+  - sentences:
+      - pulisci la cucina con Maggiordomo
+      - manda Maggiordomo a pulire la cucina
+      - avvia Maggiordomo in cucina
+    slots:
+      area: Cucina
+      name: Maggiordomo
+    response: Sto pulendo Cucina
