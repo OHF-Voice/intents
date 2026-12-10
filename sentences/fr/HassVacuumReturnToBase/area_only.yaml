@@ -1,0 +1,13 @@
+---
+# HassVacuumReturnToBase - area_only
+# slots: {area}
+
+language: fr
+data:
+  # Only "du/de la/des {area}": "renvoie l'aspirateur au salon" would name a
+  # destination, not the vacuum's area.
+  - sentences:
+      - "<renvoie> [<le>]<aspirateur> <de> [<le>]{area} [(à|sur) (sa|la) base]"
+      - "<eteins> [<le>]<aspirateur> <de> [<le>]{area}"
+    response: "default"
+    example: "renvoie l'aspirateur du salon sur sa base"
