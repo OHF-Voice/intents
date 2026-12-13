@@ -10,6 +10,8 @@ areas:
     floor: "1층"
   - name: "현관"
     floor: "2층"
+  - name: "주방"
+    floor: "1층"
 
 entities:
   - name: "무드등"
@@ -18,6 +20,9 @@ entities:
   - name: "왼쪽 커튼"
     domain: "cover"
     area: "거실"
+  - name: "가스 밸브"
+    domain: "valve"
+    area: "주방"
 
 tests:
   # on-able domains
@@ -36,3 +41,12 @@ tests:
       floor: "1층"
       name: "왼쪽 커튼"
     response: "왼쪽 커튼 열었습니다"
+
+  # valves
+  - sentences:
+      - "1층 가스 밸브 열어"
+      - "1층 가스 밸브 열어줘"
+    slots:
+      floor: "1층"
+      name: "가스 밸브"
+    response: "가스 밸브 열었습니다"

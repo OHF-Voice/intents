@@ -5,6 +5,7 @@ language: "ko"
 areas:
   - name: "거실"
   - name: "현관"
+  - name: "주방"
 
 entities:
   - name: "무드등"
@@ -16,6 +17,9 @@ entities:
   - name: "앞문"
     domain: "lock"
     area: "현관"
+  - name: "가스 밸브"
+    domain: "valve"
+    area: "주방"
 
 tests:
   # off-able domains
@@ -42,3 +46,12 @@ tests:
       area: "현관"
       name: "앞문"
     response: "잠금을 해제했습니다"
+
+  # valves
+  - sentences:
+      - "주방 가스 밸브 잠가"
+      - "주방 가스 밸브 잠가줘"
+    slots:
+      area: "주방"
+      name: "가스 밸브"
+    response: "가스 밸브 닫았습니다"
