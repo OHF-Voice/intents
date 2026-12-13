@@ -11,6 +11,8 @@ entities:
     domain: "cover"
   - name: "현관문"
     domain: "lock"
+  - name: "가스 밸브"
+    domain: "valve"
 
 tests:
   # on-able domains
@@ -46,3 +48,15 @@ tests:
     slots:
       name: "현관문"
     response: "잠갔습니다"
+
+  # valves
+  - sentences:
+      - "가스 밸브 열어"
+      - "가스 밸브 열어줘"
+      - "가스 밸브 풀어"
+      - "가스 밸브 풀어줘"
+      - "가스 밸브 틀어"
+      - "가스 밸브 틀어줘"
+    slots:
+      name: "가스 밸브"
+    response: "가스 밸브 열었습니다"
