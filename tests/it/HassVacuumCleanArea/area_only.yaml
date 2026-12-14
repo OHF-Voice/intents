@@ -1,0 +1,21 @@
+---
+# HassVacuumCleanArea - area_only
+
+language: it
+areas:
+  - name: Cucina
+  - name: Soggiorno
+tests:
+  - sentences:
+      - pulisci la cucina
+      - aspira la cucina
+      - passa l'aspirapolvere in cucina
+    slots:
+      area: Cucina
+    response: Sto pulendo Cucina
+  - sentences:
+      - pulisci il soggiorno
+      - passa l'aspirapolvere nel soggiorno
+    slots:
+      area: Soggiorno
+    response: Sto pulendo Soggiorno

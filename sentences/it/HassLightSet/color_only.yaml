@@ -1,0 +1,17 @@
+---
+# HassLightSet - color_only
+# example: imposta le luci su rosso
+# slots:
+# - {color}
+# context_area: true
+
+language: "it"
+data:
+  - sentences:
+      - "<set> [<the>] <light> [<in_here>] (a|al|su|in) [colore] {color}"
+      - "<set> [il] colore [<of> <light>] [<in_here>] (a|al|su|in) {color}"
+      - "<set> [il] colore {color} <to> <light> [<in_here>]"
+      - "<set> (a|al|su|in) [colore] {color} [<the>] <light> [<in_here>]"
+    example: "imposta le luci su rosso"
+    inferred_domain: "light"
+    response: "color_area"

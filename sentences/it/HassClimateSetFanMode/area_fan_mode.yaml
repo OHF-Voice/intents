@@ -1,0 +1,16 @@
+---
+# HassClimateSetFanMode - area_fan_mode
+# example: imposta la modalità della ventola in camera da letto su bassa
+# slots:
+# - {area}
+# - {fan_mode}
+
+language: "it"
+data:
+  # "modalità" is required: a bare "ventilatore della cucina" belongs to
+  # HassFanSetSpeed.
+  - sentences:
+      - "[<set>] [<the>] <climate_fan_mode> (<in>|<of>) {area} (su|in|a|ad) {fan_mode}"
+      - "[<set>] <in> {area} [<the>] <climate_fan_mode> (su|in|a|ad) {fan_mode}"
+    example: "imposta la modalità della ventola in camera da letto su bassa"
+    response: "default"

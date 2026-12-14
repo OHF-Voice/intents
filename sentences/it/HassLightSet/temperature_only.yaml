@@ -1,0 +1,19 @@
+---
+# HassLightSet - temperature_only
+# example: imposta la temperatura di colore a 2700 kelvin
+# slots:
+# - {temperature}
+# context_area: true
+
+language: "it"
+data:
+  # "di colore" or "delle luci" is required: a bare "imposta la temperatura a
+  # ..." belongs to HassClimateSetTemperature.
+  - sentences:
+      - "<set> [la] temperatura ((di|del) colore [<of> <light>]|<of> <light>) [<in_here>] (a|al|su|in) {color_temperature:temperature}[[ ](k|kelvin)]"
+      - "<set> [la] temperatura ((di|del) colore [<of> <light>]|<of> <light>) [<in_here>] (a|al|su|in) {color_temperature_names:temperature}"
+      - "<set> [<the>] <light> [<in_here>] (a|al|su|in) [una] temperatura [(di|del) colore] [di] {color_temperature:temperature}[[ ](k|kelvin)]"
+      - "<set> [<the>] <light> [<in_here>] (a|al|su|in) [una] temperatura [(di|del) colore] [di] {color_temperature_names:temperature}"
+    example: "imposta la temperatura di colore a 2700 kelvin"
+    inferred_domain: "light"
+    response: "temperature_area"

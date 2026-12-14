@@ -1,0 +1,25 @@
+---
+# HassLightSet - brightness_only
+# example: imposta la luminosità al 50%
+# slots:
+# - {brightness}
+# context_area: true
+
+language: "it"
+data:
+  - sentences:
+      - "[<set>] ([la] luminosità|[l']intensità) [<of> <light>] [<in_here>] [<to>] [valore ]{brightness}[<percent>]"
+      - "[<set>] [<to>] [valore ]{brightness}[<percent>] ([la] luminosità|[l']intensità) [<of> <light>] [<in_here>]"
+      - "<set> [<the>] <light> [<in_here>] [<to>] {brightness}[<percent>]"
+      - "[<set>] ([la] luminosità|[l']intensità) [<of> <light>] [<in_here>] [<to>] {brightness_level:brightness}"
+      - "[<set>] [<to>] {brightness_level:brightness} ([la] luminosità|[l']intensità) [<of> <light>] [<in_here>]"
+      - "<set> [<the>] <light> [<in_here>] [<to>] {brightness_level:brightness}"
+    example: "imposta la luminosità al 50%"
+    inferred_domain: "light"
+    response: "brightness_area"
+  - sentences:
+      - "imposta la luminosità al {brightness} per cento"
+    example: "imposta la luminosità al 50 per cento"
+    inferred_domain: "light"
+    response: "brightness_area"
+    speech_to_phrase: true

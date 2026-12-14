@@ -1,0 +1,19 @@
+---
+# HassClimateGetTemperature - floor_only
+# example: qual è la temperatura al primo piano
+# slots: {floor}
+
+language: "it"
+data:
+  - sentences:
+      - "[<what_is>] [la] <temp> [<there_is>] (<in>|<of>|<at>) {floor}"
+      - "[quanto] (è | <there_is> | fa | ci sta) (caldo | freddo) (<in>|<at>|<the>) {floor}"
+      - "quanto (caldo | freddo) [(è | <there_is> | fa | ci sta)] (<in>|<at>|<the>) {floor}"
+      - "quanti gradi [(ci sono | fanno | ci stanno)] (<in>|<at>) {floor}"
+    example: "qual è la temperatura al primo piano"
+    response: "default"
+  - sentences:
+      - "qual è la temperatura al {floor}"
+    example: "qual è la temperatura al Primo piano"
+    response: "default"
+    speech_to_phrase: true
