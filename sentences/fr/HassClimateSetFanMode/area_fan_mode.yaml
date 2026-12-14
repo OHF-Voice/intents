@@ -1,0 +1,17 @@
+---
+# HassClimateSetFanMode - area_fan_mode
+# example: règle le mode de ventilation de la chambre sur faible
+# slots:
+# - {area}
+# - {fan_mode}
+language: fr
+data:
+  # "mode" (or "ventilation") is required: a bare "ventilateur de la chambre"
+  # collides with HassFanSetSpeed.
+  - sentences:
+      # Règle le mode de ventilation de la chambre sur faible
+      - "(<regle>|<mets>) [<le>]<mode_ventilation> <dans> [<le>]{area} (sur|à|en) [mode] {fan_mode}"
+      # Mets la ventilation en mode faible dans la chambre
+      - "(<regle>|<mets>) [<le>]<mode_ventilation> (sur|à|en) [mode] {fan_mode} <dans> [<le>]{area}"
+    example: "règle le mode de ventilation de la chambre sur faible"
+    response: "default"

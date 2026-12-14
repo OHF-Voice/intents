@@ -1,0 +1,23 @@
+---
+# HassClimateGetTemperature - floor_only
+language: fr
+floors:
+  - name: "Premier Étage"
+areas:
+  - name: "Mezzanine"
+    floor: "Premier Étage"
+entities:
+  - name: "Thermostat de la mezzanine"
+    domain: "climate"
+    area: "Mezzanine"
+    state: "21"
+    attributes:
+      current_temperature: 21
+tests:
+  - sentences:
+      - "Quelle est la température au premier étage?"
+      - "Combien fait-il au premier étage?"
+      - "Il fait combien au premier étage?"
+    slots:
+      floor: "Premier Étage"
+    response: "21 degrés"

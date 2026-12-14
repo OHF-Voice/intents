@@ -1,0 +1,13 @@
+---
+# HassVacuumStart - area_only
+# slots: {area}
+
+language: fr
+data:
+  # "aspirateur" is required: "aspire la cuisine" (verb + area) means clean
+  # that area (HassVacuumCleanArea), not start the vacuum that lives there.
+  - sentences:
+      - "(<demarre>|<allume>) [<le>]<aspirateur> <dans> [<le>]{area}"
+      - "<mets> [<le>]<aspirateur> <dans> [<le>]{area} <en_route>"
+    response: "default"
+    example: "démarre l'aspirateur du salon"

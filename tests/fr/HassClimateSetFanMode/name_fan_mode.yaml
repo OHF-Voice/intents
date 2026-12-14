@@ -1,0 +1,15 @@
+---
+# HassClimateSetFanMode - name_fan_mode
+language: fr
+entities:
+  - name: "Thermostat du bureau"
+    domain: "climate"
+tests:
+  - sentences:
+      - "règle le ventilateur du thermostat du bureau sur automatique"
+      - "mets le mode de ventilation du thermostat du bureau en mode auto"
+      - "règle la ventilation du thermostat du bureau sur auto"
+    slots:
+      name: "Thermostat du bureau"
+      fan_mode: "auto"
+    response: "Mode de ventilation réglé sur automatique"

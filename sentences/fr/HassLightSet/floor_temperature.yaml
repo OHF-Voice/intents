@@ -1,0 +1,14 @@
+---
+# HassLightSet - floor_temperature
+language: fr
+data:
+  - sentences:
+      - "<regle> [la] <temperature_couleur> [<de> [<tous>] [<le>]<lumiere>] [<dans>] [<le>]{floor} [à|sur] {color_temperature:temperature}[<kelvin>]"
+      - "(<regle>|<allume>) [<tous>] [<le>]<lumiere> [<dans>] [<le>]{floor} [à|sur] {color_temperature:temperature}<kelvin>"
+      - "(<regle>|<allume>) [<le>]{floor} [à|sur] {color_temperature:temperature}<kelvin>"
+      - "<regle> [la] <temperature_couleur> [<de> [<tous>] [<le>]<lumiere>] [<dans>] [<le>]{floor} (à|en|sur) {color_temperature_names:temperature}"
+      - "(<regle>|<allume>) [<tous>] [<le>]<lumiere> [<dans>] [<le>]{floor} (à|en|sur) {color_temperature_names:temperature}"
+      - "(<regle>|<allume>) [<le>]{floor} (à|en|sur) {color_temperature_names:temperature}"
+    inferred_domain: "light"
+    example: "règle la température de couleur du rez-de-chaussée à 2700 kelvin"
+    response: "temperature"

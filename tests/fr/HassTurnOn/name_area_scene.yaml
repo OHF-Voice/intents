@@ -1,0 +1,24 @@
+---
+# HassTurnOn - name_area_scene
+# example: active la scène mode partie dans le salon
+# slots:
+# - {name}
+# - {area}
+
+language: fr
+entities:
+  - name: "Mode partie"
+    domain: "scene"
+areas:
+  - name: "Salon"
+
+tests:
+  - sentences:
+      - "active la scène mode partie dans le salon"
+      - "active le mode partie du salon"
+      - "lance la scène mode partie au salon"
+      - "active dans le salon la scène mode partie"
+    slots:
+      name: "Mode partie"
+      area: "Salon"
+    response: "Scène activée"
