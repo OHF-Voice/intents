@@ -1,0 +1,15 @@
+---
+# HassLawnMowerStartMowing - name_only
+# example: pon en marcha a Robi
+# slots: {name}
+
+language: "es"
+data:
+  - sentences:
+      - "(<ejecuta>|arranc(a|e|ar|á)|pon[er] en marcha) [a] [el|la] {name}"
+      - "(mand(a|e|ar|á)|env(ía|íe|iar|iá)) [a] [el|la] {name} a <cortar_cesped>"
+      - "que [el|la] {name} (corte|siegue) <cesped>"
+    example: "pon en marcha a Robi"
+    name_domains:
+      - "lawn_mower"
+    response: "default"
