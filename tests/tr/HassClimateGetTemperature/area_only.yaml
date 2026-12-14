@@ -4,14 +4,32 @@
 language: "tr"
 areas:
   - name: "Oturma Odası"
+  - name: "Garaj"
+  - name: "Bodrum"
+  - name: "Depo"
 
 entities:
   - name: "Salon Termostatı"
     domain: "climate"
     area: "Oturma Odası"
-    state: "21"
+    state: "heat"
     attributes:
-      current_temperature: 21
+      current_temperature: 21.5
+  - name: "Garaj Termostatı"
+    domain: "climate"
+    area: "Garaj"
+    state: "unavailable"
+  # Sıcaklık ölçmeyen bir klima: durumu çalışma modu, sayıya çevrilmemeli.
+  - name: "Bodrum Kliması"
+    domain: "climate"
+    area: "Bodrum"
+    state: "off"
+  - name: "Depo Termostatı"
+    domain: "climate"
+    area: "Depo"
+    state: "heat"
+    attributes:
+      current_temperature: -1.2
 
 tests:
   - sentences:
@@ -24,4 +42,19 @@ tests:
       - "Oturma Odası sıcaklık kaç derece?"
     slots:
       area: "Oturma Odası"
-    response: "21 derece"
+    response: "21,5 derece"
+  - sentences:
+      - "Garaj kaç derece?"
+    slots:
+      area: "Garaj"
+    response: "Sıcaklık bilinmiyor."
+  - sentences:
+      - "Bodrum kaç derece?"
+    slots:
+      area: "Bodrum"
+    response: "Sıcaklık bilinmiyor."
+  - sentences:
+      - "Depo kaç derece?"
+    slots:
+      area: "Depo"
+    response: "eksi 1,2 derece"

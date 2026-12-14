@@ -2,4 +2,16 @@ language: tr
 responses:
   intents:
     HassClimateGetTemperature:
-      default: "{{ state.state }} derece"
+      # Termostatın durumu çalışma modudur ("heat", "off"); oda sıcaklığı
+      # current_temperature özniteliğinde. Ondalık virgülle yazılır: TTS
+      # "21.5" için "yirmi bir nokta beş" der. Eksi işareti yazıyla: TTS
+      # "-5" için "beş" der.
+      default: >
+        {% set current_temperature = state_attr(state.entity_id, 'current_temperature') %}
+        {% set temperature = (state.state if current_temperature is none else current_temperature) | float(none) %}
+        {% if temperature is none %}
+        Sıcaklık bilinmiyor.
+        {% else %}
+        {% set rounded = temperature | round(1) + 0 %}
+        {{ 'eksi ' if rounded < 0 else '' }}{{ rounded | abs | string | replace('.0', '') | replace('.', ',') }} derece
+        {% endif %}
