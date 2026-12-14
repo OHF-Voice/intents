@@ -6,7 +6,12 @@
 language: "cs"
 data:
   - sentences:
-      - "<oznam> [<vsude>] [že] {message}"
-      - "<oznam> [<vsude>] [následující] zprávu {message}"
+      - "oznam [<vsude>] [že] {message}"
+      - "oznam [<vsude>] [následující] zprávu {message}"
+      # "řekni" alone is also how questions start ("řekni mi vtip"), so it
+      # only broadcasts when "že", "zprávu" or "všem/všude" marks it.
+      - "řekni <vsude> [že] {message}"
+      - "řekni [<vsude>] že {message}"
+      - "řekni [<vsude>] [následující] zprávu {message}"
     example: "oznam že večeře je hotová"
     response: "default"
