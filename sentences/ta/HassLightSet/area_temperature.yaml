@@ -1,0 +1,16 @@
+---
+# HassLightSet - area_temperature
+# example: படுக்கையறை வெப்பநிலையை 2700 கெல்வின் வைக்கவும்
+# slots:
+# - {area}
+# - {temperature}
+
+language: "ta"
+data:
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|ல|-ல)] [<light>] <temperature_word> {color_temperature:temperature}[<kelvin>][<as>] <set>"
+      - "{area}[(-இல்|–இல்|இல்|ல|-ல)] [<light>] <temperature_word> {color_temperature_names:temperature}[<as>] <set>"
+      - "{area}[(-இல்|–இல்|இல்|ல|-ல)] <light> {color_temperature_names:temperature}[<as>] <set>"
+    example: "படுக்கையறை வெப்பநிலையை 2700 கெல்வின் வைக்கவும்"
+    inferred_domain: "light"
+    response: "temperature"
