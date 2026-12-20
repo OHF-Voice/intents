@@ -1,0 +1,69 @@
+---
+# HassGetState - name_state_floor
+# example: முதல் தளம்-இல் கேரேஜ் கதவு திறந்திருக்கா
+
+language: "ta"
+floors:
+  - name: "முதல் தளம்"
+
+areas:
+  - name: "கேரேஜ்"
+    floor: "முதல் தளம்"
+  - name: "படுக்கையறை"
+    floor: "முதல் தளம்"
+  - name: "அலுவலகம்"
+    floor: "முதல் தளம்"
+  - name: "நுழைவாயில்"
+    floor: "முதல் தளம்"
+
+entities:
+  - name: "கேரேஜ் கதவு"
+    domain: "cover"
+    state: "open"
+    area: "கேரேஜ்"
+  - name: "முன் கதவு"
+    domain: "lock"
+    state: "locked"
+    area: "நுழைவாயில்"
+  - name: "ஸ்கைலைட்"
+    domain: "binary_sensor"
+    state: "on"
+    area: "படுக்கையறை"
+  - name: "மோஷன் சென்சார்"
+    domain: "binary_sensor"
+    state: "on"
+    area: "அலுவலகம்"
+
+tests:
+  - sentences:
+      - "முதல் தளம்-இல் கேரேஜ் கதவு திறந்திருக்கா"
+      - "கேரேஜ் கதவு முதல் தளம்-இல் திறந்திருக்கா"
+    slots:
+      name: "கேரேஜ் கதவு"
+      state: "open"
+      floor: "முதல் தளம்"
+    response: "ஆம்"
+  - sentences:
+      - "முதல் தளம்-இல் முன் கதவு பூட்டியிருக்கா"
+      - "முன் கதவு முதல் தளம்-இல் பூட்டியிருக்கா"
+    slots:
+      name: "முன் கதவு"
+      state: "locked"
+      floor: "முதல் தளம்"
+    response: "ஆம்"
+  - sentences:
+      - "முதல் தளம்-இல் ஸ்கைலைட் திறந்திருக்கா"
+      - "ஸ்கைலைட் முதல் தளம்-இல் திறந்திருக்கா"
+    slots:
+      name: "ஸ்கைலைட்"
+      state: "on"
+      floor: "முதல் தளம்"
+    response: "ஆம்"
+  - sentences:
+      - "முதல் தளம்-இல் மோஷன் சென்சார் யாராவது இருக்காங்களா"
+      - "மோஷன் சென்சார் முதல் தளம்-இல் யாராவது இருக்காங்களா"
+    slots:
+      name: "மோஷன் சென்சார்"
+      state: "on"
+      floor: "முதல் தளம்"
+    response: "ஆம்"

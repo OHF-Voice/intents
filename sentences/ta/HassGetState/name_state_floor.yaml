@@ -1,0 +1,45 @@
+---
+# HassGetState - name_state_floor
+# example: முதல் தளம்-இல் கேரேஜ் கதவு திறந்திருக்கா
+# slots:
+# - {name}
+# - {state}
+# - {floor}
+
+language: "ta"
+data:
+  # covers
+  - sentences:
+      - "{floor}[(-இல்|–இல்|இல்|ல|-ல)] {name} {cover_states:state}"
+      - "{name} {floor}[(-இல்|–இல்|இல்|ல|-ல)] {cover_states:state}"
+    example: "முதல் தளம்-இல் கேரேஜ் கதவு திறந்திருக்கா"
+    name_domains:
+      - "cover"
+    response: "one_yesno"
+
+  # locks
+  - sentences:
+      - "{floor}[(-இல்|–இல்|இல்|ல|-ல)] {name} {lock_states:state}"
+      - "{name} {floor}[(-இல்|–இல்|இல்|ல|-ல)] {lock_states:state}"
+    example: "முதல் தளம்-இல் முன் கதவு பூட்டியிருக்கா"
+    name_domains:
+      - "lock"
+    response: "one_yesno"
+
+  # binary sensors - openings
+  - sentences:
+      - "{floor}[(-இல்|–இல்|இல்|ல|-ல)] {name} {bs_open_states:state}"
+      - "{name} {floor}[(-இல்|–இல்|இல்|ல|-ல)] {bs_open_states:state}"
+    example: "முதல் தளம்-இல் ஸ்கைலைட் திறந்திருக்கா"
+    name_domains:
+      - "binary_sensor"
+    response: "one_yesno"
+
+  # binary sensors - occupancy
+  - sentences:
+      - "{floor}[(-இல்|–இல்|இல்|ல|-ல)] {name} {bs_occupancy_states:state}"
+      - "{name} {floor}[(-இல்|–இல்|இல்|ல|-ல)] {bs_occupancy_states:state}"
+    example: "முதல் தளம்-இல் அலுவலக சென்சார் யாராவது இருக்காங்களா"
+    name_domains:
+      - "binary_sensor"
+    response: "one_yesno"

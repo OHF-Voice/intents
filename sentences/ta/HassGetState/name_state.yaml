@@ -1,0 +1,52 @@
+---
+# HassGetState - name_state
+# example: கேரேஜ் கதவு திறந்திருக்கா
+# slots:
+# - {name}
+# - {state}
+
+language: "ta"
+data:
+  # on/off domains (light, switch, fan)
+  - sentences:
+      - "{name} {on_off_states:state}"
+    example: "பெட்ரூம் ஃபேன் ஓடுதா"
+    name_domains: "on_off"
+    response: "one_yesno"
+  # English "is the hall light on", said in Tamil script
+  - sentences:
+      - "இஸ் [தி] {name} {on_off_states_en:state}"
+    example: "இஸ் தி ஹால் லைட் ஆன்"
+    name_domains: "on_off"
+    response: "one_yesno"
+
+  # covers and valves (open/closed/...)
+  - sentences:
+      - "{name} {cover_states:state}"
+    example: "கேரேஜ் கதவு திறந்திருக்கா"
+    name_domains: "open_closed"
+    response: "one_yesno"
+
+  # locks (locked/unlocked)
+  - sentences:
+      - "{name} {lock_states:state}"
+    example: "முன் கதவு பூட்டியிருக்கா"
+    name_domains:
+      - "lock"
+    response: "one_yesno"
+
+  # binary sensors - openings (open/closed)
+  - sentences:
+      - "{name} {bs_open_states:state}"
+    example: "பால்கனி கதவு திறந்திருக்கா"
+    name_domains:
+      - "binary_sensor"
+    response: "one_yesno"
+
+  # binary sensors - occupancy
+  - sentences:
+      - "{name} {bs_occupancy_states:state}"
+    example: "அலுவலக சென்சார் யாராவது இருக்காங்களா"
+    name_domains:
+      - "binary_sensor"
+    response: "one_yesno"

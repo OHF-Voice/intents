@@ -2,43 +2,77 @@ language: ta
 responses:
   intents:
     HassGetState:
-      default: "TODO: {{ state.state_with_unit }}"
-      one: "TODO: {{ slots.name | capitalize }} is {{ state.state_with_unit }}
-
-        "
-      one_yesno:
-        "TODO: {% if query.matched %}\n  Yes\n{% else %}\n  No, {{ state.state_with_unit\
-        \ }}\n{% endif %}\n"
-      any:
-        "TODO: {% if query.matched %}\n  {% set match = query.matched | map(attribute=\"\
-        name\") | sort | list %}\n  {% if match | length > 4 %}\n    Yes, {{ match[:3]\
-        \ | join(\", \") }} and {{ (match | length - 3) }} more\n  {%- else -%}\n\
-        \    Yes,\n    {% for name in match -%}\n      {% if not loop.first and not\
-        \ loop.last %}, {% elif loop.last and not loop.first %} and {% endif -%}\n\
-        \      {{ name }}\n    {%- endfor -%}\n  {% endif %}\n{% else %}\n  No\n{%\
-        \ endif %}\n"
-      all:
-        "TODO: {% if not query.unmatched: %}\n  Yes\n{% else %}\n  {% set no_match\
-        \ = query.unmatched | map(attribute=\"name\") | sort | list %}\n  {% if no_match\
-        \ | length > 4 %}\n    No, {{ no_match[:3] | join(\", \") }} and {{ (no_match\
-        \ | length - 3) }} more are not {{ slots.state }}\n  {%- else -%}\n    No,\n\
-        \    {% for name in no_match -%}\n      {% if not loop.first and not loop.last\
-        \ %}, {% elif loop.last and not loop.first %} and {% endif -%}\n      {{ name\
-        \ }}\n    {%- endfor %} {% if no_match | length > 1 %}are{% else %}is{% endif\
-        \ %} not {{ slots.state }}\n  {% endif %}\n{% endif %}\n"
-      which:
-        "TODO: {% if not query.matched %}\n  Not any\n{% else: %}\n  {% set match\
-        \ = query.matched | map(attribute=\"name\") | sort | list %}\n  {% if match\
-        \ | length > 4 %}\n    {{ match[:3] | join(\", \") }} and {{ (match | length\
-        \ - 3) }} more\n  {% else %}\n    {%- for name in match -%}\n      {% if not\
-        \ loop.first and not loop.last %}, {% elif loop.last and not loop.first %}\
-        \ and {% endif -%}\n      {{ name }}\n    {%- endfor -%}\n  {% endif %}\n\
-        {% endif %}\n"
-      how_many: "TODO: {{ query.matched | length }}
-
-        "
-      where:
-        "TODO: {% if not query.matched %}\n  Sorry, I am not aware of any person\
-        \ named {{ slots.name | capitalize }}\n{% else: %}\n  {% if state == \"not_home\"\
-        \ %}\n    {{ slots.name | capitalize }} is away\n  {% else %}\n    {{ slots.name\
-        \ | capitalize }} is at {{ state.state }}\n  {% endif %}\n{% endif %}\n"
+      default: "{{ state.state_with_unit }}"
+      one: |
+        {% set m = {"on": "ஆன்ல இருக்கு", "off": "ஆஃப்ல இருக்கு", "open": "திறந்திருக்கு", "closed": "மூடியிருக்கு", "locked": "பூட்டியிருக்கு", "unlocked": "பூட்டாம இருக்கு", "opening": "திறந்துகிட்டு இருக்கு", "closing": "மூடிக்கிட்டு இருக்கு", "home": "வீட்டில் இருக்கு", "not_home": "வீட்டில் இல்லை"} %}
+        {% if state.state in m %}
+          {{ slots.name }} {{ m[state.state] }}
+        {% else %}
+          {{ slots.name }} {{ state.state_with_unit }} ஆக உள்ளது
+        {% endif %}
+      one_yesno: |
+        {% set m = {"on": "ஆன்ல இருக்கு", "off": "ஆஃப்ல இருக்கு", "open": "திறந்திருக்கு", "closed": "மூடியிருக்கு", "locked": "பூட்டியிருக்கு", "unlocked": "பூட்டாம இருக்கு", "opening": "திறந்துகிட்டு இருக்கு", "closing": "மூடிக்கிட்டு இருக்கு", "home": "வீட்டில் இருக்கு", "not_home": "வீட்டில் இல்லை"} %}
+        {% if query.matched %}
+          ஆம்
+        {% else %}
+          இல்லை, {{ m[state.state] if state.state in m else state.state_with_unit }}
+        {% endif %}
+      any: |
+        {% if query.matched %}
+          {% set match = query.matched | map(attribute="name") | sort | list %}
+          {% if match | length > 4 %}
+            ஆம், {{ match[:3] | join(", ") }} மற்றும் இன்னும் {{ (match | length - 3) }}
+          {%- else -%}
+            ஆம்,
+            {% for name in match -%}
+              {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} மற்றும் {% endif -%}
+              {{ name }}
+            {%- endfor -%}
+          {% endif %}
+        {% else %}
+          இல்லை
+        {% endif %}
+      all: |
+        {% if not query.unmatched: %}
+          ஆம்
+        {% else %}
+          {% set n = {"on": "ஆன்ல இல்லை", "off": "ஆஃப்ல இல்லை", "open": "திறந்திருக்கவில்லை", "closed": "மூடியிருக்கவில்லை", "locked": "பூட்டியிருக்கவில்லை", "unlocked": "பூட்டாம இல்லை", "home": "வீட்டில் இல்லை"} %}
+          {% set no_match = query.unmatched | map(attribute="name") | sort | list %}
+          {% set suffix = n[slots.state] if slots.state in n else slots.state ~ "-இல் இல்லை" %}
+          {% if no_match | length > 4 %}
+            இல்லை, {{ no_match[:3] | join(", ") }} மற்றும் இன்னும் {{ (no_match | length - 3) }} {{ suffix }}
+          {%- else -%}
+            இல்லை,
+            {% for name in no_match -%}
+              {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} மற்றும் {% endif -%}
+              {{ name }}
+            {%- endfor %} {{ suffix }}
+          {% endif %}
+        {% endif %}
+      which: |
+        {% if not query.matched %}
+          எதுவும் இல்லை
+        {% else: %}
+          {% set match = query.matched | map(attribute="name") | sort | list %}
+          {% if match | length > 4 %}
+            {{ match[:3] | join(", ") }} மற்றும் இன்னும் {{ (match | length - 3) }}
+          {% else %}
+            {%- for name in match -%}
+              {% if not loop.first and not loop.last %}, {% elif loop.last and not loop.first %} மற்றும் {% endif -%}
+              {{ name }}
+            {%- endfor -%}
+          {% endif %}
+        {% endif %}
+      how_many: "{{ query.matched | length }}"
+      where: |
+        {% if not query.matched %}
+          மன்னிக்கவும், {{ slots.name }} என்ற பெயரில் யாரையும் எனக்குத் தெரியாது
+        {% else: %}
+          {% if state.state == "not_home" %}
+            {{ slots.name }} வீட்டில் இல்லை
+          {% elif state.state == "home" %}
+            {{ slots.name }} வீட்டில் இருக்கிறார்
+          {% else %}
+            {{ slots.name }} {{ state.state }}-இல் இருக்கிறார்
+          {% endif %}
+        {% endif %}
