@@ -278,6 +278,10 @@ INTENTS_SCHEMA = vol.Schema(
 INTENT_ERRORS = {
     "no_intent",
     "handle_error",
+    "media_not_found",
+    "media_artist_not_found",
+    "media_track_not_found",
+    "media_album_not_found",
     "no_area",
     "no_floor",
     "no_domain",
