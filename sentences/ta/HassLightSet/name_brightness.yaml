@@ -1,0 +1,17 @@
+---
+# HassLightSet - name_brightness
+# example: மேசை லாம்பு பிரகாசத்தை 50 சதவீதம் வைக்கவும்
+# slots:
+# - {name}
+# - {brightness}
+
+language: "ta"
+data:
+  - sentences:
+      - "{name}[(-ஐ|–ஐ|ஐ)] [<brightness_word>] {brightness}[<percent>][<as>] <set>"
+      - "{name}[(-ஐ|–ஐ|ஐ)] <brightness_word> {brightness}[<percent>]"
+      - "{name}[(-ஐ|–ஐ|ஐ)] [<brightness_word>] {brightness_level:brightness}[<as>] <set>"
+    example: "மேசை லாம்பு பிரகாசத்தை 50 சதவீதம் வைக்கவும்"
+    name_domains:
+      - "light"
+    response: "brightness"
