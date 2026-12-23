@@ -1,0 +1,15 @@
+---
+# HassClimateGetTemperature - name_only
+# example: ஏசி டெம்பரேச்சர் எவ்வளவு
+# slots: {name}
+
+language: "ta"
+data:
+  - sentences:
+      - "[<climate_now>] {name}[(<climate_loc>|<climate_gen>)] [<climate_now>] <climate_temp> [<climate_now>] <climate_ask>"
+      - "[<climate_now>] {name}[<climate_loc>] [<climate_now>] <climate_how_hot>"
+      - "[<climate_now>] <climate_temp> {name}[<climate_loc>] <climate_ask>"
+    example: "ஏசி டெம்பரேச்சர் எவ்வளவு"
+    name_domains:
+      - "climate"
+    response: "default"
