@@ -1,0 +1,22 @@
+---
+language: "ta"
+
+expansion_rules:
+  # optional determiner / "still" before the timer
+  timer_status_det: "(என்|என்னோட|அந்த|இந்த)"
+  # "in" endings on an area, optionally followed by "that is in"
+  timer_status_area_in: "(இல்|-இல்|யில்|-யில்|யில|ல|-ல)[ (உள்ள|இருக்கிற|இருக்குற)]"
+  # "for" endings on a timer name
+  timer_status_name_for: "(க்கான|-க்கான|வுக்கான|க்கு வைத்த|-க்கு வைத்த|வுக்கு வைத்த)"
+  # duration the timer was started with, with "for" and "set for" forms
+  timer_status_start_hour: "(<timer_hour_bare>|மணி நேரத்துக்கான|மணிநேரத்துக்கான|மணி நேரத்திற்கான|(மணி நேரத்துக்கு|மணிநேரத்துக்கு) (வைத்த|வச்ச|வெச்ச))"
+  timer_status_start_minute: "(<timer_minute_bare>|நிமிடத்துக்கான|நிமிஷத்துக்கான|நிமிடத்திற்கான|(நிமிடத்துக்கு|நிமிஷத்துக்கு) (வைத்த|வச்ச|வெச்ச))"
+  timer_status_start_second: "(<timer_second_bare>|வினாடிக்கான|நொடிக்கான|(வினாடிக்கு|நொடிக்கு|செகண்டுக்கு) (வைத்த|வச்ச|வெச்ச))"
+  # the timer word itself, and with an "in" ending
+  timer_status_word: "(டைமர்|டைமர்கள்|நேரங்காட்டி)"
+  timer_status_word_in: "(டைமர்ல|டைமர்-ல|டைமரில்|டைமர்களில்|நேரங்காட்டியில்)"
+  timer_status_how: "(எவ்வளவு|எவ்ளோ) நேரம்"
+  timer_status_left: "(மீதி|மீதம்|பாக்கி)"
+  timer_status_is: "(இருக்கு|இருக்கிறது|உள்ளது)"
+  # every way of asking; each one contains the timer word
+  timer_status_query: "(<timer_status_word> [இன்னும்] <timer_status_how> [<timer_status_left>] <timer_status_is>|<timer_status_word_in> [இன்னும்] <timer_status_how> [<timer_status_left>] [<timer_status_is>]|<timer_status_word> (எப்ப|எப்போ|எப்போது) முடியும்|<timer_status_word> ஸ்டேட்டஸ்[ (என்ன|சொல்லு|சொல்லுங்க)]|(<timer_status_word>|டைமரின்) (நிலை|நிலைமை) என்ன|<timer_status_word> முடிய [இன்னும்] <timer_status_how> [(இருக்கு|ஆகும்)])"

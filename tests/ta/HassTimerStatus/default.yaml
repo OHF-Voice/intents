@@ -1,0 +1,310 @@
+---
+language: "ta"
+tests:
+  - sentences:
+      - "டைமர் எவ்வளவு நேரம் இருக்கு"
+      - "டைமர் இன்னும் எவ்ளோ நேரம் மீதி இருக்கிறது"
+      - "டைமர் எவ்வளவு நேரம் மீதம் உள்ளது"
+      - "டைமர் இன்னும் எவ்வளவு நேரம் பாக்கி இருக்கு"
+      - "டைமர்ல எவ்வளவு நேரம்"
+      - "டைமரில் இன்னும் எவ்ளோ நேரம் மீதி"
+      - "டைமர்ல இன்னும் எவ்ளோ நேரம் பாக்கி இருக்கு"
+      - "டைமர் எப்ப முடியும்"
+      - "டைமர் எப்போ முடியும்"
+      - "டைமர் எப்போது முடியும்"
+      - "டைமர் ஸ்டேட்டஸ்"
+      - "டைமர் ஸ்டேட்டஸ் என்ன"
+      - "டைமர் ஸ்டேட்டஸ் சொல்லு"
+      - "டைமர் ஸ்டேட்டஸ் சொல்லுங்க"
+      - "டைமர் நிலை என்ன"
+      - "டைமரின் நிலைமை என்ன"
+      - "டைமர் முடிய எவ்வளவு நேரம்"
+      - "டைமர் முடிய இன்னும் எவ்ளோ நேரம் ஆகும்"
+      - "டைமர் முடிய எவ்வளவு நேரம் இருக்கு"
+      - "இன்னும் டைமர்ல எவ்வளவு நேரம் இருக்கு"
+      - "என் டைமர் எப்போ முடியும்"
+      - "என்னோட டைமர்கள் ஸ்டேட்டஸ் என்ன"
+    timers:
+      - is_active: true
+        total_seconds_left: 300
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 5
+        start_seconds: 0
+    response: "5 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers: []
+    response: "டைமர் எதுவும் இல்லை."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: false
+        total_seconds_left: 300
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 10
+        start_seconds: 0
+    response: "டைமர் நிறுத்தி வைக்கப்பட்டுள்ளது. 5 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: false
+        total_seconds_left: 300
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 10
+        start_seconds: 0
+      - is_active: false
+        total_seconds_left: 120
+        rounded_hours_left: 0
+        rounded_minutes_left: 2
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 3
+        start_seconds: 0
+    response: "2 டைமர்கள் நிறுத்தி வைக்கப்பட்டுள்ளன."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 4800
+        rounded_hours_left: 1
+        rounded_minutes_left: 20
+        rounded_seconds_left: 0
+        start_hours: 2
+        start_minutes: 0
+        start_seconds: 0
+    response: "1 மணி நேரம் 20 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 3600
+        rounded_hours_left: 1
+        rounded_minutes_left: 0
+        rounded_seconds_left: 0
+        start_hours: 2
+        start_minutes: 0
+        start_seconds: 0
+    response: "1 மணி நேரம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 7800
+        rounded_hours_left: 2
+        rounded_minutes_left: 10
+        rounded_seconds_left: 0
+        start_hours: 3
+        start_minutes: 0
+        start_seconds: 0
+    response: "2 மணி நேரம் 10 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 7200
+        rounded_hours_left: 2
+        rounded_minutes_left: 0
+        rounded_seconds_left: 0
+        start_hours: 3
+        start_minutes: 0
+        start_seconds: 0
+    response: "2 மணி நேரம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 90
+        rounded_hours_left: 0
+        rounded_minutes_left: 1
+        rounded_seconds_left: 30
+        start_hours: 0
+        start_minutes: 5
+        start_seconds: 0
+    response: "1 நிமிடம் 30 வினாடி மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 60
+        rounded_hours_left: 0
+        rounded_minutes_left: 1
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 5
+        start_seconds: 0
+    response: "1 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 310
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 10
+        start_hours: 0
+        start_minutes: 10
+        start_seconds: 0
+    response: "5 நிமிடம் 10 வினாடி மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 1
+        rounded_hours_left: 0
+        rounded_minutes_left: 0
+        rounded_seconds_left: 1
+        start_hours: 0
+        start_minutes: 0
+        start_seconds: 30
+    response: "1 வினாடி மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 20
+        rounded_hours_left: 0
+        rounded_minutes_left: 0
+        rounded_seconds_left: 20
+        start_hours: 0
+        start_minutes: 0
+        start_seconds: 30
+    response: "20 வினாடி மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 300
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 10
+        start_seconds: 0
+      - is_active: true
+        total_seconds_left: 480
+        rounded_hours_left: 0
+        rounded_minutes_left: 8
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 15
+        start_seconds: 0
+    response: "2 டைமர்கள் இயங்குகின்றன. 10 நிமிட டைமரில் 5 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 300
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 10
+        start_seconds: 0
+        name: "பாஸ்தா"
+      - is_active: false
+        total_seconds_left: 480
+        rounded_hours_left: 0
+        rounded_minutes_left: 8
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 15
+        start_seconds: 0
+    response: "1 டைமர் நிறுத்தி வைக்கப்பட்டுள்ளது. 10 நிமிட பாஸ்தா டைமரில் 5 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 3900
+        rounded_hours_left: 1
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_hours: 1
+        start_minutes: 30
+        start_seconds: 0
+        area: "சமையலறை"
+      - is_active: false
+        total_seconds_left: 480
+        rounded_hours_left: 0
+        rounded_minutes_left: 8
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 15
+        start_seconds: 0
+      - is_active: false
+        total_seconds_left: 540
+        rounded_hours_left: 0
+        rounded_minutes_left: 9
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 20
+        start_seconds: 0
+    response: "2 டைமர்கள் நிறுத்தி வைக்கப்பட்டுள்ளன. 1 மணி 30 நிமிட சமையலறை டைமரில் 1 மணி நேரம் 5 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 300
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_hours: 1
+        start_minutes: 0
+        start_seconds: 0
+      - is_active: true
+        total_seconds_left: 3600
+        rounded_hours_left: 1
+        rounded_minutes_left: 0
+        rounded_seconds_left: 0
+        start_hours: 2
+        start_minutes: 0
+        start_seconds: 0
+    response: "2 டைமர்கள் இயங்குகின்றன. 1 மணி நேர டைமரில் 5 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 60
+        rounded_hours_left: 0
+        rounded_minutes_left: 1
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 2
+        start_seconds: 30
+      - is_active: true
+        total_seconds_left: 480
+        rounded_hours_left: 0
+        rounded_minutes_left: 8
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 15
+        start_seconds: 0
+    response: "2 டைமர்கள் இயங்குகின்றன. 2 நிமிடம் 30 வினாடி டைமரில் 1 நிமிடம் மீதி உள்ளது."
+  - sentences:
+      - "டைமர் ஸ்டேட்டஸ்"
+    timers:
+      - is_active: true
+        total_seconds_left: 20
+        rounded_hours_left: 0
+        rounded_minutes_left: 0
+        rounded_seconds_left: 20
+        start_hours: 0
+        start_minutes: 0
+        start_seconds: 45
+      - is_active: true
+        total_seconds_left: 480
+        rounded_hours_left: 0
+        rounded_minutes_left: 8
+        rounded_seconds_left: 0
+        start_hours: 0
+        start_minutes: 15
+        start_seconds: 0
+    response: "2 டைமர்கள் இயங்குகின்றன. 45 வினாடி டைமரில் 20 வினாடி மீதி உள்ளது."
