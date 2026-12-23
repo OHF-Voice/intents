@@ -1,0 +1,25 @@
+---
+language: "ta"
+
+expansion_rules:
+  # "remove / decrease" verbs (formal and spoken)
+  timer_dec_verb: "(குறை|குறைக்கவும்|குறைங்க|குறைச்சிடு|கம்மி (பண்ணு|பண்ணுங்க|செய்)|கழி|கழிக்கவும்|கழிச்சிடு|எடு|எடுத்திடு|எடுங்க|நீக்கு|நீக்கவும்)"
+  # the timer being removed from
+  timer_dec_timer: "((டைமர்|டைமர்-)ல[ இருந்து]|டைமரில்[ இருந்து]|டைமரிலிருந்து|டைமர்லேருந்து|டைமரை|டைமரைத்|டைமர்|நேரங்காட்டியில்[ இருந்து]|நேரங்காட்டியிலிருந்து|நேரங்காட்டியை|நேரங்காட்டி)"
+  # optional determiner
+  timer_dec_det: "(என்|என்னோட|அந்த|இந்த)"
+  # optional "more / extra" before the amount
+  timer_dec_extra: "(இன்னும்|கூடுதலா|கூடுதலாக|எக்ஸ்ட்ரா)"
+  # "in" endings on an area, optionally followed by "that is in"
+  timer_dec_area_in: "(இல்|-இல்|யில்|-யில்|யில|ல|-ல)[ (உள்ள|இருக்கிற|இருக்குற)]"
+  # "for" endings on a timer name
+  timer_dec_name_for: "(க்கான|-க்கான|வுக்கான|க்கு வைத்த|-க்கு வைத்த|வுக்கு வைத்த)"
+  # amount, last unit: bare or accusative only. A "to" ending (-க்கு) means
+  # "set to", which this intent cannot do, so it must not be accepted here.
+  timer_dec_hour: "(<timer_hour_bare>|மணி நேரத்தை|மணிநேரத்தை)"
+  timer_dec_minute: "(<timer_minute_bare>|நிமிடத்தை|நிமிஷத்தை|நிமிடங்களை)"
+  timer_dec_second: "(<timer_second_bare>|வினாடியை|விநாடியை|நொடியை|செகண்டை|வினாடிகளை|நொடிகளை)"
+  # duration the timer was started with, with "for" and "set for" forms
+  timer_dec_start_hour: "(<timer_hour_bare>|மணி நேரத்துக்கான|மணிநேரத்துக்கான|மணி நேரத்திற்கான|(மணி நேரத்துக்கு|மணிநேரத்துக்கு) (வைத்த|வச்ச|வெச்ச))"
+  timer_dec_start_minute: "(<timer_minute_bare>|நிமிடத்துக்கான|நிமிஷத்துக்கான|நிமிடத்திற்கான|(நிமிடத்துக்கு|நிமிஷத்துக்கு) (வைத்த|வச்ச|வெச்ச))"
+  timer_dec_start_second: "(<timer_second_bare>|வினாடிக்கான|நொடிக்கான|(வினாடிக்கு|நொடிக்கு|செகண்டுக்கு) (வைத்த|வச்ச|வெச்ச))"

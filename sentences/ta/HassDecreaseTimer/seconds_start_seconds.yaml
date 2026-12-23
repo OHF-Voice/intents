@@ -1,0 +1,12 @@
+---
+# HassDecreaseTimer - seconds_start_seconds
+# example: 45 வினாடி டைமரை 30 வினாடி குறை
+# slots: {start_seconds}, {seconds}
+
+language: "ta"
+data:
+  - sentences:
+      - "[<timer_dec_det>] {timer_seconds:start_seconds}( |-)<timer_dec_start_second> <timer_dec_timer> [<timer_dec_extra>] {timer_seconds:seconds}( |-)<timer_dec_second> <timer_dec_verb>"
+      - "[<timer_dec_extra>] {timer_seconds:seconds}( |-)<timer_dec_second> [<timer_dec_extra>] [<timer_dec_det>] {timer_seconds:start_seconds}( |-)<timer_dec_start_second> <timer_dec_timer> <timer_dec_verb>"
+    example: "45 வினாடி டைமரை 30 வினாடி குறை"
+    response: "default"
