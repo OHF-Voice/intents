@@ -7,7 +7,9 @@ language: "ta"
 data:
   # lights
   - sentences:
-      - "[<here>] [<all>] <onoff_light> <turn_off>"
+      - "<here> [<all>] <onoff_light> <turn_off>"
+      # no <all> without <here>: "all lights" is the whole house (domain_all)
+      - "<onoff_light> <turn_off>"
     example: "லைட்ஸை ஆஃப் செய்யவும்"
     inferred_domain: "light"
     response: "lights_area"
