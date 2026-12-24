@@ -1,0 +1,15 @@
+---
+# HassShoppingListAddItem - item_only
+# example: ஷாப்பிங் லிஸ்ட்ல பால் சேர்
+# slots: {item}
+
+language: "ta"
+data:
+  - sentences:
+      - "[<shopping_list_add_my>] [<shopping_list_add_shop>] <shopping_list_add_to> {shopping_list_item:item} <shopping_list_add_verb>"
+      # item first needs "shopping/grocery", otherwise "ஷாப்பிங் லிஸ்ட்ல சேர்"
+      # (no item) would add "ஷாப்பிங்"
+      - "{shopping_list_item:item} [<shopping_list_add_my>] <shopping_list_add_shop> <shopping_list_add_to> <shopping_list_add_verb>"
+      - "ஆட் {shopping_list_item:item} (டு|டூ) [மை|த|தி] ஷாப்பிங் லிஸ்ட்"
+    example: "ஷாப்பிங் லிஸ்ட்ல பால் சேர்"
+    response: "item_added"
