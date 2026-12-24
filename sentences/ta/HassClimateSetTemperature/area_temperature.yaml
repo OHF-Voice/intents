@@ -1,0 +1,16 @@
+---
+# HassClimateSetTemperature - area_temperature
+# example: பெட்ரூம் வெப்பநிலையை 22 டிகிரிக்கு வை
+# slots:
+# - {area}
+# - {temperature}
+
+language: "ta"
+data:
+  - sentences:
+      - "{area}[(<climate_set_loc>|<climate_set_gen>)] <climate_set_temp> <climate_set_value> <climate_set_verb>"
+      - "{area}[(<climate_set_loc>|<climate_set_gen>)] <climate_set_ac> [<climate_set_temp>] <climate_set_value> <climate_set_verb>"
+      - "{area}[<climate_set_loc>] <climate_set_value_deg> <climate_set_verb>"
+      - "{area}[(<climate_set_loc>|<climate_set_gen>)] (<climate_set_temp>|<climate_set_ac> [<climate_set_temp>]) <climate_set_value_to> <climate_set_change>"
+    example: "பெட்ரூம் வெப்பநிலையை 22 டிகிரிக்கு வை"
+    response: "default"
