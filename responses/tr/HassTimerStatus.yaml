@@ -1,0 +1,72 @@
+---
+language: tr
+responses:
+  intents:
+    HassTimerStatus:
+      # Sayıdan sonra Türkçe'de çoğul eki kullanılmaz:
+      # "5 dakika kaldı", "2 çalışan zamanlayıcı var".
+      # Kalan süre ve başlangıç süresi, İngilizce yanıttaki gibi
+      # en büyük iki birimle anlatılır (saat varken saniye söylenmez).
+      default: >
+        {% set timers = slots.timers %}
+        {% set active = timers | selectattr('is_active') | list %}
+        {% set paused = timers | rejectattr('is_active') | list %}
+        {% if timers | length == 0 %}
+          Zamanlayıcı yok.
+        {% elif active | length == 0 %}
+          {% if paused | length == 1 %}
+            Zamanlayıcı duraklatıldı.
+          {% else %}
+            {{ paused | length }} duraklatılmış zamanlayıcı var.
+          {% endif %}
+        {% else %}
+          {% set next_timer = (active | sort(attribute='total_seconds_left'))[0] %}
+          {% if next_timer.rounded_hours_left > 0 %}
+            {% set remaining = next_timer.rounded_hours_left ~ ' saat' %}
+            {% if next_timer.rounded_minutes_left > 0 %}
+              {% set remaining = remaining ~ ' ' ~ next_timer.rounded_minutes_left ~ ' dakika' %}
+            {% endif %}
+          {% elif next_timer.rounded_minutes_left > 0 %}
+            {% set remaining = next_timer.rounded_minutes_left ~ ' dakika' %}
+            {% if next_timer.rounded_seconds_left > 0 %}
+              {% set remaining = remaining ~ ' ' ~ next_timer.rounded_seconds_left ~ ' saniye' %}
+            {% endif %}
+          {% elif next_timer.rounded_seconds_left > 0 %}
+            {% set remaining = next_timer.rounded_seconds_left ~ ' saniye' %}
+          {% else %}
+            {% set remaining = '' %}
+          {% endif %}
+          {% if active | length > 1 %}
+            {{ active | length }} çalışan zamanlayıcı var.
+          {% endif %}
+          {% if paused | length > 0 %}
+            {{ paused | length }} duraklatılmış zamanlayıcı var.
+          {% endif %}
+          {% if remaining %}
+            {{ remaining }} kaldı.
+          {% else %}
+            Bitmek üzere.
+          {% endif %}
+          {% if timers | length > 1 %}
+            {% if next_timer.start_hours and next_timer.start_minutes %}
+              {% set duration = next_timer.start_hours ~ ' saat ' ~ next_timer.start_minutes ~ ' dakikalık' %}
+            {% elif next_timer.start_hours %}
+              {% set duration = next_timer.start_hours ~ ' saatlik' %}
+            {% elif next_timer.start_minutes and next_timer.start_seconds %}
+              {% set duration = next_timer.start_minutes ~ ' dakika ' ~ next_timer.start_seconds ~ ' saniyelik' %}
+            {% elif next_timer.start_minutes %}
+              {% set duration = next_timer.start_minutes ~ ' dakikalık' %}
+            {% elif next_timer.start_seconds %}
+              {% set duration = next_timer.start_seconds ~ ' saniyelik' %}
+            {% else %}
+              {% set duration = '' %}
+            {% endif %}
+            {% set owner = next_timer.name or next_timer.area or '' %}
+            {% if owner %}
+              {% set label = (duration ~ ' ' if duration else '') ~ owner ~ ' zamanlayıcısı' %}
+            {% else %}
+              {% set label = (duration ~ ' ' if duration else '') ~ 'zamanlayıcı' %}
+            {% endif %}
+            En erken bitecek olan {{ label }}.
+          {% endif %}
+        {% endif %}
