@@ -2,4 +2,9 @@ language: ta
 responses:
   intents:
     HassShoppingListCompleteItem:
-      item_completed: "TODO: Checked off {{ slots.item }}"
+      item_completed: |
+        {% if slots.completed_items is defined and not slots.completed_items %}
+          {{ slots.item }} லிஸ்ட்டில் இல்லை
+        {% else %}
+          {{ slots.item }} டிக் செய்தேன்
+        {% endif %}
