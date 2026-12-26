@@ -1,0 +1,129 @@
+language: my
+floors:
+  - name: First Floor
+  - name: Second Floor
+areas:
+  - name: Kitchen
+    floor: First Floor
+  - name: Hallway
+    floor: First Floor
+  - name: Loft
+    floor: Second Floor
+entities:
+  - name: Loft Light
+    domain: light
+    state: "on"
+    area: Loft
+  - name: Kitchen Light
+    domain: light
+    state: "on"
+    area: Kitchen
+  - name: Kitchen Lamp
+    domain: light
+    state: "off"
+    area: Kitchen
+  - name: Kitchen Fan
+    domain: fan
+    state: "on"
+    area: Kitchen
+  - name: Range Hood
+    domain: fan
+    state: "off"
+    area: Kitchen
+  - name: Counter Switch
+    domain: switch
+    state: "on"
+    area: Kitchen
+  - name: Disposal Switch
+    domain: switch
+    state: "off"
+    area: Kitchen
+  - name: Hall Lock
+    domain: lock
+    state: locked
+    area: Hallway
+  - name: Closet Lock
+    domain: lock
+    state: unlocked
+    area: Hallway
+tests:
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: Yes, Kitchen Light
+  - sentences: []
+    slots:
+      state: "off"
+      floor: First Floor
+    response: No, Kitchen Light is not off
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: Kitchen Light
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: "1"
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: Yes, Kitchen Fan
+  - sentences: []
+    slots:
+      state: "off"
+      floor: First Floor
+    response: No, Kitchen Fan is not off
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: Kitchen Fan
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: "1"
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: Yes, Counter Switch
+  - sentences: []
+    slots:
+      state: "off"
+      floor: First Floor
+    response: No, Counter Switch is not off
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: Counter Switch
+  - sentences: []
+    slots:
+      state: "on"
+      floor: First Floor
+    response: "1"
+  - sentences: []
+    slots:
+      state: unlocked
+      floor: First Floor
+    response: Yes, Closet Lock
+  - sentences: []
+    slots:
+      state: locked
+      floor: First Floor
+    response: No, Closet Lock is not locked
+  - sentences: []
+    slots:
+      state: unlocked
+      floor: First Floor
+    response: Closet Lock
+  - sentences: []
+    slots:
+      state: locked
+      floor: First Floor
+    response: "1"

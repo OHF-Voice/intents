@@ -1,0 +1,128 @@
+language: my
+entities:
+  - name: Light A
+    domain: light
+    state: "on"
+  - name: Light B
+    domain: light
+    state: "on"
+  - name: Light C
+    domain: light
+    state: "on"
+  - name: Light D
+    domain: light
+    state: "on"
+  - name: Light E
+    domain: light
+    state: "on"
+  - name: Light F
+    domain: light
+    state: "off"
+  - name: Attic Fan
+    domain: fan
+    state: "on"
+  - name: Ceiling Fan
+    domain: fan
+    state: "on"
+  - name: Bathroom Fan
+    domain: fan
+    state: "off"
+  - name: Outlet Switch
+    domain: switch
+    state: "on"
+  - name: Porch Switch
+    domain: switch
+    state: "off"
+  - name: Front Door
+    domain: lock
+    state: locked
+  - name: Back Door
+    domain: lock
+    state: unlocked
+  - name: Jane
+    domain: person
+    state: home
+  - name: John
+    domain: person
+    state: not_home
+tests:
+  - sentences: []
+    slots:
+      state: "on"
+    response: Yes, Light A, Light B, Light C and 2 more
+  - sentences: []
+    slots:
+      state: "off"
+    response: No, Light A, Light B, Light C and 2 more are not off
+  - sentences: []
+    slots:
+      state: "on"
+    response: Light A, Light B, Light C and 2 more
+  - sentences: []
+    slots:
+      state: "on"
+    response: "5"
+  - sentences: []
+    slots:
+      state: "on"
+    response: Yes, Attic Fan and Ceiling Fan
+  - sentences: []
+    slots:
+      state: "off"
+    response: No, Attic Fan and Ceiling Fan are not off
+  - sentences: []
+    slots:
+      state: "on"
+    response: Attic Fan and Ceiling Fan
+  - sentences: []
+    slots:
+      state: "on"
+    response: "2"
+  - sentences: []
+    slots:
+      state: "on"
+    response: Yes, Outlet Switch
+  - sentences: []
+    slots:
+      state: "off"
+    response: No, Outlet Switch is not off
+  - sentences: []
+    slots:
+      state: "on"
+    response: Outlet Switch
+  - sentences: []
+    slots:
+      state: "on"
+    response: "1"
+  - sentences: []
+    slots:
+      state: unlocked
+    response: Yes, Back Door
+  - sentences: []
+    slots:
+      state: locked
+    response: No, Back Door is not locked
+  - sentences: []
+    slots:
+      state: unlocked
+    response: Back Door
+  - sentences: []
+    slots:
+      state: locked
+    response: "1"
+  - sentences: []
+    slots:
+      state: home
+    response: Yes, Jane
+  - sentences: []
+    slots:
+      state: home
+    response: No, John is not home
+  - sentences: []
+    slots:
+      state: home
+    response: Jane
+  - sentences: []
+    slots:
+      state: home
+    response: "1"

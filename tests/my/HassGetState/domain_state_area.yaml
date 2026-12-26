@@ -1,0 +1,123 @@
+language: my
+areas:
+  - name: Kitchen
+  - name: Hallway
+  - name: Living Room
+entities:
+  - name: Living Room Light
+    domain: light
+    state: "on"
+    area: Living Room
+  - name: Kitchen Light
+    domain: light
+    state: "on"
+    area: Kitchen
+  - name: Kitchen Lamp
+    domain: light
+    state: "off"
+    area: Kitchen
+  - name: Kitchen Fan
+    domain: fan
+    state: "on"
+    area: Kitchen
+  - name: Range Hood
+    domain: fan
+    state: "off"
+    area: Kitchen
+  - name: Counter Switch
+    domain: switch
+    state: "on"
+    area: Kitchen
+  - name: Disposal Switch
+    domain: switch
+    state: "off"
+    area: Kitchen
+  - name: Hall Lock
+    domain: lock
+    state: locked
+    area: Hallway
+  - name: Closet Lock
+    domain: lock
+    state: unlocked
+    area: Hallway
+tests:
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: Yes, Kitchen Light
+  - sentences: []
+    slots:
+      state: "off"
+      area: Kitchen
+    response: No, Kitchen Light is not off
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: Kitchen Light
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: "1"
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: Yes, Kitchen Fan
+  - sentences: []
+    slots:
+      state: "off"
+      area: Kitchen
+    response: No, Kitchen Fan is not off
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: Kitchen Fan
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: "1"
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: Yes, Counter Switch
+  - sentences: []
+    slots:
+      state: "off"
+      area: Kitchen
+    response: No, Counter Switch is not off
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: Counter Switch
+  - sentences: []
+    slots:
+      state: "on"
+      area: Kitchen
+    response: "1"
+  - sentences: []
+    slots:
+      state: unlocked
+      area: Hallway
+    response: Yes, Closet Lock
+  - sentences: []
+    slots:
+      state: locked
+      area: Hallway
+    response: No, Closet Lock is not locked
+  - sentences: []
+    slots:
+      state: unlocked
+      area: Hallway
+    response: Closet Lock
+  - sentences: []
+    slots:
+      state: locked
+      area: Hallway
+    response: "1"

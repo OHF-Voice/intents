@@ -1,0 +1,72 @@
+# HassTurnOff - name_only
+# example: မျက်နှာကြက်မီး ပိတ်ပါ
+# slots: {name}
+
+language: my
+data:
+  # off-able domains
+  - sentences:
+      - "{name} [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+      - "{name} [ကို] (ရပ်|ရပ်ပါ|ရပ်လိုက်ပါ)"
+    example: "မျက်နှာကြက်မီး ပိတ်ပါ"
+    name_domains: default
+    response: default
+
+  # lights named with a trailing "light(s)/lamp(s)" word
+  - sentences:
+      - "{name} (မီး|မီးလုံး|မီးအိမ်) [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+    example: "စားပွဲတင် မီး ပိတ်ပါ"
+    name_domains:
+      - light
+    response: default
+
+  # covers
+  - sentences:
+      - "{name} [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+    example: "တံခါး ပိတ်ပါ"
+    name_domains:
+      - cover
+    response: cover
+
+  # valves
+  - sentences:
+      - "{name} [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+    example: "ရေဘုံဘိုင် ပိတ်ပါ"
+    name_domains:
+      - valve
+    response: valve
+
+  # locks (unlock)
+  - sentences:
+      - "{name} [ကို] (သော့ဖွင့်|သော့ဖွင့်ပါ|သော့ဖွင့်ပေးပါ|လော့ဖွင့်ပါ)"
+    example: "အိမ်ရှေ့တံခါး သော့ဖွင့်ပါ"
+    name_domains:
+      - lock
+    response: lock
+
+  # Speech-to-Phrase: lean subset of the blocks above.
+  - sentences:
+      - "{name} ပိတ်ပါ"
+      - "{name} ပိတ်ပေးပါ"
+    name_domains:
+      - light
+      - switch
+      - fan
+      - media_player
+      - input_boolean
+    response: default
+    speech_to_phrase: true
+
+  - sentences:
+      - "{name} ပိတ်ပါ"
+    name_domains:
+      - cover
+    response: cover
+    speech_to_phrase: true
+
+  - sentences:
+      - "{name} သော့ဖွင့်ပါ"
+    name_domains:
+      - lock
+    response: lock
+    speech_to_phrase: true

@@ -1,0 +1,52 @@
+language: my
+floors:
+  - name: Second Floor
+areas:
+  - name: Bedroom
+    floor: Second Floor
+  - name: Lobby
+    floor: First Floor
+entities:
+  - name: Lobby Window
+    domain: cover
+    state: open
+    area: Lobby
+    attributes:
+      device_class: window
+  - name: Bedroom Window
+    domain: cover
+    state: open
+    area: Bedroom
+    attributes:
+      device_class: window
+  - name: Nursery Window
+    domain: cover
+    state: closed
+    area: Bedroom
+    attributes:
+      device_class: window
+tests:
+  - sentences: []
+    slots:
+      device_class: window
+      state: open
+      floor: Second Floor
+    response: Yes, Bedroom Window
+  - sentences: []
+    slots:
+      device_class: window
+      state: closed
+      floor: Second Floor
+    response: No, Bedroom Window is not closed
+  - sentences: []
+    slots:
+      device_class: window
+      state: open
+      floor: Second Floor
+    response: Bedroom Window
+  - sentences: []
+    slots:
+      device_class: window
+      state: open
+      floor: Second Floor
+    response: "1"

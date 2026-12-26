@@ -1,0 +1,48 @@
+# HassTurnOff - name_area
+# example: မီးဖိုချောင် ထဲက မျက်နှာကြက်မီး ပိတ်ပါ
+# slots:
+# - {name}
+# - {area}
+
+language: my
+data:
+  # off-able domains
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+      - "{area} {name} [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+    example: "မီးဖိုချောင် ထဲက မျက်နှာကြက်မီး ပိတ်ပါ"
+    name_domains: default
+    response: default
+
+  # lights named with a trailing "light(s)/lamp(s)" word
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} (မီး|မီးလုံး|မီးအိမ်) [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+      - "{area} {name} (မီး|မီးလုံး|မီးအိမ်) [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+    example: "မီးဖိုချောင် ထဲက စားပွဲတင် မီး ပိတ်ပါ"
+    name_domains:
+      - light
+    response: default
+
+  # covers
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+    example: "ဧည့်ခန်း ထဲက လိုက်ကာ ပိတ်ပါ"
+    name_domains:
+      - cover
+    response: cover
+
+  # valves
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (ပိတ်|ပိတ်ပါ|ပိတ်ပေး|ပိတ်ပေးပါ|ပိတ်လိုက်ပါ)"
+    example: "မီးဖိုချောင် ထဲက ရေဘုံဘိုင် ပိတ်ပါ"
+    name_domains:
+      - valve
+    response: valve
+
+  # locks (unlock)
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (သော့ဖွင့်|သော့ဖွင့်ပါ|သော့ဖွင့်ပေးပါ|လော့ဖွင့်ပါ)"
+    example: "မီးဖိုချောင် ထဲက အိမ်ရှေ့တံခါး သော့ဖွင့်ပါ"
+    name_domains:
+      - lock
+    response: lock
