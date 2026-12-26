@@ -1,0 +1,16 @@
+---
+# HassSetVolume - area_only
+# example: வரவேற்பறையில் ஒலி அளவை 90 ஆக வைக்கவும்
+# slots:
+# - {area}
+# - {volume_level}
+
+language: "ta"
+data:
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|யில|ல|-ல)] <volume_word> <volume_level> <volume_set>"
+      - "{area}[(-இல்|–இல்|இல்|யில்|யில|ல|-ல)] <volume_word> <volume_level_to> <volume_change>"
+      - "<volume_word> {area}[(-இல்|–இல்|இல்|யில்|யில|ல|-ல)] <volume_level> <volume_set>"
+      - "<volume_word> {area}[(-இல்|–இல்|இல்|யில்|யில|ல|-ல)] <volume_level_to> <volume_change>"
+    example: "வரவேற்பறையில் ஒலி அளவை 90 ஆக வைக்கவும்"
+    response: "default"
