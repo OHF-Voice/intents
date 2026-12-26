@@ -1,0 +1,31 @@
+---
+# HassClimateSetFanMode - fan_mode_only
+
+language: "it"
+tests:
+  - sentences:
+      - "imposta la modalità della ventola su automatico"
+      - "metti la modalità ventola in automatico"
+      - "modalità ventilatore su auto"
+    slots:
+      fan_mode: "auto"
+    response: "Modalità ventola impostata su automatico"
+
+  - sentences:
+      - "imposta la modalità del ventilatore su bassa"
+      - "cambia la modalità della ventola qui a basso"
+    slots:
+      fan_mode: "low"
+    response: "Modalità ventola impostata su basso"
+
+  - sentences:
+      - "imposta la modalità di ventilazione ad alta"
+    slots:
+      fan_mode: "high"
+    response: "Modalità ventola impostata su alto"
+
+  - sentences:
+      - "imposta la modalità della ventola su diffuso"
+    slots:
+      fan_mode: "diffuse"
+    response: "Modalità ventola impostata su diffuso"

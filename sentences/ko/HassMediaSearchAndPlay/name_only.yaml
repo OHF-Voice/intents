@@ -1,0 +1,13 @@
+---
+# HassMediaSearchAndPlay - name_only
+# example: 거실 스피커에서 아이유 틀어줘
+# slots: {name}, {search_query}
+
+language: "ko"
+data:
+  - sentences:
+      - "{name}(에서|으로|로) {search_query}[을|를] <play>"
+    example: "거실 스피커에서 아이유 틀어줘"
+    name_domains:
+      - "media_player"
+    response: "default"

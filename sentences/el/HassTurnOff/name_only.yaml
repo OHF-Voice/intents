@@ -3,25 +3,30 @@ data:
   - sentences:
       - "<turn_off> [<the>] {name}"
       - "[<the>] {name} <turn_off>"
-    example: σβήσε το φως οροφής
+    example: σβήσε το φωτιστικό
     name_domains: default
     response: default
   - sentences:
-      - "<turn_off> [<the>] {name} <lights>"
-    example: σβήσε τα φώτα της γωνιάς
+      - "<turn_off> [<the>] <lights> [(του | της | των)] {name}"
+    example: σβήσε τα φώτα του μπαρ
     name_domains:
       - light
     response: default
   - sentences:
       - "<close> [<the>] {name}"
-    example: κλείσε τη συρόμενη πόρτα
+    example: κλείσε την πόρτα γκαράζ
     name_domains:
       - cover
-      - valve
     response: cover
   - sentences:
+      - "<close> [<the>] {name}"
+    example: κλείσε τη βαλβίδα
+    name_domains:
+      - valve
+    response: valve
+  - sentences:
       - "<lock_turn_off> [<the>] {name}"
-    example: ξεκλείδωσε την μπροστινή πόρτα
+    example: ξεκλείδωσε την κλειδαριά
     name_domains:
       - lock
     response: lock

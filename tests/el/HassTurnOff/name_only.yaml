@@ -2,12 +2,14 @@ language: el
 entities:
   - name: Φωτιστικό
     domain: light
-  - name: Λάμπα Πάρκινγκ
+  - name: Μπαρ
     domain: light
   - name: Πόρτα Γκαράζ
     domain: cover
   - name: Κλειδαριά
     domain: lock
+  - name: Βαλβίδα
+    domain: valve
 tests:
   - sentences:
       - σβήσε το Φωτιστικό
@@ -16,9 +18,10 @@ tests:
       name: Φωτιστικό
     response: Έκλεισε
   - sentences:
-      - σβήσε τα Λάμπα Πάρκινγκ φώτα
+      - σβήσε τα φώτα του Μπαρ
+      - σβήσε το φως Μπαρ
     slots:
-      name: Λάμπα Πάρκινγκ
+      name: Μπαρ
     response: Έκλεισε
   - sentences:
       - κλείσε την Πόρτα Γκαράζ
@@ -30,3 +33,8 @@ tests:
     slots:
       name: Κλειδαριά
     response: Ξεκλειδώθηκε
+  - sentences:
+      - κλείσε τη Βαλβίδα
+    slots:
+      name: Βαλβίδα
+    response: Έκλεισε

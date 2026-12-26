@@ -1,0 +1,23 @@
+---
+# HassLightSet - floor_temperature
+
+language: it
+floors:
+  - name: Primo piano
+tests:
+  - sentences:
+      - imposta la temperatura di colore del primo piano a 2700 kelvin
+      - cambia la temperatura delle luci al primo piano a 2700 k
+      - imposta le luci del primo piano a una temperatura di colore di 2700 kelvin
+    slots:
+      floor: Primo piano
+      temperature: 2700
+    response: Ho impostato la temperatura colore in Primo piano
+
+  - sentences:
+      - imposta la temperatura di colore delle luci del primo piano su bianco freddo
+      - metti le luci al primo piano su una temperatura di bianco freddo
+    slots:
+      floor: Primo piano
+      temperature: 4000
+    response: Ho impostato la temperatura colore in Primo piano

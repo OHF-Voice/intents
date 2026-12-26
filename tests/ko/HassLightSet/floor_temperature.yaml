@@ -1,0 +1,22 @@
+---
+# HassLightSet - floor_temperature
+
+language: "ko"
+floors:
+  - name: "1층"
+
+tests:
+  - sentences:
+      - "1층 색온도 2700k로 설정"
+      - "1층 조명 색온도를 2700켈빈으로 맞춰줘"
+    slots:
+      floor: "1층"
+      temperature: 2700
+    response: "색온도를 설정했습니다"
+  - sentences:
+      - "1층 색온도 주광색으로 설정"
+      - "1층 조명 주광색으로 바꿔줘"
+    slots:
+      floor: "1층"
+      temperature: 6500
+    response: "색온도를 설정했습니다"

@@ -1,0 +1,32 @@
+---
+# HassRespond - default
+# example: 안녕
+
+language: "ko"
+data:
+  - sentences:
+      - "[홈 어시스턴트] (안녕|안녕하세요|하이)"
+      - "(안녕|안녕하세요|하이) 홈 어시스턴트"
+    example: "안녕"
+    response: "hello"
+
+  - sentences:
+      - "[너] (항상|계속|늘) (듣고|녹음하고) (있어|있니|있나요|있어요)"
+    example: "항상 듣고 있어?"
+    response: "listening"
+
+  - sentences:
+      - "(내|제|우리) 데이터[는|가] 어디로 (가|가요|가니|보내져|전송돼)"
+    example: "내 데이터는 어디로 가?"
+    response: "data"
+
+  - sentences:
+      - "(뭐라고|무슨 말을|무엇을|뭘) (말할|물어볼) 수 (있어|있어요|있니|있나요)"
+    example: "뭐라고 말할 수 있어?"
+    response: "commands"
+
+  - sentences:
+      - "누가 (너를|널|당신을) (만들었어|만들었어요|만들었니|만들었나요)"
+      - "(너는|넌|당신은) 누가 만들었어[요]"
+    example: "누가 너를 만들었어?"
+    response: "creator"

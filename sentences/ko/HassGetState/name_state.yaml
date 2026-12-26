@@ -7,21 +7,22 @@ language: "ko"
 data:
   # on/off domains (light, switch, fan)
   - sentences:
-      - "{name} [상태가] {on_off_states:state}있어"
+      - "{name}[이|가|은|는] [상태가] {on_off_states:state}[ ]있어"
     example: "거실 조명 켜져있어"
     name_domains: "on_off"
     response: "one_yesno"
 
   # covers and valves
   - sentences:
-      - "{name} {cover_states:state}있어"
+      - "{name}[이|가|은|는] {cover_states:state}[ ]있어"
+      - "{name}[이|가|은|는] {cover_progress_states:state}이야"
     example: "왼쪽 커튼 닫혀있어"
     name_domains: "open_closed"
     response: "one_yesno"
 
   # locks
   - sentences:
-      - "{name} {lock_states:state}있어"
+      - "{name}[이|가|은|는] {lock_states:state}[ ]있어"
     example: "현관문 잠겨있어"
     name_domains:
       - "lock"
@@ -29,13 +30,13 @@ data:
 
   # binary sensors (grouped by predicate phrasing)
   - sentences:
-      - "{name} {bs_iya_states:state}이야"
-      - "{name} {bs_dwaesseo_states:state}됐어"
-      - "{name} {bs_weo_states:state}워"
-      - "{name} {bs_isseo_states:state}있어"
-      - "{name}[이] {bs_jyeoisseo_states:state}져있어"
-      - "{name} {bs_hae_states:state}해"
-      - "{name} {bs_ya_states:state}야"
+      - "{name}[이|가|은|는] {bs_iya_states:state}이야"
+      - "{name}[이|가|은|는] {bs_dwaesseo_states:state}됐어"
+      - "{name}[이|가|은|는] {bs_weo_states:state}워"
+      - "{name}[이|가|은|는] {bs_isseo_states:state}[ ]있어"
+      - "{name}[이|가|은|는] {bs_hae_states:state}해"
+      - "{name}[이|가|은|는] {bs_ya_states:state}야"
+      - "{name}[이|가|은|는] {bs_update_states:state}"
     example: "휴대폰 충전 중이야"
     name_domains:
       - "binary_sensor"

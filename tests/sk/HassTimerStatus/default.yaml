@@ -1,11 +1,11 @@
 language: sk
 timers:
   - is_active: true
-    total_seconds_left: 300
+    total_seconds_left: 1320
     rounded_hours_left: 0
-    rounded_minutes_left: 5
+    rounded_minutes_left: 22
     rounded_seconds_left: 0
-    start_minutes: 5
+    start_minutes: 30
 tests:
   - sentences:
       - "aký je stav môjho časovača"
@@ -15,4 +15,161 @@ tests:
       - "aké mám spustené minútky"
       - "aký je spustený časovač"
       - "mám nejaké aktívne minútky"
-    response: "Zostáva 5 minút do vypršania."
+    response: "Zostáva 22 minút do vypršania."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers: []
+    response: "Nie sú spustené žiadne časovače."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers:
+      - is_active: true
+        total_seconds_left: 1
+        rounded_hours_left: 0
+        rounded_minutes_left: 0
+        rounded_seconds_left: 1
+        start_seconds: 30
+    response: "Zostáva jedna sekunda do vypršania."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers:
+      - is_active: true
+        total_seconds_left: 73
+        rounded_hours_left: 0
+        rounded_minutes_left: 1
+        rounded_seconds_left: 13
+        start_minutes: 2
+    response: "Zostáva jedna minúta a 13 sekúnd do vypršania."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers:
+      - is_active: true
+        total_seconds_left: 184
+        rounded_hours_left: 0
+        rounded_minutes_left: 3
+        rounded_seconds_left: 4
+        start_minutes: 5
+    response: "Zostávajú 3 minúty a 4 sekundy do vypršania."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers:
+      - is_active: true
+        total_seconds_left: 3660
+        rounded_hours_left: 1
+        rounded_minutes_left: 1
+        rounded_seconds_left: 0
+        start_hours: 2
+    response: "Zostáva jedna hodina a jedna minúta do vypršania."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers:
+      - is_active: true
+        total_seconds_left: 8640
+        rounded_hours_left: 2
+        rounded_minutes_left: 24
+        rounded_seconds_left: 0
+        start_hours: 3
+    response: "Zostávajú 2 hodiny a 24 minút do vypršania."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers:
+      - is_active: true
+        total_seconds_left: 82800
+        rounded_hours_left: 23
+        rounded_minutes_left: 0
+        rounded_seconds_left: 0
+        start_hours: 24
+    response: "Zostáva 23 hodín do vypršania."
+  - sentences:
+      - "aký je stav môjho časovača"
+    timers:
+      - is_active: false
+        total_seconds_left: 300
+        rounded_hours_left: 0
+        rounded_minutes_left: 5
+        rounded_seconds_left: 0
+        start_minutes: 10
+    response: "Časovač je pozastavený. Zostáva 5 minút do vypršania."
+  - sentences:
+      - "aké sú spustené časovače"
+    timers:
+      - is_active: false
+        total_seconds_left: 300
+        start_minutes: 10
+      - is_active: false
+        total_seconds_left: 400
+        start_minutes: 10
+      - is_active: false
+        total_seconds_left: 500
+        start_minutes: 10
+    response: "3 pozastavené časovače."
+  - sentences:
+      - "aké sú spustené časovače"
+    timers:
+      - is_active: false
+        total_seconds_left: 300
+        start_minutes: 10
+      - is_active: false
+        total_seconds_left: 300
+        start_minutes: 10
+      - is_active: false
+        total_seconds_left: 300
+        start_minutes: 10
+      - is_active: false
+        total_seconds_left: 300
+        start_minutes: 10
+      - is_active: false
+        total_seconds_left: 300
+        start_minutes: 10
+    response: "5 pozastavených časovačov."
+  - sentences:
+      - "aké sú spustené časovače"
+    timers:
+      - is_active: true
+        total_seconds_left: 1320
+        rounded_hours_left: 0
+        rounded_minutes_left: 22
+        rounded_seconds_left: 0
+        start_minutes: 30
+      - is_active: true
+        total_seconds_left: 2400
+        rounded_hours_left: 0
+        rounded_minutes_left: 40
+        rounded_seconds_left: 0
+        start_minutes: 45
+    response: "2 spustené časovače. Zostáva 22 minút na 30-minútovom časovači."
+  - sentences:
+      - "aké sú spustené časovače"
+    timers:
+      - is_active: true
+        name: "cestoviny"
+        total_seconds_left: 184
+        rounded_hours_left: 0
+        rounded_minutes_left: 3
+        rounded_seconds_left: 4
+        start_minutes: 5
+      - is_active: false
+        total_seconds_left: 540
+        rounded_hours_left: 0
+        rounded_minutes_left: 9
+        rounded_seconds_left: 0
+        start_minutes: 10
+    response: "1 pozastavený časovač. Zostávajú 3 minúty a 4 sekundy na časovači cestoviny."
+  - sentences:
+      - "aké sú spustené časovače"
+    timers:
+      - is_active: true
+        area: "kuchyňa"
+        total_seconds_left: 7380
+        rounded_hours_left: 2
+        rounded_minutes_left: 3
+        rounded_seconds_left: 0
+        start_hours: 2
+        start_minutes: 5
+      - is_active: true
+        total_seconds_left: 10800
+        rounded_hours_left: 3
+        rounded_minutes_left: 0
+        rounded_seconds_left: 0
+        start_hours: 3
+    response: "2 spustené časovače. Zostávajú 2 hodiny a 3 minúty na 2-hodinovom a 5-minútovom časovači v oblasti kuchyňa."

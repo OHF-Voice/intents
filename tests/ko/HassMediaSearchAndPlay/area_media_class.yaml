@@ -1,0 +1,25 @@
+---
+# HassMediaSearchAndPlay - area_media_class
+
+language: "ko"
+areas:
+  - name: "거실"
+entities:
+  - name: "거실 스피커"
+    domain: "media_player"
+    area: "거실"
+  - name: "티비"
+    domain: "media_player"
+    area: "거실"
+media:
+  - title: "좋은날"
+
+tests:
+  - sentences:
+      - "거실에서 좋은날 노래 틀어줘"
+      - "거실에서 노래 좋은날 들려줘"
+    slots:
+      area: "거실"
+      search_query: "좋은날"
+      media_class: "track"
+    response: "재생합니다"

@@ -1,0 +1,31 @@
+---
+# HassClimateSetFanMode - fan_mode_only
+language: fr
+tests:
+  - sentences:
+      - "règle le mode de ventilation sur automatique"
+      - "mets la ventilation en mode auto"
+      - "passe le mode du ventilateur sur auto"
+    slots:
+      fan_mode: "auto"
+    response: "Mode de ventilation réglé sur automatique"
+
+  - sentences:
+      - "mets la ventilation sur faible"
+      - "règle le mode de ventilation ici en mode bas"
+    slots:
+      fan_mode: "low"
+    response: "Mode de ventilation réglé sur faible"
+
+  - sentences:
+      - "mets la ventilation sur élevé"
+      - "règle le mode ventilation sur fort"
+    slots:
+      fan_mode: "high"
+    response: "Mode de ventilation réglé sur élevé"
+
+  - sentences:
+      - "règle le mode de ventilation sur diffus"
+    slots:
+      fan_mode: "diffuse"
+    response: "Mode de ventilation réglé sur diffus"

@@ -2,12 +2,18 @@ language: el
 data:
   - sentences:
       - "<is> [<the>] {name} {on_off_states:state}"
-    example: είναι το φως της κουζίνας αναμμένο
+    example: είναι το φως κουζίνας αναμμένο
     name_domains: on_off
     response: one_yesno
   - sentences:
       - "<is> [<the>] {name} {cover_states:state}"
     example: είναι η γκαραζόπορτα ανοιχτή
+    name_domains: open_closed
+    response: one_yesno
+  - sentences:
+      - "{cover_moving_states:state} [τώρα] [<the>] {name}"
+      - "[<the>] {name} {cover_moving_states:state} [τώρα]"
+    example: ανοίγει η γκαραζόπορτα
     name_domains: open_closed
     response: one_yesno
   - sentences:
@@ -18,13 +24,13 @@ data:
     response: one_yesno
   - sentences:
       - "<is> [<the>] {name} {bs_open_states:state}"
-    example: είναι το παράθυρο ανοιχτό
+    example: είναι το παράθυρο αυλής ανοιχτό
     name_domains:
       - binary_sensor
     response: one_yesno
   - sentences:
       - "<is> [<the>] {name} {bs_occupancy_states:state}"
-    example: είναι το γραφείο κατειλημμένο
+    example: είναι ο αισθητήρας γραφείου κατειλημμένος
     name_domains:
       - binary_sensor
     response: one_yesno

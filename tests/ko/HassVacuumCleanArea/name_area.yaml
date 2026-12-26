@@ -1,0 +1,19 @@
+---
+# HassVacuumCleanArea - name_area
+
+language: "ko"
+areas:
+  - name: "거실"
+entities:
+  - name: "로봇청소기"
+    domain: "vacuum"
+    area: "거실"
+
+tests:
+  - sentences:
+      - "로봇청소기로 거실 청소해줘"
+      - "거실을 로봇청소기로 청소해주세요"
+    slots:
+      name: "로봇청소기"
+      area: "거실"
+    response: "거실 청소를 시작합니다"

@@ -1,0 +1,14 @@
+---
+# HassTurnOff - domain_all
+# example: 집 안 모든 불 꺼줘
+# slots: {domain}
+# context_area: false
+
+language: "ko"
+data:
+  - sentences:
+      - "(집|집 안|집안|온 집안)[의|에|에 있는] [<all>] <light>[을|를] [다|전부|모두|좀] <turn_off>"
+      - "(집|집 안|집안|온 집안) 전체 <light>[을|를] [다|전부|모두|좀] <turn_off>"
+    example: "집 안 모든 불 꺼줘"
+    inferred_domain: "light"
+    response: "light_all"

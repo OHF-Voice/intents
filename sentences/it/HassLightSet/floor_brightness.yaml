@@ -1,0 +1,19 @@
+---
+# HassLightSet - floor_brightness
+# example: imposta la luminosità del primo piano al 50%
+# slots:
+# - {floor}
+# - {brightness}
+
+language: "it"
+data:
+  - sentences:
+      - "[<set>] ([la] luminosità|[l']intensità) (<of>|<in>|<at>) {floor} [<to>] [valore ]{brightness}[<percent>]"
+      - "[<set>] (<in>|<at>) {floor} ([la] luminosità|[l']intensità) [<to>] [valore ]{brightness}[<percent>]"
+      - "[<set>] [<to>] [valore ]{brightness}[<percent>] ([la] luminosità|[l']intensità) (<of>|<in>|<at>) {floor}"
+      - "[<set>] ([la] luminosità|[l']intensità) (<of>|<in>|<at>) {floor} [<to>] [valore ]{brightness_level:brightness}"
+      - "[<set>] (<in>|<at>) {floor} ([la] luminosità|[l']intensità) [<to>] [valore ]{brightness_level:brightness}"
+      - "[<set>] [<to>] [valore ]{brightness_level:brightness} ([la] luminosità|[l']intensità) (<of>|<in>|<at>) {floor}"
+    example: "imposta la luminosità del primo piano al 50%"
+    inferred_domain: "light"
+    response: "brightness_floor"

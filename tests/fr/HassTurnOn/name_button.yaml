@@ -1,0 +1,27 @@
+---
+# HassTurnOn - name_button
+# example: appuie sur le bouton de la sonnette
+# slots: {name}
+
+language: fr
+entities:
+  - name: "Sonnette"
+    domain: "button"
+  - name: "Réinitialisation du filtre"
+    domain: "input_button"
+
+tests:
+  - sentences:
+      - "appuie sur le bouton de la sonnette"
+      - "appuie sur la sonnette"
+      - "presse le bouton sonnette"
+    slots:
+      name: "Sonnette"
+    response: "Bouton pressé"
+
+  - sentences:
+      - "appuie sur réinitialisation du filtre"
+      - "presse le bouton réinitialisation du filtre"
+    slots:
+      name: "Réinitialisation du filtre"
+    response: "Bouton pressé"

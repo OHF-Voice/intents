@@ -1,0 +1,12 @@
+---
+# HassSetVolume - default
+# example: 볼륨 30퍼센트로 맞춰줘
+
+language: "ko"
+data:
+  - sentences:
+      - "[<here>] ((볼륨|음량)[을]|(소리|사운드)[를]) {volume:volume_level}(((%|퍼센트|퍼|프로)[로])|[로|으로]) [<set>]"
+      - "[<here>] ((볼륨|음량)[을]|(소리|사운드)[를]) {volume:volume_level}((%|퍼센트|퍼|프로)로|로|으로) (올려|올려줘|키워|키워줘|높여|높여줘|줄여|줄여줘|내려|내려줘|낮춰|낮춰줘)"
+      - "[<here>] ((볼륨|음량)[을]|(소리|사운드)[를]) {volume_mapping:volume_level} [<set>]"
+    example: "볼륨 30퍼센트로 맞춰줘"
+    response: "default"

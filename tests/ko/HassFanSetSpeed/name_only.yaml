@@ -1,0 +1,22 @@
+---
+# HassFanSetSpeed - name_only
+
+language: "ko"
+areas:
+  - name: "거실"
+    floor: "일층"
+floors:
+  - name: "일층"
+entities:
+  - name: "안방 서큘레이터"
+    domain: "fan"
+    area: "거실"
+tests:
+  - sentences:
+      - "안방 서큘레이터 속도 50%로 설정"
+      - "안방 서큘레이터의 풍속을 50퍼센트로 맞춰줘"
+      - "안방 서큘레이터를 50프로로 해"
+    slots:
+      name: "안방 서큘레이터"
+      percentage: 50
+    response: "속도를 설정했습니다"

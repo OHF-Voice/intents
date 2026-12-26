@@ -1,0 +1,19 @@
+---
+# HassVacuumReturnToBase - area_only
+
+language: it
+areas:
+  - name: Cucina
+entities:
+  - name: Maggiordomo
+    domain: vacuum
+    state: cleaning
+    area: Cucina
+tests:
+  - sentences:
+      - riporta l'aspirapolvere della cucina alla base
+      - manda il robot della cucina alla base
+      - fai tornare il robot aspirapolvere della cucina alla base
+    slots:
+      area: Cucina
+    response: Tornando alla base

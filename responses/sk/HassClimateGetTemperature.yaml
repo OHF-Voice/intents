@@ -4,5 +4,20 @@ responses:
     HassClimateGetTemperature:
       default: >
         {% set current_temperature = state_attr(state.entity_id, 'current_temperature') %}
-        {% set temperature = state.state if current_temperature is none else current_temperature %}
-        {{ temperature }} {{ 'stupeň' if temperature | int | abs == 1 else 'stupne' if temperature | int | abs in [2,3,4] else 'stupňov' }}
+        {% set temperature = (state.state if current_temperature is none else current_temperature) | float(none) %}
+        {% if temperature is none %}
+          Prepáč, teplotu sa nepodarilo zistiť.
+        {% else %}
+          {% set temperature = temperature | round(1) %}
+          {% set abs_temperature = temperature | abs %}
+          {% if abs_temperature % 1 != 0 %}
+            {% set degree_name = 'stupňa' %}
+          {% elif abs_temperature == 1 %}
+            {% set degree_name = 'stupeň' %}
+          {% elif abs_temperature in [2, 3, 4] %}
+            {% set degree_name = 'stupne' %}
+          {% else %}
+            {% set degree_name = 'stupňov' %}
+          {% endif %}
+          {{ 'mínus ' if temperature < 0 else '' }}{{ (abs_temperature | string) | replace('.0', '') | replace('.', ',') }} {{ degree_name }}
+        {% endif %}

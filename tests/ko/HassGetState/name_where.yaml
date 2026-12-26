@@ -1,0 +1,33 @@
+---
+# HassGetState - name_where
+
+language: "ko"
+entities:
+  - name: "민수"
+    domain: "person"
+    state: "home"
+  - name: "지영"
+    domain: "person"
+    state: "not_home"
+  - name: "철수"
+    domain: "person"
+    state: "회사"
+
+tests:
+  - sentences:
+      - "민수 지금 어디 있어"
+      - "민수님은 어디 있어요"
+      - "민수가 어디야"
+    slots:
+      name: "민수"
+    response: "민수님은 집에 있습니다"
+  - sentences:
+      - "지영 어디 있어"
+    slots:
+      name: "지영"
+    response: "지영님은 외출 중입니다"
+  - sentences:
+      - "철수 어디 있나요"
+    slots:
+      name: "철수"
+    response: "철수님은 회사에 있습니다"

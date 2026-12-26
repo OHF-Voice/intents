@@ -21,4 +21,5 @@ responses:
           'windy': '바람',
           'windy-variant': '바람과 구름'
         } %}
-        {{ state.attributes.get('temperature') }} {{ state.attributes.get('temperature_unit') }}, {{ weather_condition.get((state.state | string).lower(), "") }}
+        {% set cond = weather_condition.get((state.state | string).lower(), '') %}
+        {{ state.attributes.get('temperature') }} {{ state.attributes.get('temperature_unit') }}{% if cond %}, {{ cond }}{% endif %}

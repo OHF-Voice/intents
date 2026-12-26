@@ -1,0 +1,19 @@
+language: ko
+responses:
+  intents:
+    HassClimateSetFanMode:
+      default: >-
+        {% set names = {
+          "auto": "자동으로",
+          "on": "켜짐으로",
+          "off": "꺼짐으로",
+          "low": "약으로",
+          "medium": "중으로",
+          "high": "강으로",
+          "top": "위로",
+          "middle": "중간으로",
+          "focus": "집중으로",
+          "diffuse": "발산으로"
+        } %}
+        {% set mode = names.get(slots.fan_mode) %}
+        {% if mode %}팬 모드를 {{ mode }} 설정했습니다{% else %}팬 모드를 {{ slots.fan_mode }} 모드로 설정했습니다{% endif %}

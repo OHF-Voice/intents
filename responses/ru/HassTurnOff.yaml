@@ -18,7 +18,7 @@ responses:
         {% elif slots.name[-1].lower() in "а, у, ю, я" %}
           {% set ending = female_ending %}
           {% if slots.name[-1].lower() == "у" %}
-            {% set name_new = slots.name[:-1]~"a" %}
+            {% set name_new = slots.name[:-1]~"а" %}
           {% elif slots.name[-1].lower() == "ю" %}
             {% set name_new = slots.name[:-1]~"я" %}
           {% endif %}
@@ -36,7 +36,7 @@ responses:
       fans_area: "Вентиляторы выключены в {{ slots.area }}"
       cover: |
         {% if slots.name[-1].lower() == "у" %}
-          {% set name_new = slots.name[:-1]~"a" %}
+          {% set name_new = slots.name[:-1]~"а" %}
         {% elif slots.name[-1].lower() == "ю" %}
           {% set name_new = slots.name[:-1]~"я" %}
         {% endif %}

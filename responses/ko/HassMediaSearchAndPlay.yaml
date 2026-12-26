@@ -1,0 +1,10 @@
+language: ko
+responses:
+  intents:
+    HassMediaSearchAndPlay:
+      default: |
+        {% if slots.media: %}
+        재생합니다
+        {% else: %}
+        미디어를 찾을 수 없습니다
+        {% endif %}

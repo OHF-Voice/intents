@@ -1,20 +1,28 @@
 language: sk
 entities:
-  - name: "Bratislava"
+  - name: "Bratislave"
     domain: weather
     state: "rainy"
     attributes:
       temperature: "27.2"
       temperature_unit: "°C"
+  - name: "Košiciach"
+    domain: weather
+    state: "unavailable"
 tests:
   - sentences:
-      - "aké je počasie v Bratislava"
-      - "aké je aktuálne počasie v Bratislava"
-      - "aké počasie je v Bratislava"
-      - "aké počasie je dnes v Bratislava"
-      - "aké poveternostné podmienky sú teraz v Bratislava"
-      - "aké sú v Bratislava poveternostné podmienky"
-      - "ako je v Bratislava"
+      - "aké je počasie v Bratislave"
+      - "aké je aktuálne počasie v Bratislave"
+      - "aké počasie je v Bratislave"
+      - "aké počasie je dnes v Bratislave"
+      - "aké poveternostné podmienky sú teraz v Bratislave"
+      - "aké sú v Bratislave poveternostné podmienky"
+      - "ako je v Bratislave"
     slots:
-      name: "Bratislava"
+      name: "Bratislave"
     response: "27,2 stupňa celzia a dážď"
+  - sentences:
+      - "aké je počasie v Košiciach"
+    slots:
+      name: "Košiciach"
+    response: "Prepáč, počasie sa nepodarilo zistiť."

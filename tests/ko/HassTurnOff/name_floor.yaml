@@ -1,0 +1,52 @@
+---
+# HassTurnOff - name_floor
+
+language: "ko"
+floors:
+  - name: "1층"
+  - name: "2층"
+areas:
+  - name: "거실"
+    floor: "1층"
+  - name: "현관"
+    floor: "2층"
+  - name: "주방"
+    floor: "1층"
+
+entities:
+  - name: "무드등"
+    domain: "light"
+    area: "거실"
+  - name: "왼쪽 커튼"
+    domain: "cover"
+    area: "거실"
+  - name: "가스 밸브"
+    domain: "valve"
+    area: "주방"
+
+tests:
+  # off-able domains
+  - sentences:
+      - "1층 무드등 꺼줘"
+      - "1층 무드등 전원 꺼"
+    slots:
+      floor: "1층"
+      name: "무드등"
+    response: "무드등 껐습니다"
+
+  # covers
+  - sentences:
+      - "1층 왼쪽 커튼 닫아"
+    slots:
+      floor: "1층"
+      name: "왼쪽 커튼"
+    response: "왼쪽 커튼 닫았습니다"
+
+  # valves
+  - sentences:
+      - "1층 가스 밸브 잠가"
+      - "1층 가스 밸브 잠가줘"
+    slots:
+      floor: "1층"
+      name: "가스 밸브"
+    response: "가스 밸브 닫았습니다"

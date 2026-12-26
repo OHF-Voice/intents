@@ -3,10 +3,20 @@ responses:
   intents:
     HassGetCurrentTime:
       default: >
+        {% set hour = slots.time.hour %}
+        {% set hour_12 = hour % 12 if hour % 12 else 12 %}
         {% set minute_str = '{0:02d}'.format(slots.time.minute) %}
 
-        {% if slots.time.hour <= 12: %}
-        {{ slots.time.hour }}:{{ minute_str }} לפנות בוקר
+        {% if 5 <= hour < 12: %}
+        {% set part_of_day = 'בבוקר' %}
+        {% elif 12 <= hour < 16: %}
+        {% set part_of_day = 'בצהריים' %}
+        {% elif 16 <= hour < 19: %}
+        {% set part_of_day = 'אחר הצהריים' %}
+        {% elif 19 <= hour < 23: %}
+        {% set part_of_day = 'בערב' %}
         {% else: %}
-        {{ slots.time.hour - 12 }}:{{ minute_str }} אחרי הצהריים
+        {% set part_of_day = 'בלילה' %}
         {% endif %}
+
+        {{ hour_12 }}:{{ minute_str }} {{ part_of_day }}

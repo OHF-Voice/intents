@@ -6,10 +6,17 @@ responses:
       lights_area: "Άναψαν τα φώτα"
       lights_floor: "Άναψαν τα φώτα"
       fans_area: "Άνοιξαν οι ανεμιστήρες"
+      fans_floor: "Άνοιξαν οι ανεμιστήρες"
       cover: "Ανοίγει"
-      cover_area: "{{ slots.area }} άνοιξε"
-      cover_device_class: "Ανοίγει {{ slots.device_class }}"
+      cover_device_class: >
+        {% set covers = {
+          "awning": "Ανοίγουν οι τέντες", "blind": "Ανοίγουν τα ρολά", "curtain": "Ανοίγουν οι κουρτίνες",
+          "door": "Ανοίγουν οι πόρτες", "garage": "Ανοίγει η γκαραζόπορτα", "gate": "Ανοίγει η πύλη",
+          "shade": "Ανοίγουν τα σκίαστρα", "shutter": "Ανοίγουν τα παντζούρια", "window": "Ανοίγουν τα παράθυρα"
+        } %}
+        {{ covers.get(slots.device_class, "Ανοίγει") }}
       scene: "Ενεργοποιήθηκε"
       script: "Ξεκίνησε"
-      lock: "Κλειδωμένο"
+      button: "Πατήθηκε"
+      lock: "Κλειδώθηκε"
       valve: "Άνοιξε"

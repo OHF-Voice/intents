@@ -1,7 +1,14 @@
 language: el
 data:
   - sentences:
-      - "πρόσθεσε {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά) στο [(το|μου)] χρονόμετρο [μου]"
-      - "αύξησε [(το|μου)] χρονόμετρο [μου] κατά {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά)"
-    example: πρόσθεσε 1 (ώρα|ώρες) [και] 5 (λεπτό|λεπτά)
+      - "πρόσθεσε {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά) (στο|στην) <timer> [μου]"
+      - "αύξησε [(το|την|μου)] <timer> [μου] κατά {timer_hours:hours} (ώρα|ώρες) [και] {timer_minutes:minutes} (λεπτό|λεπτά)"
+      - "πρόσθεσε {timer_hours:hours} (ώρα|ώρες) και {timer_half:minutes} (στο|στην) <timer> [μου]"
+      - "αύξησε [(το|την|μου)] <timer> [μου] κατά {timer_hours:hours} (ώρα|ώρες) και {timer_half:minutes}"
+    example: αύξησε το χρονόμετρο κατά 1 ώρα και 5 λεπτά
+    response: default
+  - sentences:
+      - "πρόσθεσε {timer_and_half:hours}{timer_half_ending:minutes} (ώρα|ώρες) (στο|στην) <timer> [μου]"
+      - "αύξησε [(το|την|μου)] <timer> [μου] κατά {timer_and_half:hours}{timer_half_ending:minutes} (ώρα|ώρες)"
+    example: πρόσθεσε μιάμιση ώρα στο χρονόμετρο
     response: default

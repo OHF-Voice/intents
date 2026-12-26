@@ -19,6 +19,9 @@ entities:
     state: "on"
     attributes:
       device_class: occupancy
+  - name: Τέντα
+    domain: cover
+    state: closing
 tests:
   - sentences:
       - είναι το Φως Κουζίνας αναμμένο
@@ -50,3 +53,16 @@ tests:
       name: Αισθητήρας Γραφείου
       state: "on"
     response: Ναι
+  - sentences:
+      - κλείνει η Τέντα
+      - η Τέντα κλείνει τώρα
+    slots:
+      name: Τέντα
+      state: closing
+    response: Ναι
+  - sentences:
+      - ανοίγει η Τέντα
+    slots:
+      name: Τέντα
+      state: opening
+    response: Όχι, κλείνει
