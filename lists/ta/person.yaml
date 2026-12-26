@@ -1,0 +1,13 @@
+---
+language: "ta"
+
+lists:
+  # Free-text zone name for person location queries
+  # (e.g. "ஜேன் அலுவலகம்-இல் இருக்காரா"). Needs the explicit "-இல்" suffix.
+  zone:
+    wildcard: true
+  # "home" has its own spoken forms so it never needs the wildcard
+  home_zone:
+    values:
+      - in: "(வீட்டில்|வீட்ல|வீட்டுல|வீடு)"
+        out: "home"

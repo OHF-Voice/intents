@@ -1,0 +1,72 @@
+---
+# HassGetState - device_class_state_floor
+# example: முதல் தளம்-இல் ஏதாவது ஜன்னல் திறந்திருக்கா
+
+language: "ta"
+floors:
+  - name: "முதல் தளம்"
+  - name: "இரண்டாம் தளம்"
+
+areas:
+  - name: "சமையலறை"
+    floor: "முதல் தளம்"
+  - name: "படுக்கையறை"
+    floor: "இரண்டாம் தளம்"
+
+entities:
+  - name: "படுக்கையறை ஜன்னல்"
+    domain: "cover"
+    state: "open"
+    area: "படுக்கையறை"
+    attributes:
+      device_class: "window"
+  - name: "சமையலறை ஜன்னல்"
+    domain: "cover"
+    state: "open"
+    area: "சமையலறை"
+    attributes:
+      device_class: "window"
+  - name: "சமையலறை சிறிய ஜன்னல்"
+    domain: "cover"
+    state: "closed"
+    area: "சமையலறை"
+    attributes:
+      device_class: "window"
+
+tests:
+  - sentences:
+      - "முதல் தளம்-இல் ஏதாவது ஜன்னல் திறந்திருக்கா"
+      - "ஏதாவது ஜன்னல் முதல் தளம்-இல் திறந்திருக்கா"
+      - "முதல் தளம்-இல் ஏதேனும் ஜன்னல் திறந்து இருக்கிறதா"
+    slots:
+      device_class: "window"
+      state: "open"
+      floor: "முதல் தளம்"
+    response: "ஆம், சமையலறை ஜன்னல்"
+  - sentences:
+      - "முதல் தளம்-இல் எல்லா ஜன்னலும் மூடியிருக்கா"
+      - "எல்லா ஜன்னலும் முதல் தளம்-இல் மூடியிருக்கா"
+      - "முதல் தளம்-இல் எல்லா ஜன்னல்களும் மூடி இருக்கிறதா"
+    slots:
+      device_class: "window"
+      state: "closed"
+      floor: "முதல் தளம்"
+    response: "இல்லை, சமையலறை ஜன்னல் மூடியிருக்கவில்லை"
+  - sentences:
+      - "முதல் தளம்-இல் எந்த ஜன்னல் திறந்திருக்கு"
+      - "எந்த ஜன்னல் முதல் தளம்-இல் திறந்திருக்கு"
+      - "முதல் தளம்-இல் எந்தெந்த ஜன்னல் திறந்திருக்கு"
+    slots:
+      device_class: "window"
+      state: "open"
+      floor: "முதல் தளம்"
+    response: "சமையலறை ஜன்னல்"
+  - sentences:
+      - "முதல் தளம்-இல் எத்தனை ஜன்னல் திறந்திருக்கு"
+      - "எத்தனை ஜன்னல் முதல் தளம்-இல் திறந்திருக்கு"
+      - "முதல் தளம்-இல் எத்தனை ஜன்னல் திறந்து இருக்கு"
+    slots:
+      device_class: "window"
+      state: "open"
+      floor: "முதல் தளம்"
+    response: "1"

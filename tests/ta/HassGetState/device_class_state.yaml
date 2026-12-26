@@ -1,0 +1,51 @@
+---
+# HassGetState - device_class_state
+# example: ஏதாவது ஜன்னல் திறந்திருக்கா
+
+language: "ta"
+entities:
+  - name: "ஹால் ஜன்னல்"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+  - name: "மாடி ஜன்னல்"
+    domain: "cover"
+    state: "closed"
+    attributes:
+      device_class: "window"
+  - name: "ஸ்லைடிங் கதவு"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "door"
+
+tests:
+  - sentences:
+      - "ஏதாவது ஜன்னல் திறந்திருக்கா"
+      - "ஏதேனும் ஜன்னல் திறந்து இருக்கிறதா"
+    slots:
+      device_class: "window"
+      state: "open"
+    response: "ஆம், ஹால் ஜன்னல்"
+  - sentences:
+      - "எல்லா ஜன்னலும் மூடியிருக்கா"
+      - "எல்லா ஜன்னல்களும் மூடி இருக்கிறதா"
+    slots:
+      device_class: "window"
+      state: "closed"
+    response: "இல்லை, ஹால் ஜன்னல் மூடியிருக்கவில்லை"
+  - sentences:
+      - "எந்த ஜன்னல் திறந்திருக்கு"
+      - "எந்தெந்த ஜன்னல் திறந்திருக்கு"
+    slots:
+      device_class: "window"
+      state: "open"
+    response: "ஹால் ஜன்னல்"
+  - sentences:
+      - "எத்தனை ஜன்னல் திறந்திருக்கு"
+      - "எத்தனை ஜன்னல் திறந்து இருக்கு"
+    slots:
+      device_class: "window"
+      state: "open"
+    response: "1"
