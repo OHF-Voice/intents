@@ -1,0 +1,13 @@
+---
+language: tr
+responses:
+  intents:
+    HassGetCurrentDate:
+      # Konuşmada yıl söylenmez. Gün adı sonda: "bugün günlerden ne"
+      # sorusunun cevabı. Rakam burada sorun değil, ek almıyor.
+      default: >
+        {% set months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+          'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'] %}
+        {% set weekdays = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma',
+          'Cumartesi', 'Pazar'] %}
+        Bugün {{ slots.date.day }} {{ months[slots.date.month - 1] }}, {{ weekdays[slots.date.weekday()] }}
