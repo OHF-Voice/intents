@@ -1,0 +1,17 @@
+---
+language: "ta"
+
+expansion_rules:
+  # "weather", optionally "weather report"
+  weather_word: "(வானிலை|காலநிலை|வெதர்|கிளைமேட்)[ (ரிப்போர்ட்|நிலவரம்|அறிக்கை)]"
+  # "now / current / today"
+  weather_now: "(இப்போது|இப்போ|இப்ப|தற்போது|தற்போதைய|இப்போதைய|இன்று|இன்னைக்கு|இன்றைய|இன்றைக்கு)"
+  # "outside"
+  weather_outside: "(வெளியே|வெளிய|வெளியில்|வெளியில|வெளில)"
+  # "what is / how is / tell me" (follows the weather word)
+  weather_ask: "((என்ன|எப்படி|எப்டி) [(இருக்கு|இருக்கிறது)]|[(என்னன்னு|எப்படின்னு) ](சொல்லு|சொல்லுங்க)|சொல்லுங்கள்|சொல்லவும்)"
+  # locative "in" ending, joined to a name (bare இல் also catches the en dash
+  # form, because the en dash is stripped from the input as punctuation)
+  weather_loc: "(-இல்|இல்|யில்|யில|ல|-ல)"
+  # genitive "of" ending, joined to a name
+  weather_gen: "(-இன்|யின்|யோட|-ஓட)"
