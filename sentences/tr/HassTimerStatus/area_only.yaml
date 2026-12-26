@@ -1,0 +1,19 @@
+---
+# HassTimerStatus - area_only
+# example: Mutfaktaki zamanlayıcının durumu ne
+# slots: {area}
+
+language: "tr"
+data:
+  # "Mutfaktaki zamanlayıcının ..." (ki'li sıfat tamlaması, yalın hâl)
+  # ve "Mutfak zamanlayıcısının ..." (isim tamlaması, iyelikli hâl)
+  # ayrı kalıplardır; ikisi karıştırılmaz.
+  - sentences:
+      - "{area}[([(n|ın|in|un|ün|y|t|d|nd|nt)]ı|[(n|ın|in|un|ün|y|t|d|nd|nt)]i|[(n|ın|in|un|ün|y|t|d|nd|nt)]ü|[(n|ın|in|un|ün|y|t|d|nd|nt)]u|[(n|ın|in|un|ün|y|t|d|nd|nt)]e|[(n|ın|in|un|ün|y|t|d|nd|nt)]a)][n]ki <zamanlayici_nin> durumu (ne|nedir)"
+      - "{area}[([(n|ın|in|un|ün|y|t|d|nd|nt)]ı|[(n|ın|in|un|ün|y|t|d|nd|nt)]i|[(n|ın|in|un|ün|y|t|d|nd|nt)]ü|[(n|ın|in|un|ün|y|t|d|nd|nt)]u|[(n|ın|in|un|ün|y|t|d|nd|nt)]e|[(n|ın|in|un|ün|y|t|d|nd|nt)]a)][n]ki <zamanlayici_da> ne kadar (süre|zaman) kaldı"
+      - "{area}[([(n|ın|in|un|ün|y|t|d|nd|nt)]ı|[(n|ın|in|un|ün|y|t|d|nd|nt)]i|[(n|ın|in|un|ün|y|t|d|nd|nt)]ü|[(n|ın|in|un|ün|y|t|d|nd|nt)]u|[(n|ın|in|un|ün|y|t|d|nd|nt)]e|[(n|ın|in|un|ün|y|t|d|nd|nt)]a)][n]ki <zamanlayici_nin> bitmesine ne kadar (var|kaldı)"
+      - "{area} <zamanlayici_sinin> durumu (ne|nedir)"
+      - "{area} <zamanlayici_sinda> ne kadar (süre|zaman) kaldı"
+      - "{area} <zamanlayici_sinin> bitmesine ne kadar (var|kaldı)"
+    example: "Mutfaktaki zamanlayıcının durumu ne"
+    response: "default"

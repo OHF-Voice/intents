@@ -1,0 +1,43 @@
+---
+# HassTimerStatus - name_only
+
+language: "tr"
+timers:
+  - is_active: true
+    name: "pizza"
+    total_seconds_left: 1500
+    rounded_hours_left: 0
+    rounded_minutes_left: 25
+    rounded_seconds_left: 0
+    start_minutes: 25
+tests:
+  - sentences:
+      - "pizza zamanlayıcı durumu"
+      - "pizza zamanlayıcısının durumu ne"
+      - "pizza sayacının durumu nedir"
+      - "pizza zamanlayıcısında ne kadar süre kaldı"
+      - "pizza zamanlayıcısının bitmesine ne kadar var"
+    slots:
+      name: "pizza"
+    response: "25 dakika kaldı."
+
+  # Birden çok zamanlayıcıda en erken bitecek olan adıyla anılır.
+  - sentences:
+      - "pizza sayacının durumu ne"
+    slots:
+      name: "pizza"
+    timers:
+      - is_active: true
+        name: "pizza"
+        total_seconds_left: 1500
+        rounded_hours_left: 0
+        rounded_minutes_left: 25
+        rounded_seconds_left: 0
+        start_minutes: 25
+      - is_active: true
+        total_seconds_left: 3600
+        rounded_hours_left: 1
+        rounded_minutes_left: 0
+        rounded_seconds_left: 0
+        start_hours: 1
+    response: "2 çalışan zamanlayıcı var. 25 dakika kaldı. En erken bitecek olan 25 dakikalık pizza zamanlayıcısı."

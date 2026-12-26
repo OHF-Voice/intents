@@ -22,3 +22,17 @@ expansion_rules:
 
   # İptal etme. "vazgeç" ayrılma hâli istediği için bu kümede yer almaz.
   timer_iptal: "(durdur|iptal et|sil)"
+
+  # Durum sorma kalıpları. "sayaç" ünsüz yumuşamasına uğrar
+  # (sayaç -> sayacın) ve ötümsüz ünsüzle bittiği için bulunma
+  # hâli eki -ta olur (sayaçta).
+  zamanlayici_da: "(zamanlayıcıda|sayaçta)"
+  zamanlayici_nin: "(zamanlayıcının|sayacın)"
+
+  # İsim tamlamasında iyelik eki de gelir:
+  # "pizza zamanlayıcısının durumu", "Mutfak zamanlayıcısında".
+  # Yalın hâllerden ayrı tutulur ki yanlış eşleşmeler
+  # ("pizza sayacın durumu", "Mutfaktaki zamanlayıcısının")
+  # kabul edilmesin.
+  zamanlayici_sinin: "(zamanlayıcısının|sayacının)"
+  zamanlayici_sinda: "(zamanlayıcısında|sayacında)"
