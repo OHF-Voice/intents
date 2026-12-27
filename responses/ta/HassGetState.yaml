@@ -36,7 +36,7 @@ responses:
         {% if not query.unmatched: %}
           ஆம்
         {% else %}
-          {% set n = {"on": "ஆன்ல இல்லை", "off": "ஆஃப்ல இல்லை", "open": "திறந்திருக்கவில்லை", "closed": "மூடியிருக்கவில்லை", "locked": "பூட்டியிருக்கவில்லை", "unlocked": "பூட்டாம இல்லை", "home": "வீட்டில் இல்லை"} %}
+          {% set n = {"on": "ஆன்ல இல்லை", "off": "ஆஃப்ல இல்லை", "open": "திறந்திருக்கவில்லை", "closed": "மூடியிருக்கவில்லை", "locked": "பூட்டியிருக்கவில்லை", "unlocked": "பூட்டாம இல்லை", "opening": "திறக்கலை", "closing": "மூடலை", "home": "வீட்டில் இல்லை"} %}
           {% set no_match = query.unmatched | map(attribute="name") | sort | list %}
           {% set suffix = n[slots.state] if slots.state in n else slots.state ~ "-இல் இல்லை" %}
           {% if no_match | length > 4 %}
