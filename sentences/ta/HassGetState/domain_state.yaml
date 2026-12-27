@@ -1,0 +1,122 @@
+---
+# HassGetState - domain_state
+# example: எல்லா லைட்டும் ஆஃப்ல இருக்கா
+# slots:
+# - {domain}
+# - {state}
+
+language: "ta"
+data:
+  # ---- lights ----
+  - sentences:
+      - "<any> <lights> {on_off_states:state}"
+    example: "ஏதாவது லைட் ஆன்ல இருக்கா"
+    inferred_domain: "light"
+    response: "any"
+  - sentences:
+      - "<all> <lights> {on_off_states:state}"
+    example: "எல்லா லைட்டும் ஆஃப்ல இருக்கா"
+    inferred_domain: "light"
+    response: "all"
+  - sentences:
+      - "<which> <lights> {on_off_states_wh:state}"
+    example: "எந்த லைட் ஆன்ல இருக்கு"
+    inferred_domain: "light"
+    response: "which"
+  - sentences:
+      - "<how_many> <lights> {on_off_states_wh:state}"
+    example: "எத்தனை லைட் ஆன்ல இருக்கு"
+    inferred_domain: "light"
+    response: "how_many"
+
+  # ---- fans ----
+  - sentences:
+      - "<any> <fans> {on_off_states:state}"
+    example: "ஏதாவது ஃபேன் ஓடுதா"
+    inferred_domain: "fan"
+    response: "any"
+  - sentences:
+      - "<all> <fans> {on_off_states:state}"
+    example: "எல்லா ஃபேனும் ஆஃப்ல இருக்கா"
+    inferred_domain: "fan"
+    response: "all"
+  - sentences:
+      - "<which> <fans> {on_off_states_wh:state}"
+    example: "எந்த ஃபேன் ஓடுது"
+    inferred_domain: "fan"
+    response: "which"
+  - sentences:
+      - "<how_many> <fans> {on_off_states_wh:state}"
+    example: "எத்தனை ஃபேன் ஓடுது"
+    inferred_domain: "fan"
+    response: "how_many"
+
+  # ---- switches ----
+  - sentences:
+      - "<any> <switches> {on_off_states:state}"
+    example: "ஏதாவது ஸ்விட்ச் ஆன்ல இருக்கா"
+    inferred_domain: "switch"
+    response: "any"
+  - sentences:
+      - "<all> <switches> {on_off_states:state}"
+    example: "எல்லா ஸ்விட்சும் ஆஃப்ல இருக்கா"
+    inferred_domain: "switch"
+    response: "all"
+  - sentences:
+      - "<which> <switches> {on_off_states_wh:state}"
+    example: "எந்த ஸ்விட்ச் ஆன்ல இருக்கு"
+    inferred_domain: "switch"
+    response: "which"
+  - sentences:
+      - "<how_many> <switches> {on_off_states_wh:state}"
+    example: "எத்தனை ஸ்விட்ச் ஆன்ல இருக்கு"
+    inferred_domain: "switch"
+    response: "how_many"
+
+  # ---- locks ----
+  - sentences:
+      - "<any> <lockable> {lock_states:state}"
+    example: "ஏதாவது கதவு பூட்டாம இருக்கா"
+    inferred_domain: "lock"
+    response: "any"
+  - sentences:
+      - "<all> <lockable> {lock_states:state}"
+    example: "எல்லா கதவும் பூட்டியிருக்கா"
+    inferred_domain: "lock"
+    response: "all"
+  - sentences:
+      - "<which> <lockable> {lock_states_wh:state}"
+    example: "எந்த கதவு பூட்டாம இருக்கு"
+    inferred_domain: "lock"
+    response: "which"
+  - sentences:
+      - "<how_many> <lockable> {lock_states_wh:state}"
+    example: "எத்தனை கதவு பூட்டியிருக்கு"
+    inferred_domain: "lock"
+    response: "how_many"
+
+  # ---- people / zones ----
+  - sentences:
+      - "யாராவது {home_zone:state} <person_q>"
+      - "யாராவது {zone:state}(-இல்|–இல்|-ல) <person_q>"
+    example: "யாராவது வீட்டில் இருக்காங்களா"
+    inferred_domain: "person"
+    response: "any"
+  - sentences:
+      - "(எல்லோரும்|எல்லாரும்|அனைவரும்) {home_zone:state} <person_q>"
+      - "(எல்லோரும்|எல்லாரும்|அனைவரும்) {zone:state}(-இல்|–இல்|-ல) <person_q>"
+    example: "எல்லோரும் வீட்டில் இருக்காங்களா"
+    inferred_domain: "person"
+    response: "all"
+  - sentences:
+      - "யார் [யார்] {home_zone:state} <person_wh>"
+      - "யார் [யார்] {zone:state}(-இல்|–இல்|-ல) <person_wh>"
+    example: "யார் வீட்டில் இருக்காங்க"
+    inferred_domain: "person"
+    response: "which"
+  - sentences:
+      - "எத்தனை (பேர்|நபர்கள்) {home_zone:state} <person_wh>"
+      - "எத்தனை (பேர்|நபர்கள்) {zone:state}(-இல்|–இல்|-ல) <person_wh>"
+    example: "எத்தனை பேர் வீட்டில் இருக்காங்க"
+    inferred_domain: "person"
+    response: "how_many"

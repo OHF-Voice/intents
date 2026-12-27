@@ -1,0 +1,31 @@
+---
+# HassGetState - device_class_state
+# example: எல்லா ஜன்னலும் மூடியிருக்கா
+# slots:
+# - {domain}
+# - {device_class}
+# - {state}
+
+language: "ta"
+data:
+  # ---- covers (by device class) ----
+  - sentences:
+      - "<any> {cover_classes:device_class} {cover_states:state}"
+    example: "ஏதாவது ஜன்னல் திறந்திருக்கா"
+    inferred_domain: "cover"
+    response: "any"
+  - sentences:
+      - "<all> {cover_classes:device_class} {cover_states:state}"
+    example: "எல்லா ஜன்னலும் மூடியிருக்கா"
+    inferred_domain: "cover"
+    response: "all"
+  - sentences:
+      - "<which> {cover_classes:device_class} {cover_states_wh:state}"
+    example: "எந்த ஜன்னல் திறந்திருக்கு"
+    inferred_domain: "cover"
+    response: "which"
+  - sentences:
+      - "<how_many> {cover_classes:device_class} {cover_states_wh:state}"
+    example: "எத்தனை ஜன்னல் திறந்திருக்கு"
+    inferred_domain: "cover"
+    response: "how_many"

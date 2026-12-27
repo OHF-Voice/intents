@@ -1,0 +1,16 @@
+---
+# HassGetState - name_zone
+# example: ஜேன் வீட்டில் இருக்காரா
+# slots:
+# - {name}
+# - {state}
+
+language: "ta"
+data:
+  - sentences:
+      - "{name} {home_zone:state} <one_person_q>"
+      - "{name} {zone:state}(-இல்|–இல்|-ல) <one_person_q>"
+    example: "ஜேன் வீட்டில் இருக்காரா"
+    name_domains:
+      - "person"
+    response: "one_yesno"
