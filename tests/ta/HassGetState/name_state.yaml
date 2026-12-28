@@ -1,0 +1,127 @@
+---
+# HassGetState - name_state
+# example: மேசை லாம்பு ஆன்ல இருக்கா
+
+language: "ta"
+entities:
+  - name: "மேசை லாம்பு"
+    domain: "light"
+    state: "on"
+  - name: "பெட்ரூம் ஃபேன்"
+    domain: "fan"
+    state: "on"
+  - name: "ஹால் லைட்"
+    domain: "light"
+    state: "on"
+  - name: "ஹால் ஃபேன்"
+    domain: "fan"
+    state: "off"
+  - name: "ஸ்லைடிங் கதவு"
+    domain: "cover"
+    state: "open"
+  - name: "முன் கதவு"
+    domain: "lock"
+    state: "locked"
+  - name: "பால்கனி கதவு"
+    domain: "binary_sensor"
+    state: "on"
+  - name: "அலுவலக சென்சார்"
+    domain: "binary_sensor"
+    state: "on"
+
+tests:
+  # on/off domains (light, switch, fan)
+  - sentences:
+      - "மேசை லாம்பு ஆன்ல இருக்கா"
+      - "மேசை லாம்பு ஆன் ஆகி இருக்கா"
+      - "மேசை லாம்பு ஆனா"
+      - "மேசை லாம்பு இயக்கத்தில் உள்ளதா"
+      - "மேசை லாம்பு எரியுதா"
+      - "மேசை லாம்பு எரிகிறதா"
+    slots:
+      name: "மேசை லாம்பு"
+      state: "on"
+    response: "ஆம்"
+  # fans (real voice-log request)
+  - sentences:
+      - "பெட்ரூம் ஃபேன் ஓடுதா"
+      - "பெட்ரூம் ஃபேன் ஓடுகிறதா"
+    slots:
+      name: "பெட்ரூம் ஃபேன்"
+      state: "on"
+    response: "ஆம்"
+  # English said in Tamil script
+  - sentences:
+      - "இஸ் தி ஹால் லைட் ஆன்"
+      - "இஸ் ஹால் லைட் ஆன்"
+    slots:
+      name: "ஹால் லைட்"
+      state: "on"
+    response: "ஆம்"
+  - sentences:
+      - "ஹால் ஃபேன் ஆஃப்ல இருக்கா"
+      - "ஹால் ஃபேன் ஆஃபா"
+      - "ஹால் ஃபேன் அணைந்துள்ளதா"
+      - "இஸ் தி ஹால் ஃபேன் ஆஃப்"
+    slots:
+      name: "ஹால் ஃபேன்"
+      state: "off"
+    response: "ஆம்"
+  # one_yesno "no" branch: entity is in the opposite state
+  - sentences:
+      - "ஹால் ஃபேன் ஆன்ல இருக்கா"
+    slots:
+      name: "ஹால் ஃபேன்"
+      state: "on"
+    response: "இல்லை, ஆஃப்ல இருக்கு"
+  # covers and valves
+  - sentences:
+      - "ஸ்லைடிங் கதவு திறந்திருக்கா"
+      - "ஸ்லைடிங் கதவு திறந்து இருக்கிறதா"
+    slots:
+      name: "ஸ்லைடிங் கதவு"
+      state: "open"
+    response: "ஆம்"
+  - sentences:
+      - "ஸ்லைடிங் கதவு மூடியிருக்கா"
+      - "ஸ்லைடிங் கதவு மூடி இருக்கிறதா"
+    slots:
+      name: "ஸ்லைடிங் கதவு"
+      state: "closed"
+    response: "இல்லை, திறந்திருக்கு"
+  # locks
+  - sentences:
+      - "முன் கதவு பூட்டியிருக்கா"
+      - "முன் கதவு பூட்டப்பட்டுள்ளதா"
+    slots:
+      name: "முன் கதவு"
+      state: "locked"
+    response: "ஆம்"
+  - sentences:
+      - "முன் கதவு பூட்டாம இருக்கா"
+      - "முன் கதவு பூட்டப்படவில்லையா"
+    slots:
+      name: "முன் கதவு"
+      state: "unlocked"
+    response: "இல்லை, பூட்டியிருக்கு"
+  # binary sensors - openings
+  - sentences:
+      - "பால்கனி கதவு திறந்திருக்கா"
+    slots:
+      name: "பால்கனி கதவு"
+      state: "on"
+    response: "ஆம்"
+  # binary sensors - occupancy
+  - sentences:
+      - "அலுவலக சென்சார் யாராவது இருக்காங்களா"
+      - "அலுவலக சென்சார் ஆள் இருக்கா"
+    slots:
+      name: "அலுவலக சென்சார்"
+      state: "on"
+    response: "ஆம்"
+  - sentences:
+      - "அலுவலக சென்சார் காலியா இருக்கா"
+    slots:
+      name: "அலுவலக சென்சார்"
+      state: "off"
+    response: "இல்லை, ஆன்ல இருக்கு"

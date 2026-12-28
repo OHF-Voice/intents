@@ -4,3 +4,19 @@ language: "ta"
 expansion_rules:
   # "light(s)" - nominative / accusative (locative inflected) forms
   light: "(லைட்|லைட்ஸ்|லைட்ஸை|லைட்டை|வெளிச்சம்|வெளிச்சத்தை|விளக்கு|விளக்குகள்|விளக்கை)"
+  # "set / make / change" (polite and spoken imperative, verb comes last in Tamil)
+  set: "(வைக்கவும்|வையுங்கள்|வை|மாற்றவும்|மாற்றுங்கள்|மாற்று|ஆக்கவும்|ஆக்குங்கள்|ஆக்கு|செட் (செய்யவும்|செய்|பண்ணவும்|பண்ணுங்கள்|பண்ணுங்க|பண்ணு|பண்ணிடு)|மாத்து|மாத்துங்க|மாத்திடு|வச்சிடு|வெச்சிடு|வைங்க|ஆக்கிடு|ஆக்குங்க)"
+  # "to / as" marker after the value, glued ("50க்கு") or separate
+  as: "[ ](ஆக|-ஆக|–ஆக|க்கு|-க்கு|–க்கு)"
+  # "brightness" ("வெளிச்சம்" is already part of <light>)
+  brightness_word: "(பிரகாசம்|பிரகாசத்தை|ப்ரைட்னஸ்|ப்ரைட்னஸை)"
+  # "percent"
+  percent: "([ ]%|[ ](சதவீதம்|சதவீதமாக|சதவீதத்துக்கு|சதவிகிதம்|பர்சென்ட்))"
+  # "color" before the value ("set the color red")
+  color_word: "(நிறம்|நிறத்தை|கலர்|கலரை)"
+  # "as <color> color" / "to <color>" after the value, glued or separate
+  color_as: "[ ](நிறமாக|கலராக|நிறமா|கலரா|நிறத்துக்கு|கலருக்கு|ஆக|-ஆக|–ஆக|க்கு|-க்கு|–க்கு)"
+  # "color temperature" (plain வெப்பநிலை / டெம்பரேச்சர் left for climate)
+  temperature_word: "(வண்ண வெப்பநிலை|வண்ண வெப்பநிலையை|கலர் டெம்பரேச்சர்|கலர் டெம்பரேச்சரை)"
+  # "Kelvin"
+  kelvin: "[ ](கெல்வின்|கெல்வினாக|கெல்வினுக்கு|k)"

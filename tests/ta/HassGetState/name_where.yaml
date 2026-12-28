@@ -1,0 +1,35 @@
+---
+# HassGetState - name_where
+# example: ஜேன் எங்கே இருக்கார்
+
+language: "ta"
+entities:
+  - name: "ஜேன்"
+    domain: "person"
+    state: "home"
+  - name: "ஜான்"
+    domain: "person"
+    state: "not_home"
+  - name: "மேரி"
+    domain: "person"
+    state: "அலுவலகம்"
+
+tests:
+  - sentences:
+      - "ஜேன் எங்கே இருக்கார்"
+      - "ஜேன் எங்க இருக்காங்க"
+      - "ஜேன் எங்கே"
+      - "ஜேன் எங்கே போயிருக்கார்"
+    slots:
+      name: "ஜேன்"
+    response: "ஜேன் வீட்டில் இருக்கிறார்"
+  - sentences:
+      - "ஜான் எங்கே இருக்கார்"
+    slots:
+      name: "ஜான்"
+    response: "ஜான் வீட்டில் இல்லை"
+  - sentences:
+      - "மேரி எங்க இருக்காங்க"
+    slots:
+      name: "மேரி"
+    response: "மேரி அலுவலகம்-இல் இருக்கிறார்"

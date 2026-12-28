@@ -1,0 +1,37 @@
+---
+# HassGetState - name_zone
+# example: ஜேன் வீட்டில் இருக்காரா
+
+language: "ta"
+entities:
+  - name: "ஜேன்"
+    domain: "person"
+    state: "home"
+  - name: "ஜான்"
+    domain: "person"
+    state: "not_home"
+  - name: "மேரி"
+    domain: "person"
+    state: "அலுவலகம்"
+
+tests:
+  - sentences:
+      - "ஜேன் வீட்டில் இருக்காரா"
+      - "ஜேன் வீட்ல இருக்காங்களா"
+    slots:
+      name: "ஜேன்"
+      state: "home"
+    response: "ஆம்"
+  - sentences:
+      - "ஜான் வீட்டில் இருக்காரா"
+    slots:
+      name: "ஜான்"
+      state: "home"
+    response: "இல்லை, வீட்டில் இல்லை"
+  - sentences:
+      - "மேரி அலுவலகம்-இல் இருக்காரா"
+      - "மேரி அலுவலகம்-ல இருக்காரா"
+    slots:
+      name: "மேரி"
+      state: "அலுவலகம்"
+    response: "ஆம்"

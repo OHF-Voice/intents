@@ -1,0 +1,186 @@
+---
+# HassGetState - domain_state
+# example: ஏதாவது லைட் ஆன்ல இருக்கா
+
+language: "ta"
+entities:
+  - name: "லைட் அ"
+    domain: "light"
+    state: "on"
+  - name: "லைட் ஆ"
+    domain: "light"
+    state: "on"
+  - name: "லைட் இ"
+    domain: "light"
+    state: "on"
+  - name: "லைட் ஈ"
+    domain: "light"
+    state: "on"
+  - name: "லைட் உ"
+    domain: "light"
+    state: "on"
+  - name: "லைட் ஊ"
+    domain: "light"
+    state: "off"
+  - name: "அட்டிக் ஃபேன்"
+    domain: "fan"
+    state: "on"
+  - name: "சீலிங் ஃபேன்"
+    domain: "fan"
+    state: "on"
+  - name: "பாத்ரூம் ஃபேன்"
+    domain: "fan"
+    state: "off"
+  - name: "அவுட்லெட் ஸ்விட்ச்"
+    domain: "switch"
+    state: "on"
+  - name: "போர்ச் ஸ்விட்ச்"
+    domain: "switch"
+    state: "off"
+  - name: "முன் கதவு"
+    domain: "lock"
+    state: "locked"
+  - name: "பின் கதவு"
+    domain: "lock"
+    state: "unlocked"
+  - name: "ஜேன்"
+    domain: "person"
+    state: "home"
+  - name: "ஜான்"
+    domain: "person"
+    state: "not_home"
+
+tests:
+  # lights: 5 on / 1 off -> more than 4 truncation
+  - sentences:
+      - "ஏதாவது லைட் ஆன்ல இருக்கா"
+      - "ஏதேனும் லைட் எரியுதா"
+    slots:
+      state: "on"
+    response: "ஆம், லைட் அ, லைட் ஆ, லைட் இ மற்றும் இன்னும் 2"
+  - sentences:
+      - "எல்லா லைட்டும் ஆஃப்ல இருக்கா"
+      - "எல்லா லைட்டும் ஆஃபா"
+    slots:
+      state: "off"
+    response: "இல்லை, லைட் அ, லைட் ஆ, லைட் இ மற்றும் இன்னும் 2 ஆஃப்ல இல்லை"
+  - sentences:
+      - "எந்த லைட் ஆன்ல இருக்கு"
+      - "எந்தெந்த லைட் எரியுது"
+    slots:
+      state: "on"
+    response: "லைட் அ, லைட் ஆ, லைட் இ மற்றும் இன்னும் 2"
+  - sentences:
+      - "எத்தனை லைட் ஆன்ல இருக்கு"
+    slots:
+      state: "on"
+    response: "5"
+  # fans: 2 on / 1 off -> join with மற்றும்
+  - sentences:
+      - "ஏதாவது ஃபேன் ஓடுதா"
+      - "ஏதாவது ஃபேன் ஆன்ல இருக்கா"
+    slots:
+      state: "on"
+    response: "ஆம், அட்டிக் ஃபேன் மற்றும் சீலிங் ஃபேன்"
+  - sentences:
+      - "எல்லா ஃபேனும் ஆஃப்ல இருக்கா"
+    slots:
+      state: "off"
+    response: "இல்லை, அட்டிக் ஃபேன் மற்றும் சீலிங் ஃபேன் ஆஃப்ல இல்லை"
+  - sentences:
+      - "எந்த ஃபேன் ஓடுது"
+      - "எந்த மின்விசிறி ஆன்ல இருக்கு"
+    slots:
+      state: "on"
+    response: "அட்டிக் ஃபேன் மற்றும் சீலிங் ஃபேன்"
+  - sentences:
+      - "எத்தனை ஃபேன் ஓடுது"
+    slots:
+      state: "on"
+    response: "2"
+  # switches: 1 on / 1 off
+  - sentences:
+      - "ஏதாவது ஸ்விட்ச் ஆன்ல இருக்கா"
+    slots:
+      state: "on"
+    response: "ஆம், அவுட்லெட் ஸ்விட்ச்"
+  - sentences:
+      - "எல்லா ஸ்விட்சும் ஆஃப்ல இருக்கா"
+    slots:
+      state: "off"
+    response: "இல்லை, அவுட்லெட் ஸ்விட்ச் ஆஃப்ல இல்லை"
+  - sentences:
+      - "எந்த ஸ்விட்ச் ஆன்ல இருக்கு"
+    slots:
+      state: "on"
+    response: "அவுட்லெட் ஸ்விட்ச்"
+  - sentences:
+      - "எத்தனை ஸ்விட்ச் ஆன்ல இருக்கு"
+    slots:
+      state: "on"
+    response: "1"
+  # locks
+  - sentences:
+      - "ஏதாவது கதவு பூட்டாம இருக்கா"
+    slots:
+      state: "unlocked"
+    response: "ஆம், பின் கதவு"
+  - sentences:
+      - "எல்லா கதவும் பூட்டியிருக்கா"
+      - "எல்லா கதவும் பூட்டப்பட்டுள்ளதா"
+    slots:
+      state: "locked"
+    response: "இல்லை, பின் கதவு பூட்டியிருக்கவில்லை"
+  - sentences:
+      - "எந்த கதவு பூட்டாம இருக்கு"
+    slots:
+      state: "unlocked"
+    response: "பின் கதவு"
+  - sentences:
+      - "எத்தனை கதவு பூட்டியிருக்கு"
+    slots:
+      state: "locked"
+    response: "1"
+  # people / zones
+  - sentences:
+      - "யாராவது வீட்டில் இருக்காங்களா"
+    slots:
+      state: "home"
+    response: "ஆம், ஜேன்"
+  - sentences:
+      - "எல்லோரும் வீட்டில் இருக்காங்களா"
+    slots:
+      state: "home"
+    response: "இல்லை, ஜான் வீட்டில் இல்லை"
+  - sentences:
+      - "யார் வீட்டில் இருக்காங்க"
+      - "யார் யார் வீட்டில் இருக்காங்க"
+    slots:
+      state: "home"
+    response: "ஜேன்"
+  - sentences:
+      - "எத்தனை பேர் வீட்டில் இருக்காங்க"
+    slots:
+      state: "home"
+    response: "1"
+  # wildcard zone
+  - sentences:
+      - "யாராவது அலுவலகம்-இல் இருக்காங்களா"
+    slots:
+      state: "அலுவலகம்"
+    response: "இல்லை"
+  - sentences:
+      - "எல்லோரும் அலுவலகம்-இல் இருக்காங்களா"
+    slots:
+      state: "அலுவலகம்"
+    response: "இல்லை, ஜான் மற்றும் ஜேன் அலுவலகம்-இல் இல்லை"
+  - sentences:
+      - "யார் அலுவலகம்-இல் இருக்காங்க"
+    slots:
+      state: "அலுவலகம்"
+    response: "எதுவும் இல்லை"
+  - sentences:
+      - "எத்தனை பேர் அலுவலகம்-இல் இருக்காங்க"
+    slots:
+      state: "அலுவலகம்"
+    response: "0"

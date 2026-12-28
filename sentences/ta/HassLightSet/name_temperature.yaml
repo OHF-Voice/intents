@@ -1,0 +1,16 @@
+---
+# HassLightSet - name_temperature
+# example: மேசை லாம்பு வெப்பநிலையை 2700 கெல்வின் வைக்கவும்
+# slots:
+# - {name}
+# - {temperature}
+
+language: "ta"
+data:
+  - sentences:
+      - "{name}[(-ஐ|–ஐ|ஐ)] <temperature_word> {color_temperature:temperature}[<kelvin>][<as>] <set>"
+      - "{name}[(-ஐ|–ஐ|ஐ)] [<temperature_word>] {color_temperature_names:temperature}[<as>] <set>"
+    example: "மேசை லாம்பு வெப்பநிலையை 2700 கெல்வின் வைக்கவும்"
+    name_domains:
+      - "light"
+    response: "temperature"

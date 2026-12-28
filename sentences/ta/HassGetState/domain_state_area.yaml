@@ -1,0 +1,113 @@
+---
+# HassGetState - domain_state_area
+# example: சமையலறை-இல் எந்த லைட் ஆன்ல இருக்கு
+# slots:
+# - {area}
+# - {domain}
+# - {state}
+
+language: "ta"
+data:
+  # ---- lights ----
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <any> <lights> {on_off_states:state}"
+      - "<any> <lights> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states:state}"
+    example: "சமையலறை-இல் ஏதாவது லைட் ஆன்ல இருக்கா"
+    inferred_domain: "light"
+    response: "any"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <all> <lights> {on_off_states:state}"
+      - "<all> <lights> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states:state}"
+    example: "சமையலறை-இல் எல்லா லைட்டும் ஆஃப்ல இருக்கா"
+    inferred_domain: "light"
+    response: "all"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <which> <lights> {on_off_states_wh:state}"
+      - "<which> <lights> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states_wh:state}"
+    example: "சமையலறை-இல் எந்த லைட் ஆன்ல இருக்கு"
+    inferred_domain: "light"
+    response: "which"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <how_many> <lights> {on_off_states_wh:state}"
+      - "<how_many> <lights> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states_wh:state}"
+    example: "சமையலறை-இல் எத்தனை லைட் ஆன்ல இருக்கு"
+    inferred_domain: "light"
+    response: "how_many"
+
+  # ---- fans ----
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <any> <fans> {on_off_states:state}"
+      - "<any> <fans> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states:state}"
+    example: "சமையலறை-இல் ஏதாவது ஃபேன் ஓடுதா"
+    inferred_domain: "fan"
+    response: "any"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <all> <fans> {on_off_states:state}"
+      - "<all> <fans> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states:state}"
+    example: "சமையலறை-இல் எல்லா ஃபேனும் ஆஃப்ல இருக்கா"
+    inferred_domain: "fan"
+    response: "all"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <which> <fans> {on_off_states_wh:state}"
+      - "<which> <fans> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states_wh:state}"
+    example: "சமையலறை-இல் எந்த ஃபேன் ஓடுது"
+    inferred_domain: "fan"
+    response: "which"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <how_many> <fans> {on_off_states_wh:state}"
+      - "<how_many> <fans> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states_wh:state}"
+    example: "சமையலறை-இல் எத்தனை ஃபேன் ஓடுது"
+    inferred_domain: "fan"
+    response: "how_many"
+
+  # ---- switches ----
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <any> <switches> {on_off_states:state}"
+      - "<any> <switches> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states:state}"
+    example: "சமையலறை-இல் ஏதாவது ஸ்விட்ச் ஆன்ல இருக்கா"
+    inferred_domain: "switch"
+    response: "any"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <all> <switches> {on_off_states:state}"
+      - "<all> <switches> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states:state}"
+    example: "சமையலறை-இல் எல்லா ஸ்விட்சும் ஆஃப்ல இருக்கா"
+    inferred_domain: "switch"
+    response: "all"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <which> <switches> {on_off_states_wh:state}"
+      - "<which> <switches> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states_wh:state}"
+    example: "சமையலறை-இல் எந்த ஸ்விட்ச் ஆன்ல இருக்கு"
+    inferred_domain: "switch"
+    response: "which"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <how_many> <switches> {on_off_states_wh:state}"
+      - "<how_many> <switches> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {on_off_states_wh:state}"
+    example: "சமையலறை-இல் எத்தனை ஸ்விட்ச் ஆன்ல இருக்கு"
+    inferred_domain: "switch"
+    response: "how_many"
+
+  # ---- locks ----
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <any> <lockable> {lock_states:state}"
+      - "<any> <lockable> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {lock_states:state}"
+    example: "சமையலறை-இல் ஏதாவது கதவு பூட்டாம இருக்கா"
+    inferred_domain: "lock"
+    response: "any"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <all> <lockable> {lock_states:state}"
+      - "<all> <lockable> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {lock_states:state}"
+    example: "சமையலறை-இல் எல்லா கதவும் பூட்டியிருக்கா"
+    inferred_domain: "lock"
+    response: "all"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <which> <lockable> {lock_states_wh:state}"
+      - "<which> <lockable> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {lock_states_wh:state}"
+    example: "சமையலறை-இல் எந்த கதவு பூட்டாம இருக்கு"
+    inferred_domain: "lock"
+    response: "which"
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] <how_many> <lockable> {lock_states_wh:state}"
+      - "<how_many> <lockable> {area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] {lock_states_wh:state}"
+    example: "சமையலறை-இல் எத்தனை கதவு பூட்டியிருக்கு"
+    inferred_domain: "lock"
+    response: "how_many"

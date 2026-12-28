@@ -1,0 +1,16 @@
+---
+# HassLightSet - area_brightness
+# example: படுக்கையறை பிரகாசத்தை 50 சதவீதம் வைக்கவும்
+# slots:
+# - {area}
+# - {brightness}
+
+language: "ta"
+data:
+  - sentences:
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] (<light> [<brightness_word>]|<brightness_word>) {brightness}[<percent>][<as>] <set>"
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] (<light>|<brightness_word>) {brightness}[<percent>]"
+      - "{area}[(-இல்|–இல்|இல்|யில்|ல|-ல)] (<light> [<brightness_word>]|<brightness_word>) {brightness_level:brightness}[<as>] <set>"
+    example: "படுக்கையறை பிரகாசத்தை 50 சதவீதம் வைக்கவும்"
+    inferred_domain: "light"
+    response: "brightness"
