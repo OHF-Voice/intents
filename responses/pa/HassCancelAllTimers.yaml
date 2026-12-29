@@ -1,17 +1,21 @@
+---
 language: pa
 responses:
   intents:
     HassCancelAllTimers:
-      default:
-        "TODO: {% if slots.canceled < 1: %} No timers were canceled. {% elif
-        slots.canceled == 1: %} Canceled 1 timer. {% else: %} Canceled {{ slots.canceled
-        }} timers. {% endif %}
-
-        "
-      area:
-        "TODO: {% if slots.canceled < 1: %} No timers were canceled in {{ slots.area
-        }}. {% elif slots.canceled == 1: %} Canceled 1 timer in {{ slots.area }}.
-        {% else: %} Canceled {{ slots.canceled }} timers in {{ slots.area }}. {% endif
-        %}
-
-        "
+      default: |
+        {% if slots.canceled < 1 %}
+        ਕੋਈ ਟਾਈਮਰ ਨਹੀਂ ਸੀ
+        {% elif slots.canceled == 1 %}
+        1 ਟਾਈਮਰ ਰੱਦ ਕਰ ਦਿੱਤਾ
+        {% else %}
+        {{ slots.canceled }} ਟਾਈਮਰ ਰੱਦ ਕਰ ਦਿੱਤੇ
+        {% endif %}
+      area: |
+        {% if slots.canceled < 1 %}
+        {{ slots.area }} ਵਿੱਚ ਕੋਈ ਟਾਈਮਰ ਨਹੀਂ ਸੀ
+        {% elif slots.canceled == 1 %}
+        {{ slots.area }} ਵਿੱਚ 1 ਟਾਈਮਰ ਰੱਦ ਕਰ ਦਿੱਤਾ
+        {% else %}
+        {{ slots.area }} ਵਿੱਚ {{ slots.canceled }} ਟਾਈਮਰ ਰੱਦ ਕਰ ਦਿੱਤੇ
+        {% endif %}
