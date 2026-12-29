@@ -8,8 +8,8 @@ responses:
         {% set m = slots.minutes if slots.minutes is defined else none %}
         {% set s = slots.seconds if slots.seconds is defined else none %}
         {% set h_text = h ~ ' ਘੰਟੇ' if h else '' %}
-        {% set m_text = (30 if m in ['ਅੱਧੇ', 'ਅੱਧਾ'] else m) ~ ' ਮਿੰਟ' if m else '' %}
-        {% set s_text = s ~ ' ਸਕਿੰਟ' if s else '' %}
+        {% set m_text = m if 'ਘੰਟ' in m | string else (30 if m in ['ਅੱਧੇ', 'ਅੱਧਾ'] else m) ~ ' ਮਿੰਟ' if m else '' %}
+        {% set s_text = s if 'ਮਿੰਟ' in s | string else s ~ ' ਸਕਿੰਟ' if s else '' %}
         {% set text = [h_text, m_text, s_text] | select() | join(' ') %}
         {% set name = (slots.name | trim) ~ ' ਲਈ ' if slots.name is defined else '' %}
         {{ name }}{{ text }} ਦਾ ਟਾਈਮਰ ਚਲਾ ਦਿੱਤਾ
@@ -18,7 +18,7 @@ responses:
         {% set m = slots.minutes if slots.minutes is defined else none %}
         {% set s = slots.seconds if slots.seconds is defined else none %}
         {% set h_text = h ~ ' ਘੰਟੇ' if h else '' %}
-        {% set m_text = (30 if m in ['ਅੱਧੇ', 'ਅੱਧਾ'] else m) ~ ' ਮਿੰਟ' if m else '' %}
-        {% set s_text = s ~ ' ਸਕਿੰਟ' if s else '' %}
+        {% set m_text = m if 'ਘੰਟ' in m | string else (30 if m in ['ਅੱਧੇ', 'ਅੱਧਾ'] else m) ~ ' ਮਿੰਟ' if m else '' %}
+        {% set s_text = s if 'ਮਿੰਟ' in s | string else s ~ ' ਸਕਿੰਟ' if s else '' %}
         {% set text = [h_text, m_text, s_text] | select() | join(' ') %}
         {{ text }} ਬਾਅਦ ਕਮਾਂਡ ਚੱਲੇਗੀ
