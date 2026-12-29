@@ -1,0 +1,20 @@
+---
+# HassClimateGetTemperature - area_only
+language: "pa"
+areas:
+  - name: "ਰਸੋਈ"
+entities:
+  - name: "ਥਰਮੋਸਟੈਟ"
+    domain: "climate"
+    area: "ਰਸੋਈ"
+    state: "22"
+    attributes:
+      current_temperature: 22
+tests:
+  - sentences:
+      - "ਰਸੋਈ ਦਾ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੈ"
+      - "ਰਸੋਈ ਦਾ ਟੈਂਪਰੇਚਰ ਕਿੰਨਾ ਹੈ"
+      - "ਰਸੋਈ ਵਿੱਚ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੈ"
+    slots:
+      area: "ਰਸੋਈ"
+    response: "22 ਡਿਗਰੀ"
