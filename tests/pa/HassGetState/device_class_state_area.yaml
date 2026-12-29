@@ -1,0 +1,64 @@
+---
+# HassGetState - device_class_state_area
+language: "pa"
+areas:
+  - name: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ"
+entities:
+  - name: "ਵੱਡੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+    area: "ਰਸੋਈ"
+  - name: "ਛੋਟੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+    area: "ਰਸੋਈ"
+  - name: "ਪਿਛਲੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "closed"
+    attributes:
+      device_class: "window"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+    area: "ਬੈਠਕ"
+
+tests:
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    slots:
+      state: "open"
+      device_class: "window"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ, ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੀਆਂ ਖਿੜਕੀਆਂ ਬੰਦ ਹਨ"
+    slots:
+      state: "closed"
+      device_class: "window"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ ਨਹੀਂ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿਹੜੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    slots:
+      state: "open"
+      device_class: "window"
+      area: "ਰਸੋਈ"
+    response: "ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿੰਨੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    slots:
+      state: "open"
+      device_class: "window"
+      area: "ਰਸੋਈ"
+    response: "2"

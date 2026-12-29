@@ -1,0 +1,78 @@
+---
+# HassGetState - name_state_area
+language: "pa"
+areas:
+  - name: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ"
+entities:
+  - name: "ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ"
+    domain: "cover"
+    state: "open"
+    area: "ਰਸੋਈ"
+  - name: "ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ"
+    domain: "lock"
+    state: "locked"
+    area: "ਰਸੋਈ"
+  - name: "ਪਿਛਲਾ ਦਰਵਾਜ਼ਾ"
+    domain: "lock"
+    state: "unlocked"
+    area: "ਰਸੋਈ"
+  - name: "ਮੇਨ ਗੇਟ"
+    domain: "lock"
+    state: "locked"
+    area: "ਰਸੋਈ"
+  - name: "ਪਿਛਲੀ ਖਿੜਕੀ"
+    domain: "binary_sensor"
+    state: "off"
+    area: "ਰਸੋਈ"
+
+tests:
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ ਖੁੱਲ੍ਹਾ ਹੈ"
+    slots:
+      name: "ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ"
+      state: "open"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ ਬੰਦ ਹੈ"
+    slots:
+      name: "ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ"
+      state: "closed"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਖੁੱਲ੍ਹਾ ਹੈ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ ਲਾਕ ਹੈ"
+      - "ਰਸੋਈ ਵਿੱਚ ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ ਲੋਕ ਹੈ"
+    slots:
+      name: "ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ"
+      state: "locked"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਮੇਨ ਗੇਟ ਨੂੰ ਜਿੰਦਾ ਲੱਗਾ ਹੈ"
+      - "ਰਸੋਈ ਵਿੱਚ ਮੇਨ ਗੇਟ ਨੂੰ ਤਾਲਾ ਲੱਗਾ ਹੈ"
+    slots:
+      name: "ਮੇਨ ਗੇਟ"
+      state: "locked"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਪਿਛਲਾ ਦਰਵਾਜ਼ਾ ਲਾਕ ਹੈ"
+    slots:
+      name: "ਪਿਛਲਾ ਦਰਵਾਜ਼ਾ"
+      state: "locked"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਅਨਲਾਕ ਹੈ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਪਿਛਲੀ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    slots:
+      name: "ਪਿਛਲੀ ਖਿੜਕੀ"
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਬੰਦ ਹੈ"

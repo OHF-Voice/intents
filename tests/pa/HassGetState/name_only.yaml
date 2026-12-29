@@ -1,0 +1,26 @@
+---
+# HassGetState - name_only
+language: "pa"
+entities:
+  - name: "ਬਾਹਰ ਦਾ ਤਾਪਮਾਨ"
+    domain: "sensor"
+    state: "42"
+    attributes:
+      unit_of_measurement: "°C"
+  - name: "ਵੱਡੀ ਲਾਈਟ"
+    domain: "light"
+    state: "on"
+
+tests:
+  - sentences:
+      - "ਬਾਹਰ ਦਾ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੈ"
+      - "ਬਾਹਰ ਦਾ ਤਾਪਮਾਨ ਦੱਸੋ"
+    slots:
+      name: "ਬਾਹਰ ਦਾ ਤਾਪਮਾਨ"
+    response: "ਬਾਹਰ ਦਾ ਤਾਪਮਾਨ 42 °C ਹੈ"
+
+  - sentences:
+      - "ਵੱਡੀ ਲਾਈਟ ਦੀ ਹਾਲਤ ਕੀ ਹੈ"
+    slots:
+      name: "ਵੱਡੀ ਲਾਈਟ"
+    response: "ਵੱਡੀ ਲਾਈਟ ਚਾਲੂ ਹੈ"

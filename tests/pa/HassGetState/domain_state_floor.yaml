@@ -1,0 +1,185 @@
+---
+# HassGetState - domain_state_floor
+language: "pa"
+floors:
+  - name: "ਪਹਿਲੀ"
+  - name: "ਦੂਜੀ"
+areas:
+  - name: "ਰਸੋਈ"
+    floor: "ਪਹਿਲੀ"
+  - name: "ਬੈਠਕ"
+    floor: "ਦੂਜੀ"
+entities:
+  - name: "ਵੱਡੀ ਲਾਈਟ"
+    domain: "light"
+    state: "on"
+    area: "ਰਸੋਈ"
+  - name: "ਛੋਟੀ ਲਾਈਟ"
+    domain: "light"
+    state: "off"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਵੱਡੀ ਲਾਈਟ"
+    domain: "light"
+    state: "on"
+    area: "ਬੈਠਕ"
+  - name: "ਵੱਡਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "on"
+    area: "ਰਸੋਈ"
+  - name: "ਛੋਟਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "off"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਵੱਡਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "on"
+    area: "ਬੈਠਕ"
+  - name: "ਗੀਜ਼ਰ"
+    domain: "switch"
+    state: "on"
+    area: "ਰਸੋਈ"
+  - name: "ਪੰਪ"
+    domain: "switch"
+    state: "off"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਗੀਜ਼ਰ"
+    domain: "switch"
+    state: "on"
+    area: "ਬੈਠਕ"
+  - name: "ਮੂਹਰਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "unlocked"
+    area: "ਰਸੋਈ"
+  - name: "ਪਿਛਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "locked"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਮੂਹਰਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "unlocked"
+    area: "ਬੈਠਕ"
+
+tests:
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਵੀ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "ਹਾਂ, ਵੱਡੀ ਲਾਈਟ"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਬੰਦ ਹਨ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+      floor: "ਪਹਿਲੀ"
+    response: "ਨਹੀਂ, ਵੱਡੀ ਲਾਈਟ ਨਹੀਂ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੇਹੜੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "ਵੱਡੀ ਲਾਈਟ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਪੱਖਾ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਵੀ ਪੱਖਾ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "ਹਾਂ, ਵੱਡਾ ਪੱਖਾ"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਪੱਖੇ ਬੰਦ ਹਨ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਪੱਖੇ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+      floor: "ਪਹਿਲੀ"
+    response: "ਨਹੀਂ, ਵੱਡਾ ਪੱਖਾ ਨਹੀਂ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੇਹੜੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "ਵੱਡਾ ਪੱਖਾ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਸਵਿੱਚ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਵੀ ਸਵਿੱਚ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "ਹਾਂ, ਗੀਜ਼ਰ"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਸਵਿੱਚ ਬੰਦ ਹਨ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਸਵਿੱਚ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+      floor: "ਪਹਿਲੀ"
+    response: "ਨਹੀਂ, ਗੀਜ਼ਰ ਨਹੀਂ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੇਹੜੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "ਗੀਜ਼ਰ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      floor: "ਪਹਿਲੀ"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਤਾਲਾ ਅਨਲਾਕ ਹੈ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਵੀ ਤਾਲਾ ਅਨਲਾਕ ਹੈ"
+    slots:
+      state: "unlocked"
+      floor: "ਪਹਿਲੀ"
+    response: "ਹਾਂ, ਮੂਹਰਲਾ ਤਾਲਾ"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਤਾਲੇ ਲਾਕ ਹਨ"
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਤਾਲੇ ਲਾਕ ਨੇ"
+    slots:
+      state: "locked"
+      floor: "ਪਹਿਲੀ"
+    response: "ਨਹੀਂ, ਮੂਹਰਲਾ ਤਾਲਾ ਨਹੀਂ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੇਹੜੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    slots:
+      state: "unlocked"
+      floor: "ਪਹਿਲੀ"
+    response: "ਮੂਹਰਲਾ ਤਾਲਾ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    slots:
+      state: "unlocked"
+      floor: "ਪਹਿਲੀ"
+    response: "1"

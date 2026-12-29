@@ -1,0 +1,34 @@
+---
+language: "pa"
+
+lists:
+  on_off_states:
+    values:
+      - in: "(ਚਾਲੂ|ਆਨ|ਜਗਦਾ|ਜਗਦੀ|ਜਗਦੇ|ਜਗਦੀਆਂ|(ਜਗ|ਚੱਲ|ਚਲ) (ਰਿਹਾ|ਰਹੀ|ਰਹੇ|ਰਹੀਆਂ))"
+        out: "on"
+      - in: "(ਬੰਦ|ਆਫ)"
+        out: "off"
+  cover_states:
+    values:
+      - in: "(ਖੁੱਲ੍ਹਾ|ਖੁੱਲ੍ਹੀ|ਖੁੱਲ੍ਹੇ|ਖੁੱਲ੍ਹੀਆਂ|ਖੁੱਲਾ|ਖੁੱਲੀ|ਖੁੱਲੇ|ਖੁੱਲੀਆਂ|ਖੁਲ੍ਹਾ|ਖੁਲ੍ਹੀ|ਖੁਲ੍ਹੇ|ਖੁਲ੍ਹੀਆਂ)"
+        out: "open"
+      - in: "(ਬੰਦ)"
+        out: "closed"
+  # ਲੋਕ and ਲੌਕ are common spellings of the English word "lock"
+  lock_states:
+    values:
+      - in: "(ਲਾਕ|ਲੌਕ|ਲੋਕ|(ਜਿੰਦਾ|ਤਾਲਾ) (ਲੱਗਾ|ਲੱਗਿਆ) [ਹੋਇਆ])"
+        out: "locked"
+      - in: "(ਅਨਲਾਕ|ਅਨਲੌਕ|ਅਨਲੋਕ|(ਜਿੰਦਾ|ਤਾਲਾ) (ਖੁੱਲ੍ਹਾ|ਖੁੱਲਾ))"
+        out: "unlocked"
+  # door and window contact sensors
+  bs_open_states:
+    values:
+      - in: "(ਖੁੱਲ੍ਹਾ|ਖੁੱਲ੍ਹੀ|ਖੁੱਲ੍ਹੇ|ਖੁੱਲ੍ਹੀਆਂ|ਖੁੱਲਾ|ਖੁੱਲੀ|ਖੁੱਲੇ|ਖੁੱਲੀਆਂ|ਖੁਲ੍ਹਾ|ਖੁਲ੍ਹੀ|ਖੁਲ੍ਹੇ|ਖੁਲ੍ਹੀਆਂ)"
+        out: "on"
+      - in: "(ਬੰਦ)"
+        out: "off"
+  home_zone:
+    values:
+      - in: "(ਘਰ|ਘਰੇ|ਘਰ ਵਿੱਚ|ਘਰ ਵਿਚ)"
+        out: "home"

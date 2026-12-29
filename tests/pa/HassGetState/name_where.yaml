@@ -1,0 +1,24 @@
+---
+# HassGetState - name_where
+language: "pa"
+entities:
+  - name: "ਮਨਪ੍ਰੀਤ"
+    domain: "person"
+    state: "home"
+  - name: "ਗੁਰਪ੍ਰੀਤ"
+    domain: "person"
+    state: "not_home"
+
+tests:
+  - sentences:
+      - "ਮਨਪ੍ਰੀਤ ਕਿੱਥੇ ਹੈ"
+      - "ਮਨਪ੍ਰੀਤ ਕਿੱਥੇ ਹਨ"
+    slots:
+      name: "ਮਨਪ੍ਰੀਤ"
+    response: "ਮਨਪ੍ਰੀਤ ਘਰ ਹੈ"
+
+  - sentences:
+      - "ਗੁਰਪ੍ਰੀਤ ਕਿੱਥੇ ਹੈ"
+    slots:
+      name: "ਗੁਰਪ੍ਰੀਤ"
+    response: "ਗੁਰਪ੍ਰੀਤ ਬਾਹਰ ਹੈ"

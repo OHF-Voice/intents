@@ -1,0 +1,180 @@
+---
+# HassGetState - domain_state_area
+language: "pa"
+areas:
+  - name: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ"
+entities:
+  - name: "ਵੱਡੀ ਲਾਈਟ"
+    domain: "light"
+    state: "on"
+    area: "ਰਸੋਈ"
+  - name: "ਛੋਟੀ ਲਾਈਟ"
+    domain: "light"
+    state: "off"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਵੱਡੀ ਲਾਈਟ"
+    domain: "light"
+    state: "on"
+    area: "ਬੈਠਕ"
+  - name: "ਵੱਡਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "on"
+    area: "ਰਸੋਈ"
+  - name: "ਛੋਟਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "off"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਵੱਡਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "on"
+    area: "ਬੈਠਕ"
+  - name: "ਗੀਜ਼ਰ"
+    domain: "switch"
+    state: "on"
+    area: "ਰਸੋਈ"
+  - name: "ਪੰਪ"
+    domain: "switch"
+    state: "off"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਗੀਜ਼ਰ"
+    domain: "switch"
+    state: "on"
+    area: "ਬੈਠਕ"
+  - name: "ਮੂਹਰਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "unlocked"
+    area: "ਰਸੋਈ"
+  - name: "ਪਿਛਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "locked"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲਾ ਮੂਹਰਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "unlocked"
+    area: "ਬੈਠਕ"
+
+tests:
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਵੀ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ, ਵੱਡੀ ਲਾਈਟ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਬੰਦ ਹਨ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਵੱਡੀ ਲਾਈਟ ਨਹੀਂ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿਹੜੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+      - "ਰਸੋਈ ਵਿੱਚ ਕੇਹੜੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "ਵੱਡੀ ਲਾਈਟ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿੰਨੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਪੱਖਾ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਵੀ ਪੱਖਾ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ, ਵੱਡਾ ਪੱਖਾ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੇ ਪੱਖੇ ਬੰਦ ਹਨ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੇ ਪੱਖੇ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਵੱਡਾ ਪੱਖਾ ਨਹੀਂ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿਹੜੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+      - "ਰਸੋਈ ਵਿੱਚ ਕੇਹੜੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "ਵੱਡਾ ਪੱਖਾ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿੰਨੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਸਵਿੱਚ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਵੀ ਸਵਿੱਚ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ, ਗੀਜ਼ਰ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੇ ਸਵਿੱਚ ਬੰਦ ਹਨ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੇ ਸਵਿੱਚ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਗੀਜ਼ਰ ਨਹੀਂ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿਹੜੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+      - "ਰਸੋਈ ਵਿੱਚ ਕੇਹੜੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "ਗੀਜ਼ਰ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿੰਨੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+      area: "ਰਸੋਈ"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਤਾਲਾ ਅਨਲਾਕ ਹੈ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਕੋਈ ਵੀ ਤਾਲਾ ਅਨਲਾਕ ਹੈ"
+    slots:
+      state: "unlocked"
+      area: "ਰਸੋਈ"
+    response: "ਹਾਂ, ਮੂਹਰਲਾ ਤਾਲਾ"
+
+  - sentences:
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੇ ਤਾਲੇ ਲਾਕ ਹਨ"
+      - "ਕੀ ਰਸੋਈ ਵਿੱਚ ਸਾਰੇ ਤਾਲੇ ਲਾਕ ਨੇ"
+    slots:
+      state: "locked"
+      area: "ਰਸੋਈ"
+    response: "ਨਹੀਂ, ਮੂਹਰਲਾ ਤਾਲਾ ਨਹੀਂ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿਹੜੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+      - "ਰਸੋਈ ਵਿੱਚ ਕੇਹੜੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    slots:
+      state: "unlocked"
+      area: "ਰਸੋਈ"
+    response: "ਮੂਹਰਲਾ ਤਾਲਾ"
+
+  - sentences:
+      - "ਰਸੋਈ ਵਿੱਚ ਕਿੰਨੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    slots:
+      state: "unlocked"
+      area: "ਰਸੋਈ"
+    response: "1"

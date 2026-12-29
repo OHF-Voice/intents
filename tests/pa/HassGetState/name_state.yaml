@@ -1,0 +1,97 @@
+---
+# HassGetState - name_state
+language: "pa"
+entities:
+  - name: "ਵੱਡੀ ਲਾਈਟ"
+    domain: "light"
+    state: "on"
+  - name: "ਛੋਟੀ ਲਾਈਟ"
+    domain: "light"
+    state: "off"
+  - name: "ਛੱਤ ਵਾਲਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "on"
+  - name: "ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ"
+    domain: "cover"
+    state: "open"
+  - name: "ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ"
+    domain: "lock"
+    state: "locked"
+  - name: "ਪਿਛਲਾ ਦਰਵਾਜ਼ਾ"
+    domain: "lock"
+    state: "unlocked"
+  - name: "ਮੇਨ ਗੇਟ"
+    domain: "lock"
+    state: "locked"
+  - name: "ਪਿਛਲੀ ਖਿੜਕੀ"
+    domain: "binary_sensor"
+    state: "off"
+
+tests:
+  - sentences:
+      - "ਕੀ ਵੱਡੀ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+      - "ਵੱਡੀ ਲਾਈਟ ਜਗਦੀ ਹੈ"
+      - "ਵੱਡੀ ਲਾਈਟ ਜਗ ਰਹੀ ਹੈ"
+      - "ਕੀ ਵੱਡੀ ਲਾਈਟ ਚੱਲ ਰਹੀ ਹੈ"
+    slots:
+      name: "ਵੱਡੀ ਲਾਈਟ"
+      state: "on"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਛੋਟੀ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+    slots:
+      name: "ਛੋਟੀ ਲਾਈਟ"
+      state: "on"
+    response: "ਨਹੀਂ, ਬੰਦ ਹੈ"
+
+  - sentences:
+      - "ਕੀ ਛੱਤ ਵਾਲਾ ਪੱਖਾ ਚੱਲ ਰਿਹਾ ਹੈ"
+    slots:
+      name: "ਛੱਤ ਵਾਲਾ ਪੱਖਾ"
+      state: "on"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ ਖੁੱਲ੍ਹਾ ਹੈ"
+    slots:
+      name: "ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ"
+      state: "open"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ ਬੰਦ ਹੈ"
+    slots:
+      name: "ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ"
+      state: "closed"
+    response: "ਨਹੀਂ, ਖੁੱਲ੍ਹਾ ਹੈ"
+
+  - sentences:
+      - "ਕੀ ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ ਲਾਕ ਹੈ"
+      - "ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ ਲੋਕ ਹੈ"
+    slots:
+      name: "ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ"
+      state: "locked"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਮੇਨ ਗੇਟ ਨੂੰ ਜਿੰਦਾ ਲੱਗਾ ਹੈ"
+      - "ਮੇਨ ਗੇਟ ਨੂੰ ਤਾਲਾ ਲੱਗਾ ਹੈ"
+    slots:
+      name: "ਮੇਨ ਗੇਟ"
+      state: "locked"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਪਿਛਲਾ ਦਰਵਾਜ਼ਾ ਲਾਕ ਹੈ"
+    slots:
+      name: "ਪਿਛਲਾ ਦਰਵਾਜ਼ਾ"
+      state: "locked"
+    response: "ਨਹੀਂ, ਅਨਲਾਕ ਹੈ"
+
+  - sentences:
+      - "ਕੀ ਪਿਛਲੀ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    slots:
+      name: "ਪਿਛਲੀ ਖਿੜਕੀ"
+      state: "on"
+    response: "ਨਹੀਂ, ਬੰਦ ਹੈ"

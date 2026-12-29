@@ -1,0 +1,48 @@
+---
+# HassGetState - device_class_state
+language: "pa"
+entities:
+  - name: "ਵੱਡੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+  - name: "ਛੋਟੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+  - name: "ਪਿਛਲੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "closed"
+    attributes:
+      device_class: "window"
+
+tests:
+  - sentences:
+      - "ਕੀ ਕੋਈ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    slots:
+      state: "open"
+      device_class: "window"
+    response: "ਹਾਂ, ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ"
+
+  - sentences:
+      - "ਕੀ ਸਾਰੀਆਂ ਖਿੜਕੀਆਂ ਬੰਦ ਹਨ"
+    slots:
+      state: "closed"
+      device_class: "window"
+    response: "ਨਹੀਂ, ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ ਨਹੀਂ"
+
+  - sentences:
+      - "ਕਿਹੜੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    slots:
+      state: "open"
+      device_class: "window"
+    response: "ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ"
+
+  - sentences:
+      - "ਕਿੰਨੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    slots:
+      state: "open"
+      device_class: "window"
+    response: "2"

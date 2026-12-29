@@ -1,0 +1,33 @@
+---
+# HassGetState - name_state
+# slots:
+# - {name}
+# - {state}
+
+language: "pa"
+data:
+  - sentences:
+      - "[ਕੀ] [<the>] {name} {on_off_states:state} <is>"
+    example: "ਕੀ ਵੱਡੀ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+    name_domains: "on_off"
+    response: "one_yesno"
+
+  - sentences:
+      - "[ਕੀ] [<the>] {name} {cover_states:state} <is>"
+    example: "ਕੀ ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ ਖੁੱਲ੍ਹਾ ਹੈ"
+    name_domains: "open_closed"
+    response: "one_yesno"
+
+  - sentences:
+      - "[ਕੀ] [<the>] {name} [ਨੂੰ] {lock_states:state} <is>"
+    example: "ਕੀ ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ ਲਾਕ ਹੈ"
+    name_domains:
+      - "lock"
+    response: "one_yesno"
+
+  - sentences:
+      - "[ਕੀ] [<the>] {name} {bs_open_states:state} <is>"
+    example: "ਕੀ ਪਿਛਲੀ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    name_domains:
+      - "binary_sensor"
+    response: "one_yesno"

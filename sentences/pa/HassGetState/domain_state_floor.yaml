@@ -1,0 +1,104 @@
+---
+# HassGetState - domain_state_floor
+# slots:
+# - {floor}
+# - {domain}
+# - {state}
+
+language: "pa"
+data:
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <any> <light> {on_off_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+    inferred_domain: "light"
+    response: "any"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <all> <light> {on_off_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਬੰਦ ਹਨ"
+    inferred_domain: "light"
+    response: "all"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <which> <light> {on_off_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    inferred_domain: "light"
+    response: "which"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <how_many> <light> {on_off_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    inferred_domain: "light"
+    response: "how_many"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <any> <fan> {on_off_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਪੱਖਾ ਚਾਲੂ ਹੈ"
+    inferred_domain: "fan"
+    response: "any"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <all> <fan> {on_off_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਪੱਖੇ ਬੰਦ ਹਨ"
+    inferred_domain: "fan"
+    response: "all"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <which> <fan> {on_off_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    inferred_domain: "fan"
+    response: "which"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <how_many> <fan> {on_off_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    inferred_domain: "fan"
+    response: "how_many"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <any> <switch> {on_off_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਸਵਿੱਚ ਚਾਲੂ ਹੈ"
+    inferred_domain: "switch"
+    response: "any"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <all> <switch> {on_off_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਸਵਿੱਚ ਬੰਦ ਹਨ"
+    inferred_domain: "switch"
+    response: "all"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <which> <switch> {on_off_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    inferred_domain: "switch"
+    response: "which"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <how_many> <switch> {on_off_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    inferred_domain: "switch"
+    response: "how_many"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <any> <lockable> {lock_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਤਾਲਾ ਅਨਲਾਕ ਹੈ"
+    inferred_domain: "lock"
+    response: "any"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <all> <lockable> {lock_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੇ ਤਾਲੇ ਲਾਕ ਹਨ"
+    inferred_domain: "lock"
+    response: "all"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <which> <lockable> {lock_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    inferred_domain: "lock"
+    response: "which"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <how_many> <lockable> {lock_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    inferred_domain: "lock"
+    response: "how_many"

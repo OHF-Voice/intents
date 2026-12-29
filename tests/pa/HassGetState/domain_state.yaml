@@ -1,0 +1,169 @@
+---
+# HassGetState - domain_state
+language: "pa"
+entities:
+  - name: "ਵੱਡੀ ਲਾਈਟ"
+    domain: "light"
+    state: "on"
+  - name: "ਛੋਟੀ ਲਾਈਟ"
+    domain: "light"
+    state: "off"
+  - name: "ਵੱਡਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "on"
+  - name: "ਛੋਟਾ ਪੱਖਾ"
+    domain: "fan"
+    state: "off"
+  - name: "ਗੀਜ਼ਰ"
+    domain: "switch"
+    state: "on"
+  - name: "ਪੰਪ"
+    domain: "switch"
+    state: "off"
+  - name: "ਮੂਹਰਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "unlocked"
+  - name: "ਪਿਛਲਾ ਤਾਲਾ"
+    domain: "lock"
+    state: "locked"
+  - name: "ਮਨਪ੍ਰੀਤ"
+    domain: "person"
+    state: "home"
+  - name: "ਗੁਰਪ੍ਰੀਤ"
+    domain: "person"
+    state: "not_home"
+
+tests:
+  - sentences:
+      - "ਕੀ ਕੋਈ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਕੋਈ ਵੀ ਲਾਈਟ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+    response: "ਹਾਂ, ਵੱਡੀ ਲਾਈਟ"
+
+  - sentences:
+      - "ਕੀ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਬੰਦ ਹਨ"
+      - "ਕੀ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+    response: "ਨਹੀਂ, ਵੱਡੀ ਲਾਈਟ ਨਹੀਂ"
+
+  - sentences:
+      - "ਕਿਹੜੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+      - "ਕੇਹੜੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+    response: "ਵੱਡੀ ਲਾਈਟ"
+
+  - sentences:
+      - "ਕਿੰਨੀਆਂ ਲਾਈਟਾਂ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਕੋਈ ਪੱਖਾ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਕੋਈ ਵੀ ਪੱਖਾ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+    response: "ਹਾਂ, ਵੱਡਾ ਪੱਖਾ"
+
+  - sentences:
+      - "ਕੀ ਸਾਰੇ ਪੱਖੇ ਬੰਦ ਹਨ"
+      - "ਕੀ ਸਾਰੇ ਪੱਖੇ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+    response: "ਨਹੀਂ, ਵੱਡਾ ਪੱਖਾ ਨਹੀਂ"
+
+  - sentences:
+      - "ਕਿਹੜੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+      - "ਕੇਹੜੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+    response: "ਵੱਡਾ ਪੱਖਾ"
+
+  - sentences:
+      - "ਕਿੰਨੇ ਪੱਖੇ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਕੋਈ ਸਵਿੱਚ ਚਾਲੂ ਹੈ"
+      - "ਕੀ ਕੋਈ ਵੀ ਸਵਿੱਚ ਚਾਲੂ ਹੈ"
+    slots:
+      state: "on"
+    response: "ਹਾਂ, ਗੀਜ਼ਰ"
+
+  - sentences:
+      - "ਕੀ ਸਾਰੇ ਸਵਿੱਚ ਬੰਦ ਹਨ"
+      - "ਕੀ ਸਾਰੇ ਸਵਿੱਚ ਬੰਦ ਨੇ"
+    slots:
+      state: "off"
+    response: "ਨਹੀਂ, ਗੀਜ਼ਰ ਨਹੀਂ"
+
+  - sentences:
+      - "ਕਿਹੜੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+      - "ਕੇਹੜੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+    response: "ਗੀਜ਼ਰ"
+
+  - sentences:
+      - "ਕਿੰਨੇ ਸਵਿੱਚ ਚਾਲੂ ਹਨ"
+    slots:
+      state: "on"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਕੋਈ ਤਾਲਾ ਅਨਲਾਕ ਹੈ"
+      - "ਕੀ ਕੋਈ ਵੀ ਤਾਲਾ ਅਨਲਾਕ ਹੈ"
+    slots:
+      state: "unlocked"
+    response: "ਹਾਂ, ਮੂਹਰਲਾ ਤਾਲਾ"
+
+  - sentences:
+      - "ਕੀ ਸਾਰੇ ਤਾਲੇ ਲਾਕ ਹਨ"
+      - "ਕੀ ਸਾਰੇ ਤਾਲੇ ਲਾਕ ਨੇ"
+    slots:
+      state: "locked"
+    response: "ਨਹੀਂ, ਮੂਹਰਲਾ ਤਾਲਾ ਨਹੀਂ"
+
+  - sentences:
+      - "ਕਿਹੜੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+      - "ਕੇਹੜੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    slots:
+      state: "unlocked"
+    response: "ਮੂਹਰਲਾ ਤਾਲਾ"
+
+  - sentences:
+      - "ਕਿੰਨੇ ਤਾਲੇ ਅਨਲਾਕ ਹਨ"
+    slots:
+      state: "unlocked"
+    response: "1"
+
+  - sentences:
+      - "ਕੀ ਕੋਈ ਘਰ ਹੈ"
+    slots:
+      state: "home"
+    response: "ਹਾਂ, ਮਨਪ੍ਰੀਤ"
+
+  - sentences:
+      - "ਕੀ ਸਾਰੇ ਘਰ ਹਨ"
+    slots:
+      state: "home"
+    response: "ਨਹੀਂ, ਗੁਰਪ੍ਰੀਤ ਨਹੀਂ"
+
+  - sentences:
+      - "ਘਰ ਕੌਣ ਹੈ"
+      - "ਘਰ ਕੌਣ ਕੌਣ ਹੈ"
+    slots:
+      state: "home"
+    response: "ਮਨਪ੍ਰੀਤ"
+
+  - sentences:
+      - "ਕਿੰਨੇ ਜਣੇ ਘਰ ਹਨ"
+      - "ਕਿੰਨੇ ਲੋਕ ਘਰ ਹਨ"
+    slots:
+      state: "home"
+    response: "1"
