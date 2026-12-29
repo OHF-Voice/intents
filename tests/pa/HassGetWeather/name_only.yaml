@@ -1,0 +1,28 @@
+---
+# HassGetWeather - name_only
+language: "pa"
+entities:
+  - name: "ਲੁਧਿਆਣਾ"
+    domain: "weather"
+    state: "rainy"
+    attributes:
+      temperature: 18
+      temperature_unit: "°C"
+  - name: "ਅੰਮ੍ਰਿਤਸਰ"
+    domain: "weather"
+    state: "sunny"
+    attributes:
+      temperature: 30
+      temperature_unit: "°C"
+tests:
+  - sentences:
+      - "ਲੁਧਿਆਣਾ ਵਿੱਚ ਮੌਸਮ ਕਿਵੇਂ ਹੈ"
+      - "ਲੁਧਿਆਣਾ ਦਾ ਮੌਸਮ ਕਿਹੋ ਜਿਹਾ ਹੈ"
+    slots:
+      name: "ਲੁਧਿਆਣਾ"
+    response: "18 °C, ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ"
+  - sentences:
+      - "ਅੰਮ੍ਰਿਤਸਰ ਵਿੱਚ ਅੱਜ ਮੌਸਮ ਕਿਵੇਂ ਹੈ"
+    slots:
+      name: "ਅੰਮ੍ਰਿਤਸਰ"
+    response: "30 °C, ਧੁੱਪ ਹੈ"
