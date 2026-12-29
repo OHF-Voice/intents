@@ -12,7 +12,7 @@ responses:
         {% set s_text = s ~ ' ਸਕਿੰਟ' if s else '' %}
         {% set text = [h_text, m_text, s_text] | select() | join(' ') %}
         {% set name = (slots.name | trim) ~ ' ਲਈ ' if slots.name is defined else '' %}
-        {{ name }}{{ text }} ਦਾ ਟਾਈਮਰ ਲਾ ਦਿੱਤਾ
+        {{ name }}{{ text }} ਦਾ ਟਾਈਮਰ ਚਲਾ ਦਿੱਤਾ
       command: |
         {% set h = slots.hours if slots.hours is defined else none %}
         {% set m = slots.minutes if slots.minutes is defined else none %}
