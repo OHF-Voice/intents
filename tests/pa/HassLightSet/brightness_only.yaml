@@ -1,0 +1,30 @@
+---
+# HassLightSet - brightness_only
+language: "pa"
+tests:
+  - sentences:
+      - "ਚਮਕ 50% ਕਰੋ"
+      - "ਚਮਕ 50 ਪ੍ਰਤੀਸ਼ਤ ਕਰ ਦਿਓ"
+      - "ਚਮਕ ਪੰਜਾਹ ਪ੍ਰਤੀਸ਼ਤ ਤੇ ਸੈੱਟ ਕਰੋ"
+      - "ਚਮਕ ੫੦% ਕਰੋ"
+      - "ਲਾਈਟਾਂ 50% ਕਰੋ"
+      - "ਲਾਈਟ ਅੱਧੀ ਕਰੋ"
+      - "ਇੱਥੇ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਦੀ ਚਮਕ 50% ਕਰੋ"
+      - "ਇੱਥੇ ਸਾਰੀਆਂ ਲਾਈਟਾਂ ਪੰਜਾਹ ਪ੍ਰਤੀਸ਼ਤ ਕਰੋ"
+    slots:
+      brightness: 50
+      domain: "light"
+    response: "ਚਮਕ ਸੈੱਟ ਕਰ ਦਿੱਤੀ"
+  - sentences:
+      - "ਚਮਕ ਪੂਰੀ ਕਰੋ"
+      - "ਲਾਈਟ ਫੁੱਲ ਕਰ ਦਿਓ"
+    slots:
+      brightness: 100
+      domain: "light"
+    response: "ਚਮਕ ਸੈੱਟ ਕਰ ਦਿੱਤੀ"
+  - sentences:
+      - "ਚਮਕ ਘੱਟ ਤੋਂ ਘੱਟ ਕਰੋ"
+    slots:
+      brightness: 1
+      domain: "light"
+    response: "ਚਮਕ ਸੈੱਟ ਕਰ ਦਿੱਤੀ"

@@ -1,0 +1,15 @@
+---
+# HassLightSet - temperature_only
+# slots:
+# - {temperature}
+# - {domain}
+# context_area: true
+
+language: "pa"
+data:
+  - sentences:
+      - "[<here>] [[(<all>|<the>)] <light> <of>] <color_temperature_word> <color_temperature_value> <light_set>"
+      - "[<here>] [(<all>|<the>)] <light> [ਨੂੰ] {color_temperature_names:temperature} <light_set>"
+    example: "ਰੰਗ ਦਾ ਤਾਪਮਾਨ 2700 ਕੈਲਵਿਨ ਕਰੋ"
+    inferred_domain: "light"
+    response: "temperature"
