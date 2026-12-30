@@ -11,6 +11,9 @@ responses:
         {% set h_text = h ~ (' ਘੰਟਾ' if h in one else ' ਘੰਟੇ') if h else '' %}
         {% set m_text = m if 'ਘੰਟ' in m else (('30' if m in ['ਅੱਧੇ', 'ਅੱਧਾ'] else m) ~ ' ਮਿੰਟ' if m else '') %}
         {% set s_text = s if 'ਮਿੰਟ' in s else (s ~ ' ਸਕਿੰਟ' if s else '') %}
-        {% set text = [h_text, m_text, s_text] | select() | join(' ') %}
-        {% set single = (h or m or s) in one or 'ਡੇਢ' in text or 'ਘੰਟਾ' in text %}
-        ਟਾਈਮਰ ਵਿੱਚੋਂ {{ text }} ਘਟਾ {{ 'ਦਿੱਤਾ' if single else 'ਦਿੱਤੇ' }}
+        {% set parts = [h_text, m_text, s_text] | select() | list %}
+        {% set text = parts | join(' ') %}
+        {% set single = parts | length == 1 and ((h or m or s) in one or 'ਡੇਢ' in text or 'ਘੰਟਾ' in text) %}
+        {% set n = slots.name | trim if slots.name is defined else '' %}
+        {% set n = n[:-1] ~ 'ੇ' if n[-1:] == 'ਾ' else n %}
+        {{ n ~ ' ਵਾਲੇ ' if n else '' }}ਟਾਈਮਰ ਵਿੱਚੋਂ {{ text }} ਘਟਾ {{ 'ਦਿੱਤਾ' if single else 'ਦਿੱਤੇ' }}

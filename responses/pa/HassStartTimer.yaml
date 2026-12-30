@@ -11,7 +11,8 @@ responses:
         {% set m_text = m if 'ਘੰਟ' in m | string else (30 if m in ['ਅੱਧੇ', 'ਅੱਧਾ'] else m) ~ ' ਮਿੰਟ' if m else '' %}
         {% set s_text = s if 'ਮਿੰਟ' in s | string else s ~ ' ਸਕਿੰਟ' if s else '' %}
         {% set text = [h_text, m_text, s_text] | select() | join(' ') %}
-        {% set name = (slots.name | trim) ~ ' ਲਈ ' if slots.name is defined else '' %}
+        {% set n = slots.name | trim if slots.name is defined else '' %}
+        {% set name = (n[:-1] ~ 'ੇ' if n[-1:] == 'ਾ' else n) ~ ' ਲਈ ' if n else '' %}
         {{ name }}{{ text }} ਦਾ ਟਾਈਮਰ ਚਲਾ ਦਿੱਤਾ
       command: |
         {% set h = slots.hours if slots.hours is defined else none %}
