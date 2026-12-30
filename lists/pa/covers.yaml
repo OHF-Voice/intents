@@ -22,3 +22,53 @@ lists:
         out: shutter
       - in: "(ਖਿੜਕੀ|ਖਿੜਕੀਆਂ)"
         out: window
+  # how far to close; position is how far a cover is open, so fully closed is 0
+  cover_closed_level:
+    values:
+      - in: "(ਪੂਰੀ|ਪੂਰਾ|ਪੂਰੇ|ਪੂਰੀਆਂ|ਫੁੱਲ)"
+        out: 0
+      - in: "(ਅੱਧੀ|ਅੱਧਾ|ਅੱਧੇ|ਅੱਧੀਆਂ)"
+        out: 50
+  # percent closed, turned into percent open (a numeric range cannot subtract)
+  cover_closed_percent:
+    values:
+      - in: "(5|੫|ਪੰਜ)"
+        out: 95
+      - in: "(10|੧੦|ਦਸ)"
+        out: 90
+      - in: "(15|੧੫|ਪੰਦਰਾਂ)"
+        out: 85
+      - in: "(20|੨੦|ਵੀਹ)"
+        out: 80
+      - in: "(25|੨੫|ਪੱਚੀ)"
+        out: 75
+      - in: "(30|੩੦|ਤੀਹ)"
+        out: 70
+      - in: "(35|੩੫)"
+        out: 65
+      - in: "(40|੪੦|ਚਾਲੀ)"
+        out: 60
+      - in: "(45|੪੫)"
+        out: 55
+      - in: "(50|੫੦|ਪੰਜਾਹ)"
+        out: 50
+      - in: "(55|੫੫)"
+        out: 45
+      - in: "(60|੬੦|ਸੱਠ)"
+        out: 40
+      - in: "(65|੬੫)"
+        out: 35
+      - in: "(70|੭੦|ਸੱਤਰ)"
+        out: 30
+      - in: "(75|੭੫|ਪਚੱਤਰ|ਪੰਝੱਤਰ)"
+        out: 25
+      - in: "(80|੮੦|ਅੱਸੀ)"
+        out: 20
+      - in: "(85|੮੫)"
+        out: 15
+      - in: "(90|੯੦|ਨੱਬੇ)"
+        out: 10
+      - in: "(95|੯੫)"
+        out: 5
+      - in: "(100|੧੦੦|ਸੌ)"
+        out: 0

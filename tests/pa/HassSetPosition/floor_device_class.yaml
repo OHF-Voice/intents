@@ -1,0 +1,61 @@
+---
+# HassSetPosition - floor_device_class
+language: "pa"
+floors:
+  - name: "ਪਹਿਲੀ"
+tests:
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ 50% ਕਰੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ 50% ਤੇ ਕਰ ਦਿਓ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ 50% ਖੋਲ੍ਹੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ 50 ਪ੍ਰਤੀਸ਼ਤ ਤੱਕ ਖੋਲ੍ਹ ਦਿਓ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ਪੰਜਾਹ ਪ੍ਰਤੀਸ਼ਤ ਖੋਲ੍ਹੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ਨੂੰ 50% ਤੇ ਸੈੱਟ ਕਰੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ਅੱਧੇ ਖੋਲ੍ਹੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ਅੱਧੇ ਬੰਦ ਕਰੋ"
+    slots:
+      floor: "ਪਹਿਲੀ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 50
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ਪੂਰੇ ਖੋਲ੍ਹੋ"
+    slots:
+      floor: "ਪਹਿਲੀ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 100
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ਪੂਰੇ ਬੰਦ ਕਰਦੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ 100% ਬੰਦ ਕਰੋ"
+    slots:
+      floor: "ਪਹਿਲੀ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 0
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ 30% ਬੰਦ ਕਰੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ 30 ਪ੍ਰਤੀਸ਼ਤ ਬੰਦ ਕਰ ਦਿਓ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ਤੀਹ ਪ੍ਰਤੀਸ਼ਤ ਬੰਦ ਕਰੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੇ ਪਰਦੇ ੩੦% ਬੰਦ ਕਰਦੋ"
+    slots:
+      floor: "ਪਹਿਲੀ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 70
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਪਰਦੇ 50% ਕਰੋ"
+    slots:
+      floor: "ਪਹਿਲੀ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 50
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"

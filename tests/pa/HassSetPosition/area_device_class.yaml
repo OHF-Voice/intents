@@ -1,0 +1,61 @@
+---
+# HassSetPosition - area_device_class
+language: "pa"
+areas:
+  - name: "ਬੈਠਕ"
+tests:
+  - sentences:
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ 50% ਕਰੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ 50% ਤੇ ਕਰ ਦਿਓ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ 50% ਖੋਲ੍ਹੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ 50 ਪ੍ਰਤੀਸ਼ਤ ਤੱਕ ਖੋਲ੍ਹ ਦਿਓ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ਪੰਜਾਹ ਪ੍ਰਤੀਸ਼ਤ ਖੋਲ੍ਹੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ਨੂੰ 50% ਤੇ ਸੈੱਟ ਕਰੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ਅੱਧੇ ਖੋਲ੍ਹੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ਅੱਧੇ ਬੰਦ ਕਰੋ"
+    slots:
+      area: "ਬੈਠਕ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 50
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ਪੂਰੇ ਖੋਲ੍ਹੋ"
+    slots:
+      area: "ਬੈਠਕ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 100
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ਪੂਰੇ ਬੰਦ ਕਰਦੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ 100% ਬੰਦ ਕਰੋ"
+    slots:
+      area: "ਬੈਠਕ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 0
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ 30% ਬੰਦ ਕਰੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ 30 ਪ੍ਰਤੀਸ਼ਤ ਬੰਦ ਕਰ ਦਿਓ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ਤੀਹ ਪ੍ਰਤੀਸ਼ਤ ਬੰਦ ਕਰੋ"
+      - "ਬੈਠਕ ਦੇ ਪਰਦੇ ੩੦% ਬੰਦ ਕਰਦੋ"
+    slots:
+      area: "ਬੈਠਕ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 70
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਬੈਠਕ ਵਿੱਚ ਪਰਦੇ 50% ਕਰੋ"
+    slots:
+      area: "ਬੈਠਕ"
+      domain: "cover"
+      device_class: "curtain"
+      position: 50
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
