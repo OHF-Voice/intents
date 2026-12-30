@@ -1,0 +1,21 @@
+---
+# HassCancelTimer - minutes_only
+language: "pa"
+tests:
+  - sentences:
+      - "5 ਮਿੰਟ ਦਾ ਟਾਈਮਰ ਰੱਦ ਕਰੋ"
+      - "ਪੰਜ ਮਿੰਟ ਦਾ ਟਾਈਮਰ ਬੰਦ ਕਰੋ"
+      - "੫ ਮਿੰਟ ਦਾ ਟਾਈਮਰ ਹਟਾਓ"
+    slots:
+      start_minutes: 5
+    response: "ਟਾਈਮਰ ਰੱਦ ਕਰ ਦਿੱਤਾ"
+  - sentences:
+      - "ਅੱਧੇ ਘੰਟੇ ਦਾ ਟਾਈਮਰ ਰੱਦ ਕਰੋ"
+    slots:
+      start_minutes: 30
+    response: "ਟਾਈਮਰ ਰੱਦ ਕਰ ਦਿੱਤਾ"
+  - sentences:
+      - "ਡੇਢ ਘੰਟੇ ਦਾ ਟਾਈਮਰ ਰੱਦ ਕਰੋ"
+    slots:
+      start_minutes: 90
+    response: "ਟਾਈਮਰ ਰੱਦ ਕਰ ਦਿੱਤਾ"

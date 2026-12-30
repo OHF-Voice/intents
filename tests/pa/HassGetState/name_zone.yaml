@@ -1,0 +1,26 @@
+---
+# HassGetState - name_zone
+language: "pa"
+entities:
+  - name: "ਮਨਪ੍ਰੀਤ"
+    domain: "person"
+    state: "home"
+  - name: "ਗੁਰਪ੍ਰੀਤ"
+    domain: "person"
+    state: "not_home"
+
+tests:
+  - sentences:
+      - "ਕੀ ਮਨਪ੍ਰੀਤ ਘਰ ਹੈ"
+      - "ਮਨਪ੍ਰੀਤ ਘਰ ਵਿੱਚ ਹੈ"
+    slots:
+      name: "ਮਨਪ੍ਰੀਤ"
+      state: "home"
+    response: "ਹਾਂ"
+
+  - sentences:
+      - "ਕੀ ਗੁਰਪ੍ਰੀਤ ਘਰ ਹੈ"
+    slots:
+      name: "ਗੁਰਪ੍ਰੀਤ"
+      state: "home"
+    response: "ਨਹੀਂ, ਬਾਹਰ ਹੈ"

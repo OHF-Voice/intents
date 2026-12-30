@@ -1,0 +1,33 @@
+---
+# HassGetState - device_class_state_floor
+# slots:
+# - {floor}
+# - {domain}
+# - {device_class}
+# - {state}
+
+language: "pa"
+data:
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <any> {cover_classes:device_class} {cover_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    inferred_domain: "cover"
+    response: "any"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <all> {cover_classes:device_class} {cover_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੀਆਂ ਖਿੜਕੀਆਂ ਬੰਦ ਹਨ"
+    inferred_domain: "cover"
+    response: "all"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <which> {cover_classes:device_class} {cover_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    inferred_domain: "cover"
+    response: "which"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <how_many> {cover_classes:device_class} {cover_states:state} <is>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    inferred_domain: "cover"
+    response: "how_many"

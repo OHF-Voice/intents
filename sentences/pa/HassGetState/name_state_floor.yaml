@@ -1,0 +1,29 @@
+---
+# HassGetState - name_state_floor
+# slots:
+# - {name}
+# - {state}
+# - {floor}
+
+language: "pa"
+data:
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) [<the>] {name} {cover_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਗੈਰੇਜ ਦਾ ਦਰਵਾਜ਼ਾ ਖੁੱਲ੍ਹਾ ਹੈ"
+    name_domains:
+      - "cover"
+    response: "one_yesno"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) [<the>] {name} [ਨੂੰ] {lock_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਮੂਹਰਲਾ ਦਰਵਾਜ਼ਾ ਲਾਕ ਹੈ"
+    name_domains:
+      - "lock"
+    response: "one_yesno"
+
+  - sentences:
+      - "[ਕੀ] {floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) [<the>] {name} {bs_open_states:state} <is>"
+    example: "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਪਿਛਲੀ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    name_domains:
+      - "binary_sensor"
+    response: "one_yesno"

@@ -1,0 +1,69 @@
+---
+# HassGetState - device_class_state_floor
+language: "pa"
+floors:
+  - name: "ਪਹਿਲੀ"
+  - name: "ਦੂਜੀ"
+areas:
+  - name: "ਰਸੋਈ"
+    floor: "ਪਹਿਲੀ"
+  - name: "ਬੈਠਕ"
+    floor: "ਦੂਜੀ"
+entities:
+  - name: "ਵੱਡੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+    area: "ਰਸੋਈ"
+  - name: "ਛੋਟੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+    area: "ਰਸੋਈ"
+  - name: "ਪਿਛਲੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "closed"
+    attributes:
+      device_class: "window"
+    area: "ਰਸੋਈ"
+  - name: "ਬੈਠਕ ਵਾਲੀ ਖਿੜਕੀ"
+    domain: "cover"
+    state: "open"
+    attributes:
+      device_class: "window"
+    area: "ਬੈਠਕ"
+
+tests:
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕੋਈ ਖਿੜਕੀ ਖੁੱਲ੍ਹੀ ਹੈ"
+    slots:
+      state: "open"
+      device_class: "window"
+      floor: "ਪਹਿਲੀ"
+    response: "ਹਾਂ, ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ"
+
+  - sentences:
+      - "ਕੀ ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਸਾਰੀਆਂ ਖਿੜਕੀਆਂ ਬੰਦ ਹਨ"
+    slots:
+      state: "closed"
+      device_class: "window"
+      floor: "ਪਹਿਲੀ"
+    response: "ਨਹੀਂ, ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ ਨਹੀਂ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿਹੜੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    slots:
+      state: "open"
+      device_class: "window"
+      floor: "ਪਹਿਲੀ"
+    response: "ਛੋਟੀ ਖਿੜਕੀ ਅਤੇ ਵੱਡੀ ਖਿੜਕੀ"
+
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੀਆਂ ਖਿੜਕੀਆਂ ਖੁੱਲ੍ਹੀਆਂ ਹਨ"
+    slots:
+      state: "open"
+      device_class: "window"
+      floor: "ਪਹਿਲੀ"
+    response: "2"

@@ -9,7 +9,7 @@ responses:
         \"input_boolean\": \"ਸਵਿੱਚ\",\n  \"siren\": \"ਸਾਇਰਨ\",\n  \"water_heater\": \"ਪਾਣੀ ਗਰਮ ਕਰਨ ਵਾਲਾ\",
         \n  \"light\": \"ਲਾਈਟ\",\n  \"switch\": \"ਸਵਿੱਚ\",\n  \"remote\": \"ਰਿਮੋਟ\",
         \n  \"vacuum\": \"ਵੈਕਿਊਮ\",\n  \"media_player\": \"ਮੀਡੀਆ ਪਲੇਅਰ\",\n
-        \"lawn_mower\": \"ਲਾਅਨ ਮੋਅਰ\"\n} %} {{ translations.get(state.domain) }} ਬੰਦ ਕਰ ਦਿੱਤਾ ਗਿਆ"
+        \"lawn_mower\": \"ਲਾਅਨ ਮੋਅਰ\"\n} %} {{ translations.get(state.domain) }} ਬੰਦ ਕਰ {{ 'ਦਿੱਤੀ ਗਈ' if state.domain == 'light' else 'ਦਿੱਤਾ ਗਿਆ' }}"
       lights_area: "ਲਾਈਟਾਂ ਬੰਦ ਕਰ ਦਿੱਤੀਆਂ ਗਈਆਂ"
       lights_floor: "ਲਾਈਟਾਂ ਬੰਦ ਕਰ ਦਿੱਤੀਆਂ ਗਈਆਂ"
       fans_area: "ਪੱਖੇ ਬੰਦ ਕਰ ਦਿੱਤੇ ਗਏ"

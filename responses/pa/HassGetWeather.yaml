@@ -1,14 +1,26 @@
+---
 language: pa
 responses:
   intents:
     HassGetWeather:
-      default:
-        "TODO: {% set weather_condition = {\n  'clear': 'and clear',\n  'clear-night':\
-        \ 'and clear',\n  'cloudy': 'and cloudy',\n  'exceptional': 'and exceptional',\n\
-        \  'fog': 'with fog',\n  'hail': 'with hail',\n  'lightning': 'with lightning',\n\
-        \  'lightning-rainy': 'with lightning and rain',\n  'partlycloudy': 'and partly\
-        \ cloudy',\n  'pouring': 'and pouring rain',\n  'rainy': 'and raining',\n\
-        \  'snowy': 'and snowing',\n  'snowy-rainy': 'with snow and rain',\n  'sunny':\
-        \ 'and sunny',\n  'windy': 'and windy',\n  'windy-variant': 'with wind and\
-        \ clouds'\n} %} {{ state.attributes.get('temperature') }} {{ state.attributes.get('temperature_unit')\
-        \ }} {{ weather_condition.get((state.state | string).lower(), \"\") }}\n"
+      default: |
+        {% set conditions = {
+          'clear': 'ਅਸਮਾਨ ਸਾਫ਼ ਹੈ',
+          'clear-night': 'ਅਸਮਾਨ ਸਾਫ਼ ਹੈ',
+          'cloudy': 'ਬੱਦਲ ਛਾਏ ਹੋਏ ਹਨ',
+          'exceptional': 'ਮੌਸਮ ਅਸਾਧਾਰਨ ਹੈ',
+          'fog': 'ਧੁੰਦ ਹੈ',
+          'hail': 'ਗੜੇ ਪੈ ਰਹੇ ਹਨ',
+          'lightning': 'ਬਿਜਲੀ ਚਮਕ ਰਹੀ ਹੈ',
+          'lightning-rainy': 'ਬਿਜਲੀ ਚਮਕ ਰਹੀ ਹੈ ਅਤੇ ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ',
+          'partlycloudy': 'ਥੋੜ੍ਹੇ ਬੱਦਲ ਹਨ',
+          'pouring': 'ਤੇਜ਼ ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ',
+          'rainy': 'ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ',
+          'snowy': 'ਬਰਫ਼ ਪੈ ਰਹੀ ਹੈ',
+          'snowy-rainy': 'ਬਰਫ਼ ਅਤੇ ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ',
+          'sunny': 'ਧੁੱਪ ਹੈ',
+          'windy': 'ਹਵਾ ਚੱਲ ਰਹੀ ਹੈ',
+          'windy-variant': 'ਹਵਾ ਚੱਲ ਰਹੀ ਹੈ ਅਤੇ ਬੱਦਲ ਹਨ'
+        } %}
+        {% set condition = conditions.get((state.state | string).lower()) %}
+        {{ state.attributes.get('temperature') }} {{ state.attributes.get('temperature_unit') }}{{ ', ' ~ condition if condition else '' }}

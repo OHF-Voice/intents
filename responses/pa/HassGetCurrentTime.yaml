@@ -1,12 +1,15 @@
+---
 language: pa
 responses:
   intents:
     HassGetCurrentTime:
-      default: "TODO: {% set minute_str = '{0:02d}'.format(slots.time.minute) %}
-
-        {% if slots.time.hour == 0: %} 12:{{ minute_str }} AM {% elif slots.time.hour
-        < 12: %} {{ slots.time.hour }}:{{ minute_str }} AM {% elif slots.time.hour
-        == 12: %} 12:{{ minute_str }} PM {% else: %} {{ slots.time.hour - 12 }}:{{
-        minute_str }} PM {% endif %}
-
-        "
+      default: |
+        {% set hour = slots.time.hour % 12 or 12 %}
+        {% set minute = slots.time.minute %}
+        {% if minute > 0 %}
+        {{ hour }}:{{ '{0:02d}'.format(minute) }} ਵੱਜੇ ਹਨ
+        {% elif hour == 1 %}
+        1 ਵੱਜਿਆ ਹੈ
+        {% else %}
+        {{ hour }} ਵੱਜੇ ਹਨ
+        {% endif %}

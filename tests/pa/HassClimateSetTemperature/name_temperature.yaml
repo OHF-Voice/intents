@@ -1,0 +1,21 @@
+---
+# HassClimateSetTemperature - name_temperature
+language: "pa"
+entities:
+  - name: "ਥਰਮੋਸਟੈਟ"
+    domain: "climate"
+tests:
+  - sentences:
+      - "ਥਰਮੋਸਟੈਟ 24 ਡਿਗਰੀ ਤੇ ਕਰੋ"
+      - "ਥਰਮੋਸਟੈਟ ਦਾ ਤਾਪਮਾਨ 24 ਡਿਗਰੀ ਕਰੋ"
+      - "ਥਰਮੋਸਟੈਟ ਨੂੰ 24 ਤੇ ਸੈੱਟ ਕਰੋ"
+    slots:
+      name: "ਥਰਮੋਸਟੈਟ"
+      temperature: 24
+    response: "ਤਾਪਮਾਨ 24 ਡਿਗਰੀ ਤੇ ਕਰ ਦਿੱਤਾ"
+  - sentences:
+      - "ਥਰਮੋਸਟੈਟ ਚੌਵੀ ਡਿਗਰੀ ਤੇ ਕਰੋ"
+    slots:
+      name: "ਥਰਮੋਸਟੈਟ"
+      temperature: 24
+    response: "ਤਾਪਮਾਨ ਚੌਵੀ ਡਿਗਰੀ ਤੇ ਕਰ ਦਿੱਤਾ"

@@ -8,31 +8,37 @@ language: "pa"
 data:
   # on-able domains
   - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] <of> [<the>] {name} [ਨੂੰ] <turn_on>"
       - "{floor} [ਮੰਜ਼ਿਲ] <in> [<the>] {name} [ਨੂੰ] <turn_on>"
-    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਉੱਤੇ ਉੱਪਰਲੀ ਲਾਈਟ ਚਾਲੂ ਕਰੋ"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੀ ਉੱਪਰਲੀ ਲਾਈਟ ਚਾਲੂ ਕਰੋ"
     name_domains: "default"
     response: "default"
 
   # lights named with a trailing "light(s)/lamp(s)" word
   - sentences:
-      - "{floor} [ਮੰਜ਼ਿਲ] <in> [<the>] {name} <light> [ਨੂੰ] <turn_on>"
-    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਉੱਤੇ ਖੇਡ ਕੋਨੇ ਦੀ ਲਾਈਟ ਚਾਲੂ ਕਰੋ"
+      - "{floor} [ਮੰਜ਼ਿਲ] <of> [<the>] {name} [<of>] <light> [ਨੂੰ] <turn_on_light>"
+      - "{floor} [ਮੰਜ਼ਿਲ] <of> [<the>] {name} [ਨੂੰ] <light_up>"
+      - "{floor} [ਮੰਜ਼ਿਲ] <in> [<the>] {name} [<of>] <light> [ਨੂੰ] <turn_on_light>"
+      - "{floor} [ਮੰਜ਼ਿਲ] <in> [<the>] {name} [ਨੂੰ] <light_up>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੀ ਖੇਡ ਕੋਨੇ ਦੀ ਲਾਈਟ ਚਾਲੂ ਕਰੋ"
     name_domains:
       - "light"
     response: "default"
 
   # covers
   - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] <of> [<the>] {name} [ਨੂੰ] <open>"
       - "{floor} [ਮੰਜ਼ਿਲ] <in> [<the>] {name} [ਨੂੰ] <open>"
-    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਉੱਤੇ ਸਲਾਈਡਿੰਗ ਦਰਵਾਜ਼ਾ ਖੋਲ੍ਹੋ"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦਾ ਸਲਾਈਡਿੰਗ ਦਰਵਾਜ਼ਾ ਖੋਲ੍ਹੋ"
     name_domains:
       - "cover"
     response: "cover"
 
   # valves
   - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] <of> [<the>] {name} [ਨੂੰ] <open>"
       - "{floor} [ਮੰਜ਼ਿਲ] <in> [<the>] {name} [ਨੂੰ] <open>"
-    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਉੱਤੇ ਮੁੱਖ ਵਾਲਵ ਖੋਲ੍ਹੋ"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦਾ ਮੁੱਖ ਵਾਲਵ ਖੋਲ੍ਹੋ"
     name_domains:
       - "valve"
     response: "valve"

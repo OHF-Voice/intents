@@ -1,0 +1,115 @@
+---
+language: "pa"
+
+lists:
+  timer_half:
+    values:
+      - in: "(ਅੱਧੇ|ਅੱਧਾ)"
+        out: 30
+  # Punjabi number words and Gurmukhi digits, which the numeric ranges do not match
+  timer_number:
+    values:
+      - in: "(ਇੱਕ|ਇਕ|੧)"
+        out: 1
+      - in: "(ਦੋ|੨)"
+        out: 2
+      - in: "(ਤਿੰਨ|੩)"
+        out: 3
+      - in: "(ਚਾਰ|੪)"
+        out: 4
+      - in: "(ਪੰਜ|੫)"
+        out: 5
+      - in: "(ਛੇ|੬)"
+        out: 6
+      - in: "(ਸੱਤ|੭)"
+        out: 7
+      - in: "(ਅੱਠ|੮)"
+        out: 8
+      - in: "(ਨੌਂ|ਨੌ|੯)"
+        out: 9
+      - in: "(ਦਸ|੧੦)"
+        out: 10
+      - in: "(ਗਿਆਰਾਂ|੧੧)"
+        out: 11
+      - in: "(ਬਾਰਾਂ|੧੨)"
+        out: 12
+      - in: "(ਤੇਰਾਂ|੧੩)"
+        out: 13
+      - in: "(ਚੌਦਾਂ|੧੪)"
+        out: 14
+      - in: "(ਪੰਦਰਾਂ|੧੫)"
+        out: 15
+      - in: "(ਸੋਲਾਂ|੧੬)"
+        out: 16
+      - in: "(ਸਤਾਰਾਂ|੧੭)"
+        out: 17
+      - in: "(ਅਠਾਰਾਂ|੧੮)"
+        out: 18
+      - in: "(ਉੱਨੀ|੧੯)"
+        out: 19
+      - in: "(ਵੀਹ|੨੦)"
+        out: 20
+      - in: "(ਪੱਚੀ|੨੫)"
+        out: 25
+      - in: "(ਤੀਹ|੩੦)"
+        out: 30
+      - in: "(ਪੈਂਤੀ|੩੫)"
+        out: 35
+      - in: "(ਚਾਲੀ|੪੦)"
+        out: 40
+      - in: "(ਪੰਤਾਲੀ|੪੫)"
+        out: 45
+      - in: "(ਪੰਜਾਹ|੫੦)"
+        out: 50
+      - in: "(ਪਚਵੰਜਾ|੫੫)"
+        out: 55
+      - in: "(ਸੱਠ|੬੦)"
+        out: 60
+      - in: "(ਨੱਬੇ|੯੦)"
+        out: 90
+  # fractional hours, in minutes; the unit is included so replies can repeat the phrase
+  timer_fraction_hours:
+    values:
+      - in: "(ਪੌਣਾ|ਪੌਣੇ) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 45
+      - in: "ਸਵਾ [(ਇੱਕ|ਇਕ|1) ](ਘੰਟਾ|ਘੰਟੇ)"
+        out: 75
+      - in: "ਡੇਢ (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 90
+      - in: "ਪੌਣੇ (ਦੋ|2) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 105
+      - in: "ਸਵਾ (ਦੋ|2) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 135
+      - in: "ਢਾਈ (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 150
+      - in: "ਪੌਣੇ (ਤਿੰਨ|3) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 165
+      - in: "ਸਵਾ (ਤਿੰਨ|3) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 195
+      - in: "ਸਾਢੇ (ਤਿੰਨ|3) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 210
+      - in: "ਪੌਣੇ (ਚਾਰ|4) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 225
+      - in: "ਸਵਾ (ਚਾਰ|4) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 255
+      - in: "ਸਾਢੇ (ਚਾਰ|4) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 270
+      - in: "ਪੌਣੇ (ਪੰਜ|5) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 285
+      - in: "ਸਵਾ (ਪੰਜ|5) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 315
+      - in: "ਸਾਢੇ (ਪੰਜ|5) (ਘੰਟਾ|ਘੰਟੇ)"
+        out: 330
+  # fractional minutes, in seconds
+  timer_fraction_minutes:
+    values:
+      - in: "ਡੇਢ ਮਿੰਟ"
+        out: 90
+      - in: "ਢਾਈ ਮਿੰਟ"
+        out: 150
+      - in: "ਸਾਢੇ (ਤਿੰਨ|3) ਮਿੰਟ"
+        out: 210
+      - in: "ਸਾਢੇ (ਚਾਰ|4) ਮਿੰਟ"
+        out: 270
+      - in: "ਸਾਢੇ (ਪੰਜ|5) ਮਿੰਟ"
+        out: 330
