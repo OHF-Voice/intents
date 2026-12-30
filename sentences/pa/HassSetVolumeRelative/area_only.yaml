@@ -1,0 +1,25 @@
+---
+# HassSetVolumeRelative - area_only
+# slots: {area}, {volume_step}
+
+language: "pa"
+data:
+  - sentences:
+      - "{area} (<in>|<of>) <volume_word> [ਨੂੰ] {volume_step_raise:volume_step}"
+    example: "ਰਸੋਈ ਦੀ ਆਵਾਜ਼ ਵਧਾਓ"
+    response: "up"
+
+  - sentences:
+      - "{area} (<in>|<of>) <volume_word> [ਨੂੰ] {volume_step_lower:volume_step}"
+    example: "ਰਸੋਈ ਦੀ ਆਵਾਜ਼ ਘਟਾਓ"
+    response: "down"
+
+  - sentences:
+      - "{area} (<in>|<of>) <volume_word> [ਨੂੰ] <volume_up_by> <volume_up>"
+    example: "ਰਸੋਈ ਦੀ ਆਵਾਜ਼ 20% ਵਧਾਓ"
+    response: "up"
+
+  - sentences:
+      - "{area} (<in>|<of>) <volume_word> [ਨੂੰ] <volume_down_by> <volume_down>"
+    example: "ਰਸੋਈ ਦੀ ਆਵਾਜ਼ 20% ਘਟਾਓ"
+    response: "down"

@@ -2,18 +2,20 @@
 language: "pa"
 
 expansion_rules:
+  # "do", in its plain, short and polite forms
+  do: "(ਕਰੋ|ਕਰਦੋ|ਕਰ ਦਿਓ)"
   # turn on (SOV: follows the object)
-  turn_on: "(ਚਾਲੂ ਕਰੋ|ਚਾਲੂ ਕਰਦੋ|ਚਲਾਓ|ਚਲਾਦੋ|ਚਾਲੂ ਕਰ ਦਿਓ|ਆਨ ਕਰੋ)"
+  turn_on: "(ਚਾਲੂ <do>|ਚਲਾਓ|ਚਲਾਦੋ|ਆਨ <do>)"
   # turn off
-  turn_off: "(ਬੰਦ ਕਰੋ|ਬੰਦ ਕਰਦੋ|ਬੰਦ ਕਰ ਦਿਓ|ਆਫ ਕਰੋ)"
+  turn_off: "(ਬੰਦ <do>|ਆਫ <do>)"
   # open a cover
   open: "(ਖੋਲ੍ਹੋ|ਖੋਲ੍ਹ ਦਿਓ|ਖੋਲੋ|ਖੋਲ ਦਿਓ)"
   # close a cover
-  close: "(ਬੰਦ ਕਰੋ|ਬੰਦ ਕਰਦੋ|ਬੰਦ ਕਰ ਦਿਓ)"
+  close: "ਬੰਦ <do>"
   # lock
-  lock: "(ਜਿੰਦਾ ਲਾਓ|ਲਾਕ ਕਰੋ|ਤਾਲਾ ਲਾਓ)"
+  lock: "(ਜਿੰਦਾ ਲਾਓ|ਲਾਕ <do>|ਤਾਲਾ ਲਾਓ)"
   # unlock
-  unlock: "(ਜਿੰਦਾ ਖੋਲ੍ਹੋ|ਅਨਲਾਕ ਕਰੋ|ਤਾਲਾ ਖੋਲ੍ਹੋ|<open>)"
+  unlock: "(ਜਿੰਦਾ ਖੋਲ੍ਹੋ|ਅਨਲਾਕ <do>|ਤਾਲਾ ਖੋਲ੍ਹੋ|<open>)"
   # activate / run (scenes & scripts)
-  activate: "(ਸਰਗਰਮ ਕਰੋ|ਚਾਲੂ ਕਰੋ|ਚਲਾਓ)"
-  run: "(ਚਲਾਓ|ਸ਼ੁਰੂ ਕਰੋ|ਰਨ ਕਰੋ)"
+  activate: "(ਸਰਗਰਮ <do>|ਚਾਲੂ <do>|ਚਲਾਓ)"
+  run: "(ਚਲਾਓ|ਸ਼ੁਰੂ <do>|ਰਨ <do>)"

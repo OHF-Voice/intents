@@ -1,0 +1,26 @@
+---
+# HassSetVolumeRelative - default
+# slots: {volume_step}
+# context_area: true
+
+language: "pa"
+data:
+  - sentences:
+      - "[<here>] <volume_word> [ਨੂੰ] {volume_step_raise:volume_step}"
+    example: "ਆਵਾਜ਼ ਵਧਾਓ"
+    response: "up"
+
+  - sentences:
+      - "[<here>] <volume_word> [ਨੂੰ] {volume_step_lower:volume_step}"
+    example: "ਆਵਾਜ਼ ਘਟਾਓ"
+    response: "down"
+
+  - sentences:
+      - "[<here>] <volume_word> [ਨੂੰ] <volume_up_by> <volume_up>"
+    example: "ਆਵਾਜ਼ 20% ਵਧਾਓ"
+    response: "up"
+
+  - sentences:
+      - "[<here>] <volume_word> [ਨੂੰ] <volume_down_by> <volume_down>"
+    example: "ਆਵਾਜ਼ 20% ਘਟਾਓ"
+    response: "down"

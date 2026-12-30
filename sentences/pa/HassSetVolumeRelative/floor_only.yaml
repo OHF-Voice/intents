@@ -1,0 +1,25 @@
+---
+# HassSetVolumeRelative - floor_only
+# slots: {floor}, {volume_step}
+
+language: "pa"
+data:
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <volume_word> [ਨੂੰ] {volume_step_raise:volume_step}"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੀ ਆਵਾਜ਼ ਵਧਾਓ"
+    response: "up"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <volume_word> [ਨੂੰ] {volume_step_lower:volume_step}"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੀ ਆਵਾਜ਼ ਘਟਾਓ"
+    response: "down"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <volume_word> [ਨੂੰ] <volume_up_by> <volume_up>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੀ ਆਵਾਜ਼ 20% ਵਧਾਓ"
+    response: "up"
+
+  - sentences:
+      - "{floor} [ਮੰਜ਼ਿਲ] (<in>|<of>) <volume_word> [ਨੂੰ] <volume_down_by> <volume_down>"
+    example: "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦੀ ਆਵਾਜ਼ 20% ਘਟਾਓ"
+    response: "down"
