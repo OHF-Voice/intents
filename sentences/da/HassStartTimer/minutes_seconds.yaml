@@ -4,9 +4,11 @@
 language: "da"
 data:
   - sentences:
-      - "<timer_set> [en ]nedtælling [på] {timer_minutes:minutes} minut[ter] [og |, ]{timer_seconds:seconds} sekund[er]"
-      - "<timer_set> [en ]{timer_minutes:minutes} minut[ter] [og |, ]{timer_seconds:seconds} sekund[er] [lang ]<timer>"
-      - "{timer_minutes:minutes} minut[ter] [og |, ]{timer_seconds:seconds} sekund[er] <timer>"
+      - "<timer_set> [en ]<timer> [på|til om] {timer_minutes:minutes} minut[ter] [og |, ]{timer_seconds:seconds} sekund[er]"
+      - "<timer_set> [en ]{timer_minutes:minutes} minut[ter] [og |, ]{timer_seconds:seconds} sekund[er][s] [lang ]<timer>"
+      - "{timer_minutes:minutes} minut[ter] [og |, ]{timer_seconds:seconds} sekund[er][s] <timer>"
       - "<timer> på {timer_minutes:minutes} minut[ter] [og |, ]{timer_seconds:seconds} sekund[er]"
+      - "<timer> på {timer_minutes:minutes} og {timer_half:seconds} minut[ter]"
+      - "<timer_set> [en ]<timer> (på|til om) {timer_minutes:minutes} og {timer_half:seconds} minut[ter]"
     example: "nedtælling på 5 minutter og 10 sekunder"
     response: "default"
