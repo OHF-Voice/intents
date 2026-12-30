@@ -11,3 +11,18 @@ expansion_rules:
   timer_cancel: "(ਰੱਦ <do>|ਕੈਂਸਲ <do>|ਬੰਦ <do>|ਹਟਾਓ|ਹਟਾ ਦਿਓ|ਹਟਾਦੋ)"
   timer_pause: "(ਰੋਕੋ|ਰੋਕ ਦਿਓ|ਰੋਕਦੋ)"
   timer_resume: "(ਫਿਰ|ਫਿਰ ਤੋਂ|ਦੁਬਾਰਾ) (ਚਲਾਓ|ਚਲਾ ਦਿਓ|ਚਲਾਦੋ|ਸ਼ੁਰੂ <do>)"
+  # adding time to, or taking it off, a running timer
+  timer_raise: "(ਵਧਾਓ|ਵਧਾ ਦਿਓ|ਵਧਾਦੋ)"
+  timer_add: "(ਪਾਓ|ਪਾ ਦਿਓ|ਪਾਦੋ|ਜੋੜੋ|ਜੋੜ ਦਿਓ|ਜੋੜਦੋ|ਐਡ <do>|<timer_raise>)"
+  timer_lower: "(ਘਟਾਓ|ਘਟਾ ਦਿਓ|ਘਟਾਦੋ|ਘੱਟ <do>)"
+  timer_take: "(ਕੱਢੋ|ਕੱਢ ਦਿਓ|ਕੱਢਦੋ|ਹਟਾਓ|ਹਟਾ ਦਿਓ|ਹਟਾਦੋ|<timer_lower>)"
+  timer_into: "(ਵਿੱਚ|ਵਿਚ|ਤੇ|ਉੱਤੇ)"
+  timer_out_of: "(ਵਿੱਚੋਂ|ਵਿਚੋਂ|ਚੋਂ|ਤੋਂ)"
+  # the amount of time to add or take off
+  timer_by_hours: "({timer_hours:hours}|{timer_number:hours}) <timer_hour>"
+  timer_by_minutes: "(({timer_minutes:minutes}|{timer_number:minutes}) <timer_minute>|{timer_half:minutes} <timer_hour>|{timer_fraction_hours:minutes})"
+  timer_by_seconds: "(({timer_seconds:seconds}|{timer_number:seconds}) <timer_second>|{timer_fraction_minutes:seconds})"
+  # the length a timer was started with, to tell several apart
+  timer_was_hours: "({timer_hours:start_hours}|{timer_number:start_hours}) <timer_hour>"
+  timer_was_minutes: "(({timer_minutes:start_minutes}|{timer_number:start_minutes}) <timer_minute>|{timer_half:start_minutes} <timer_hour>|{timer_fraction_hours:start_minutes})"
+  timer_was_seconds: "(({timer_seconds:start_seconds}|{timer_number:start_seconds}) <timer_second>|{timer_fraction_minutes:start_seconds})"
