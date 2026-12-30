@@ -1,0 +1,62 @@
+---
+# HassSetPosition - device_class
+language: "pa"
+tests:
+  - sentences:
+      - "ਪਰਦੇ 50% ਕਰੋ"
+      - "ਪਰਦੇ 50% ਤੇ ਕਰ ਦਿਓ"
+      - "ਪਰਦੇ 50% ਖੋਲ੍ਹੋ"
+      - "ਪਰਦੇ 50 ਪ੍ਰਤੀਸ਼ਤ ਤੱਕ ਖੋਲ੍ਹ ਦਿਓ"
+      - "ਪਰਦੇ ਪੰਜਾਹ ਪ੍ਰਤੀਸ਼ਤ ਖੋਲ੍ਹੋ"
+      - "ਪਰਦੇ ਨੂੰ 50% ਤੇ ਸੈੱਟ ਕਰੋ"
+      - "ਪਰਦੇ ਅੱਧੇ ਖੋਲ੍ਹੋ"
+      - "ਪਰਦੇ ਅੱਧੇ ਬੰਦ ਕਰੋ"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+      position: 50
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਰਦੇ ਪੂਰੇ ਖੋਲ੍ਹੋ"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+      position: 100
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਰਦੇ ਪੂਰੇ ਬੰਦ ਕਰਦੋ"
+      - "ਪਰਦੇ 100% ਬੰਦ ਕਰੋ"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+      position: 0
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਰਦੇ 30% ਬੰਦ ਕਰੋ"
+      - "ਪਰਦੇ 30 ਪ੍ਰਤੀਸ਼ਤ ਬੰਦ ਕਰ ਦਿਓ"
+      - "ਪਰਦੇ ਤੀਹ ਪ੍ਰਤੀਸ਼ਤ ਬੰਦ ਕਰੋ"
+      - "ਪਰਦੇ ੩੦% ਬੰਦ ਕਰਦੋ"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+      position: 70
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਇੱਥੇ ਸਾਰੇ ਪਰਦੇ 50% ਕਰੋ"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+      position: 50
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"
+
+  - sentences:
+      - "ਪਰਦੇ 33% ਬੰਦ ਕਰੋ"
+    slots:
+      domain: "cover"
+      device_class: "curtain"
+      position: 67
+    response: "ਸੈੱਟ ਕਰ ਦਿੱਤੇ"

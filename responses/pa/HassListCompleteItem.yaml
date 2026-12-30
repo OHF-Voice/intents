@@ -3,7 +3,8 @@ language: pa
 responses:
   intents:
     HassListCompleteItem:
-      # Items can be masculine (ਦੁੱਧ) or feminine (ਖੰਡ), and the verb would normally
-      # have to agree (ਪਾ ਦਿੱਤਾ / ਪਾ ਦਿੱਤੀ). The gender of a spoken item is unknown, so
-      # it is marked with ਨੂੰ, which keeps the verb as ਦਿੱਤਾ for every item.
-      item_completed: "{{ slots.item }} ਨੂੰ ਪੂਰਾ ਕਰ ਦਿੱਤਾ"
+      # The gender of a spoken item is unknown, so it is marked with ਨੂੰ, which keeps
+      # the verb as ਦਿੱਤਾ whether the item is masculine (ਦੁੱਧ) or feminine (ਖੰਡ).
+      # A final ਾ becomes ੇ before ਨੂੰ (ਆਟਾ, ਆਟੇ ਨੂੰ), except in the feminine ਦਵਾ.
+      # Tasks ending in ਣਾ or ਨਾ (ਕੂੜਾ ਬਾਹਰ ਰੱਖਣਾ) are masculine and need no ਨੂੰ.
+      item_completed: "{% set item = slots.item | trim %}{% if item[-2:] in ['ਣਾ', 'ਨਾ'] %}{{ item }}{% elif item[-1:] == 'ਾ' and item[-3:] != 'ਦਵਾ' %}{{ item[:-1] }}ੇ ਨੂੰ{% else %}{{ item }} ਨੂੰ{% endif %} ਪੂਰਾ ਕਰ ਦਿੱਤਾ"
