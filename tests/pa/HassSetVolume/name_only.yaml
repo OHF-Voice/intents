@@ -1,0 +1,24 @@
+---
+# HassSetVolume - name_only
+language: "pa"
+entities:
+  - name: "ਟੀਵੀ"
+    domain: "media_player"
+tests:
+  - sentences:
+      - "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ 50% ਕਰੋ"
+      - "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ 50 ਪ੍ਰਤੀਸ਼ਤ ਤੇ ਕਰੋ"
+      - "ਟੀਵੀ ਤੇ ਵਾਲੀਅਮ 50 ਕਰ ਦਿਓ"
+      - "ਟੀਵੀ ਦੀ ਅਵਾਜ਼ ਪੰਜਾਹ ਕਰੋ"
+      - "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ ਅੱਧੀ ਕਰੋ"
+    slots:
+      name: "ਟੀਵੀ"
+      volume_level: 50
+    response: "ਆਵਾਜ਼ ਸੈੱਟ ਕਰ ਦਿੱਤੀ"
+
+  - sentences:
+      - "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ ਪੂਰੀ ਕਰੋ"
+    slots:
+      name: "ਟੀਵੀ"
+      volume_level: 100
+    response: "ਆਵਾਜ਼ ਸੈੱਟ ਕਰ ਦਿੱਤੀ"

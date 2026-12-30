@@ -1,0 +1,33 @@
+---
+# HassSetVolumeRelative - name_only
+# slots: {name}, {volume_step}
+
+language: "pa"
+data:
+  - sentences:
+      - "[<the>] {name} (<media_on>|<of>) <volume_word> [ਨੂੰ] {volume_step_raise:volume_step}"
+    example: "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ ਵਧਾਓ"
+    name_domains:
+      - "media_player"
+    response: "up"
+
+  - sentences:
+      - "[<the>] {name} (<media_on>|<of>) <volume_word> [ਨੂੰ] {volume_step_lower:volume_step}"
+    example: "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ ਘਟਾਓ"
+    name_domains:
+      - "media_player"
+    response: "down"
+
+  - sentences:
+      - "[<the>] {name} (<media_on>|<of>) <volume_word> [ਨੂੰ] <volume_up_by> <volume_up>"
+    example: "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ 20% ਵਧਾਓ"
+    name_domains:
+      - "media_player"
+    response: "up"
+
+  - sentences:
+      - "[<the>] {name} (<media_on>|<of>) <volume_word> [ਨੂੰ] <volume_down_by> <volume_down>"
+    example: "ਟੀਵੀ ਦੀ ਆਵਾਜ਼ 20% ਘਟਾਓ"
+    name_domains:
+      - "media_player"
+    response: "down"
