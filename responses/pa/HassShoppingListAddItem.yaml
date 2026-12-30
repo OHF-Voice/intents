@@ -3,4 +3,7 @@ language: pa
 responses:
   intents:
     HassShoppingListAddItem:
+      # Items can be masculine (ਦੁੱਧ) or feminine (ਖੰਡ), and the verb would normally
+      # have to agree (ਪਾ ਦਿੱਤਾ / ਪਾ ਦਿੱਤੀ). The gender of a spoken item is unknown, so
+      # it is marked with ਨੂੰ, which keeps the verb as ਦਿੱਤਾ for every item.
       item_added: "{{ slots.item }} ਨੂੰ ਲਿਸਟ ਵਿੱਚ ਪਾ ਦਿੱਤਾ"
