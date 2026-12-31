@@ -1,0 +1,48 @@
+---
+# HassClimateSetFanMode - fan_mode_only
+language: "pa"
+
+tests:
+  - sentences:
+      - "AC ਦਾ ਪੱਖਾ ਤੇਜ਼ ਕਰੋ"
+      - "AC ਦਾ ਪੱਖਾ ਹਾਈ ਤੇ ਕਰੋ"
+      - "AC ਦੀ ਫੈਨ ਸਪੀਡ ਹਾਈ ਕਰੋ"
+      - "ਏਸੀ ਦੇ ਪੱਖੇ ਦੀ ਸਪੀਡ ਤੇਜ਼ ਕਰਦੋ"
+    slots:
+      fan_mode: "high"
+    response: "ਪੱਖਾ ਹਾਈ ਕਰ ਦਿੱਤਾ"
+
+  - sentences:
+      - "AC ਦਾ ਪੱਖਾ ਹੌਲੀ ਕਰੋ"
+      - "AC ਦਾ ਪੱਖਾ ਘੱਟ ਕਰ ਦਿਓ"
+      - "AC ਦੀ ਫੈਨ ਸਪੀਡ ਲੋਅ ਰੱਖੋ"
+    slots:
+      fan_mode: "low"
+    response: "ਪੱਖਾ ਲੋਅ ਕਰ ਦਿੱਤਾ"
+
+  - sentences:
+      - "AC ਦਾ ਪੱਖਾ ਮੀਡੀਅਮ ਤੇ ਕਰੋ"
+      - "AC ਦੀ ਫੈਨ ਸਪੀਡ ਦਰਮਿਆਨੀ ਕਰੋ"
+    slots:
+      fan_mode: "medium"
+    response: "ਪੱਖਾ ਮੀਡੀਅਮ ਕਰ ਦਿੱਤਾ"
+
+  - sentences:
+      - "AC ਦਾ ਪੱਖਾ ਆਟੋ ਤੇ ਕਰੋ"
+      - "ਫੈਨ ਮੋਡ ਆਟੋ ਤੇ ਕਰੋ"
+      - "AC ਦਾ ਪੱਖਾ ਆਟੋ ਮੋਡ ਤੇ ਚਲਾਓ"
+    slots:
+      fan_mode: "auto"
+    response: "ਪੱਖਾ ਆਟੋ ਕਰ ਦਿੱਤਾ"
+
+  - sentences:
+      - "AC ਦਾ ਪੱਖਾ ਚਾਲੂ ਕਰੋ"
+    slots:
+      fan_mode: "on"
+    response: "ਪੱਖਾ ਚਾਲੂ ਕਰ ਦਿੱਤਾ"
+
+  - sentences:
+      - "AC ਦਾ ਪੱਖਾ ਬੰਦ ਕਰੋ"
+    slots:
+      fan_mode: "off"
+    response: "ਪੱਖਾ ਬੰਦ ਕਰ ਦਿੱਤਾ"
