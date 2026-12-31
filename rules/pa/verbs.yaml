@@ -2,20 +2,21 @@
 language: "pa"
 
 expansion_rules:
-  # "do", in its plain, short and polite forms
-  do: "(ਕਰੋ|ਕਰਦੋ|ਕਰ ਦਿਓ)"
+  # "do", in its plain, short, polite and casual forms.
+  # The casual forms are ਕਰ, ਕਰ ਦੇ and ਕਰਦੇ; other verbs follow the same pattern.
+  do: "(ਕਰੋ|ਕਰਦੋ|ਕਰ ਦਿਓ|ਕਰ[[ ]ਦੇ])"
   # turn on (SOV: follows the object)
-  turn_on: "(ਚਾਲੂ <do>|ਚਲਾਓ|ਚਲਾਦੋ|ਚਲਾ ਦਿਓ|ਆਨ <do>)"
+  turn_on: "(ਚਾਲੂ <do>|ਚਲਾਓ|ਚਲਾਦੋ|ਚਲਾ ਦਿਓ|ਚਲਾ[[ ]ਦੇ]|ਆਨ <do>)"
   # turn off
   turn_off: "(ਬੰਦ <do>|ਆਫ <do>)"
   # open a cover
-  open: "(ਖੋਲ੍ਹੋ|ਖੋਲ੍ਹ ਦਿਓ|ਖੋਲ੍ਹਦੋ|ਖੋਲੋ|ਖੋਲ ਦਿਓ|ਖੋਲਦੋ)"
+  open: "(ਖੋਲ੍ਹੋ|ਖੋਲ੍ਹ ਦਿਓ|ਖੋਲ੍ਹਦੋ|ਖੋਲ੍ਹ[[ ]ਦੇ]|ਖੋਲੋ|ਖੋਲ ਦਿਓ|ਖੋਲਦੋ|ਖੋਲ[[ ]ਦੇ])"
   # close a cover
   close: "ਬੰਦ <do>"
   # lock
-  lock: "(ਜਿੰਦਾ ਲਾਓ|(ਲਾਕ|ਲੌਕ) <do>|ਤਾਲਾ ਲਾਓ)"
+  lock: "((ਜਿੰਦਾ|ਤਾਲਾ) <put_on>|(ਲਾਕ|ਲੌਕ) <do>)"
   # unlock
-  unlock: "(ਜਿੰਦਾ ਖੋਲ੍ਹੋ|(ਅਣਲਾਕ|ਅਣਲੌਕ|ਅਨਲਾਕ|ਅਨਲੌਕ) <do>|ਤਾਲਾ ਖੋਲ੍ਹੋ|<open>)"
+  unlock: "((ਅਣਲਾਕ|ਅਣਲੌਕ|ਅਨਲਾਕ|ਅਨਲੌਕ) <do>|[(ਜਿੰਦਾ|ਤਾਲਾ)] <open>)"
   # activate / run (scenes & scripts)
-  activate: "(ਸਰਗਰਮ <do>|ਚਾਲੂ <do>|ਚਲਾਓ|ਚਲਾਦੋ|ਚਲਾ ਦਿਓ)"
-  run: "(ਚਲਾਓ|ਚਲਾਦੋ|ਚਲਾ ਦਿਓ|ਸ਼ੁਰੂ <do>|ਰਨ <do>)"
+  activate: "(ਸਰਗਰਮ <do>|ਚਾਲੂ <do>|ਚਲਾਓ|ਚਲਾਦੋ|ਚਲਾ ਦਿਓ|ਚਲਾ[[ ]ਦੇ])"
+  run: "(ਚਲਾਓ|ਚਲਾਦੋ|ਚਲਾ ਦਿਓ|ਚਲਾ[[ ]ਦੇ]|ਸ਼ੁਰੂ <do>|ਰਨ <do>)"
