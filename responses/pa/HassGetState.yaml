@@ -6,14 +6,14 @@ responses:
       default: |
         {{ state.state_with_unit }}
       one: |
-        {% set states = {'on': 'ਖੁੱਲ੍ਹਾ' if state.domain == 'binary_sensor' else 'ਚਾਲੂ', 'off': 'ਬੰਦ', 'open': 'ਖੁੱਲ੍ਹਾ', 'closed': 'ਬੰਦ', 'locked': 'ਲਾਕ', 'unlocked': 'ਅਨਲਾਕ', 'home': 'ਘਰ', 'not_home': 'ਬਾਹਰ'} %}
+        {% set states = {'on': 'ਖੁੱਲ੍ਹਾ' if state.domain == 'binary_sensor' else 'ਚਾਲੂ', 'off': 'ਬੰਦ', 'open': 'ਖੁੱਲ੍ਹਾ', 'closed': 'ਬੰਦ', 'locked': 'ਲਾਕ', 'unlocked': 'ਅਣਲਾਕ', 'home': 'ਘਰ', 'not_home': 'ਬਾਹਰ'} %}
         {% set text = states.get(state.state | string, state.state_with_unit) %}
         {{ slots.name }} {{ text }} ਹੈ
       one_yesno: |
         {% if query.matched %}
         ਹਾਂ
         {% else %}
-        {% set states = {'on': 'ਖੁੱਲ੍ਹਾ' if state.domain == 'binary_sensor' else 'ਚਾਲੂ', 'off': 'ਬੰਦ', 'open': 'ਖੁੱਲ੍ਹਾ', 'closed': 'ਬੰਦ', 'locked': 'ਲਾਕ', 'unlocked': 'ਅਨਲਾਕ', 'home': 'ਘਰ', 'not_home': 'ਬਾਹਰ'} %}
+        {% set states = {'on': 'ਖੁੱਲ੍ਹਾ' if state.domain == 'binary_sensor' else 'ਚਾਲੂ', 'off': 'ਬੰਦ', 'open': 'ਖੁੱਲ੍ਹਾ', 'closed': 'ਬੰਦ', 'locked': 'ਲਾਕ', 'unlocked': 'ਅਣਲਾਕ', 'home': 'ਘਰ', 'not_home': 'ਬਾਹਰ'} %}
         {% set text = states.get(state.state | string, state.state_with_unit) %}
         ਨਹੀਂ, {{ text }} ਹੈ
         {% endif %}

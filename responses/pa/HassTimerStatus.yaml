@@ -24,7 +24,7 @@ responses:
         {% if t %}
         {% if slots.timers | length > 1 %}
         {% if t.name %}
-        {{ t.name }} ਵਾਲੇ ਟਾਈਮਰ ਤੇ
+        {{ t.name[:-1] ~ 'ੇ' if t.name[-1:] == 'ਾ' else t.name }} ਵਾਲੇ ਟਾਈਮਰ ਤੇ
         {% elif t.area %}
         {{ t.area }} ਵਾਲੇ ਟਾਈਮਰ ਤੇ
         {% else %}
