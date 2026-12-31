@@ -1,0 +1,9 @@
+---
+language: pa
+responses:
+  intents:
+    HassClimateSetFanMode:
+      # Home Assistant fills fan_mode with the word that was spoken; the map covers the raw values
+      default: >-
+        {% set modes = {"auto": "ਆਟੋ", "low": "ਲੋਅ", "medium": "ਮੀਡੀਅਮ", "high": "ਹਾਈ", "on": "ਚਾਲੂ", "off": "ਬੰਦ"} %}
+        ਪੱਖਾ {{ modes.get(slots.fan_mode, slots.fan_mode) }} ਕਰ ਦਿੱਤਾ
