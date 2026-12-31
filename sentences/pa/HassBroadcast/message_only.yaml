@@ -4,9 +4,12 @@
 
 language: "pa"
 data:
-  # a bare ਕਰ or ਦੱਸ is left out: the rest of "ਕਰ ਦਿਓ" would end up in the message
+  # A bare ਕਰ or ਦੱਸ needs ਕਿ/ਕੇ after it. Without that, the ਦਿਓ of "ਕਰ ਦਿਓ" could
+  # be taken as the start of the message.
   - sentences:
-      - "ਐਲਾਨ (ਕਰੋ|ਕਰਦੋ|ਕਰ ਦਿਓ|ਕਰ[ ]ਦੇ) [ਕਿ] {message}"
-      - "(ਸਾਰਿਆਂ|ਸਾਰਿਆ|ਸਭ) ਨੂੰ (ਦੱਸੋ|ਦੱਸ ਦਿਓ|ਦੱਸਦੋ|ਦੱਸ[ ]ਦੇ) [ਕਿ] {message}"
+      - "ਐਲਾਨ (ਕਰੋ|ਕਰਦੋ|ਕਰ ਦਿਓ|ਕਰ[ ]ਦੇ) [(ਕਿ|ਕੇ)] {message}"
+      - "ਐਲਾਨ ਕਰ (ਕਿ|ਕੇ) {message}"
+      - "(ਸਾਰਿਆਂ|ਸਾਰਿਆ|ਸਭ) ਨੂੰ (ਦੱਸੋ|ਦੱਸ ਦਿਓ|ਦੱਸਦੋ|ਦੱਸ[ ]ਦੇ) [(ਕਿ|ਕੇ)] {message}"
+      - "(ਸਾਰਿਆਂ|ਸਾਰਿਆ|ਸਭ) ਨੂੰ ਦੱਸ (ਕਿ|ਕੇ) {message}"
     example: "ਐਲਾਨ ਕਰੋ ਖਾਣਾ ਤਿਆਰ ਹੈ"
     response: "default"
