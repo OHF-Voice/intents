@@ -1,0 +1,28 @@
+---
+# HassRespond - default
+
+language: "pa"
+data:
+  # ਸਤਿ is the correct spelling; speech-to-text may write ਸਤ
+  - sentences:
+      - "((ਸਤਿ|ਸਤ) (ਸ੍ਰੀ|ਸ਼੍ਰੀ) ਅਕਾਲ|ਹੈਲੋ|ਨਮਸਤੇ) [ਜੀ] [ਹੋਮ ਅਸਿਸਟੈਂਟ]"
+    example: "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ"
+    response: "hello"
+
+  - sentences:
+      - "[ਕੀ] ਤੁਸੀਂ (ਹਮੇਸ਼ਾ|ਹਮੇਸ਼ਾਂ) (ਸੁਣਦੇ|ਰਿਕਾਰਡ ਕਰਦੇ) [ਰਹਿੰਦੇ] ਹੋ"
+      - "[ਕੀ] ਤੂੰ (ਹਮੇਸ਼ਾ|ਹਮੇਸ਼ਾਂ) (ਸੁਣਦਾ|ਰਿਕਾਰਡ ਕਰਦਾ) [ਰਹਿੰਦਾ] ਹੈਂ"
+      - "[ਕੀ] ਤੂੰ (ਹਮੇਸ਼ਾ|ਹਮੇਸ਼ਾਂ) (ਸੁਣਦੀ|ਰਿਕਾਰਡ ਕਰਦੀ) [ਰਹਿੰਦੀ] ਹੈਂ"
+    response: "listening"
+
+  - sentences:
+      - "[ਮੇਰਾ] (ਡਾਟਾ|ਡੇਟਾ) ਕਿੱਥੇ ਜਾਂਦਾ <is>"
+    response: "data"
+
+  - sentences:
+      - "ਮੈਂ [(ਤੁਹਾਨੂੰ|ਤੈਨੂੰ)] ਕੀ [ਕੀ] (ਕਹਿ|ਪੁੱਛ) (ਸਕਦਾ|ਸਕਦੀ) ਹਾਂ"
+    response: "commands"
+
+  - sentences:
+      - "(ਤੁਹਾਨੂੰ|ਤੈਨੂੰ) (ਕਿਸ ਨੇ|ਕਿਸਨੇ) ਬਣਾਇਆ [<is>]"
+    response: "creator"
