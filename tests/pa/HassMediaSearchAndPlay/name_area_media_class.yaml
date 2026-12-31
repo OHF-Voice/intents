@@ -1,0 +1,50 @@
+---
+# HassMediaSearchAndPlay - name_area_media_class
+language: "pa"
+areas:
+  - name: "ਬੈਠਕ"
+entities:
+  - name: "ਟੀਵੀ"
+    domain: "media_player"
+media:
+  - title: "ਲਵਰ"
+
+tests:
+  - sentences:
+      - "ਬੈਠਕ ਵਾਲੇ ਟੀਵੀ ਤੇ ਲਵਰ ਗਾਣਾ ਚਲਾਓ"
+      - "ਬੈਠਕ ਵਾਲੇ ਟੀਵੀ ਤੇ ਲਵਰ ਗਾਣਾ ਚਲਾਦੋ"
+      - "ਬੈਠਕ ਵਾਲੇ ਟੀਵੀ ਤੇ ਲਵਰ ਗੀਤ ਚਲਾ ਦਿਓ"
+    slots:
+      search_query: "ਲਵਰ"
+      media_class: "track"
+      name: "ਟੀਵੀ"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਬੈਠਕ ਵਾਲੇ ਟੀਵੀ ਤੇ ਦਿਲਜੀਤ ਦੇ ਗਾਣੇ ਚਲਾਓ"
+      - "ਬੈਠਕ ਵਾਲੇ ਟੀਵੀ ਤੇ ਦਿਲਜੀਤ ਦੇ ਗੀਤ ਚਲਾਓ"
+    slots:
+      search_query: "ਦਿਲਜੀਤ"
+      media_class: "artist"
+      name: "ਟੀਵੀ"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਬੈਠਕ ਵਾਲੇ ਟੀਵੀ ਤੇ ਮੂਸਟੇਪ ਐਲਬਮ ਚਲਾਓ"
+    slots:
+      search_query: "ਮੂਸਟੇਪ"
+      media_class: "album"
+      name: "ਟੀਵੀ"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਬੈਠਕ ਵਾਲੇ ਟੀਵੀ ਤੇ ਭੰਗੜਾ ਪਲੇਲਿਸਟ ਚਲਾਓ"
+    slots:
+      search_query: "ਭੰਗੜਾ"
+      media_class: "playlist"
+      name: "ਟੀਵੀ"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
