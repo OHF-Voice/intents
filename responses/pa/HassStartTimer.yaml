@@ -22,4 +22,4 @@ responses:
         {% set m_text = m if 'ਘੰਟ' in m | string else (30 if m in ['ਅੱਧੇ', 'ਅੱਧਾ'] else m) ~ ' ਮਿੰਟ' if m else '' %}
         {% set s_text = s if 'ਮਿੰਟ' in s | string else s ~ ' ਸਕਿੰਟ' if s else '' %}
         {% set text = [h_text, m_text, s_text] | select() | join(' ') %}
-        {{ text }} ਬਾਅਦ ਕਮਾਂਡ ਚੱਲੇਗੀ
+        ਕਮਾਂਡ {{ text }} ਬਾਅਦ ਚੱਲੇਗੀ
