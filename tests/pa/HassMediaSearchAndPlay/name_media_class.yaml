@@ -1,0 +1,44 @@
+---
+# HassMediaSearchAndPlay - name_media_class
+language: "pa"
+entities:
+  - name: "ਟੀਵੀ"
+    domain: "media_player"
+media:
+  - title: "ਲਵਰ"
+
+tests:
+  - sentences:
+      - "ਟੀਵੀ ਤੇ ਲਵਰ ਗਾਣਾ ਚਲਾਓ"
+      - "ਟੀਵੀ ਤੇ ਲਵਰ ਗਾਣਾ ਚਲਾਦੋ"
+      - "ਟੀਵੀ ਤੇ ਲਵਰ ਗੀਤ ਚਲਾ ਦਿਓ"
+    slots:
+      search_query: "ਲਵਰ"
+      media_class: "track"
+      name: "ਟੀਵੀ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਟੀਵੀ ਤੇ ਦਿਲਜੀਤ ਦੇ ਗਾਣੇ ਚਲਾਓ"
+      - "ਟੀਵੀ ਤੇ ਦਿਲਜੀਤ ਦੇ ਗੀਤ ਚਲਾਓ"
+    slots:
+      search_query: "ਦਿਲਜੀਤ"
+      media_class: "artist"
+      name: "ਟੀਵੀ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਟੀਵੀ ਤੇ ਮੂਸਟੇਪ ਐਲਬਮ ਚਲਾਓ"
+    slots:
+      search_query: "ਮੂਸਟੇਪ"
+      media_class: "album"
+      name: "ਟੀਵੀ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਟੀਵੀ ਤੇ ਭੰਗੜਾ ਪਲੇਲਿਸਟ ਚਲਾਓ"
+    slots:
+      search_query: "ਭੰਗੜਾ"
+      media_class: "playlist"
+      name: "ਟੀਵੀ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"

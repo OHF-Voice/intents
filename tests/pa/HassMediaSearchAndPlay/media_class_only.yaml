@@ -1,0 +1,37 @@
+---
+# HassMediaSearchAndPlay - media_class_only
+language: "pa"
+media:
+  - title: "ਲਵਰ"
+
+tests:
+  - sentences:
+      - "ਲਵਰ ਗਾਣਾ ਚਲਾਓ"
+      - "ਲਵਰ ਗਾਣਾ ਚਲਾਦੋ"
+      - "ਲਵਰ ਗੀਤ ਚਲਾ ਦਿਓ"
+    slots:
+      search_query: "ਲਵਰ"
+      media_class: "track"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਦਿਲਜੀਤ ਦੇ ਗਾਣੇ ਚਲਾਓ"
+      - "ਦਿਲਜੀਤ ਦੇ ਗੀਤ ਚਲਾਓ"
+    slots:
+      search_query: "ਦਿਲਜੀਤ"
+      media_class: "artist"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਮੂਸਟੇਪ ਐਲਬਮ ਚਲਾਓ"
+    slots:
+      search_query: "ਮੂਸਟੇਪ"
+      media_class: "album"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਭੰਗੜਾ ਪਲੇਲਿਸਟ ਚਲਾਓ"
+    slots:
+      search_query: "ਭੰਗੜਾ"
+      media_class: "playlist"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"

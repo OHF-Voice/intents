@@ -1,0 +1,43 @@
+---
+# HassMediaSearchAndPlay - area_media_class
+language: "pa"
+areas:
+  - name: "ਬੈਠਕ"
+media:
+  - title: "ਲਵਰ"
+
+tests:
+  - sentences:
+      - "ਬੈਠਕ ਵਿੱਚ ਲਵਰ ਗਾਣਾ ਚਲਾਓ"
+      - "ਬੈਠਕ ਵਿੱਚ ਲਵਰ ਗਾਣਾ ਚਲਾਦੋ"
+      - "ਬੈਠਕ ਵਿੱਚ ਲਵਰ ਗੀਤ ਚਲਾ ਦਿਓ"
+    slots:
+      search_query: "ਲਵਰ"
+      media_class: "track"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਬੈਠਕ ਵਿੱਚ ਦਿਲਜੀਤ ਦੇ ਗਾਣੇ ਚਲਾਓ"
+      - "ਬੈਠਕ ਵਿੱਚ ਦਿਲਜੀਤ ਦੇ ਗੀਤ ਚਲਾਓ"
+    slots:
+      search_query: "ਦਿਲਜੀਤ"
+      media_class: "artist"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਬੈਠਕ ਵਿੱਚ ਮੂਸਟੇਪ ਐਲਬਮ ਚਲਾਓ"
+    slots:
+      search_query: "ਮੂਸਟੇਪ"
+      media_class: "album"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
+
+  - sentences:
+      - "ਬੈਠਕ ਵਿੱਚ ਭੰਗੜਾ ਪਲੇਲਿਸਟ ਚਲਾਓ"
+    slots:
+      search_query: "ਭੰਗੜਾ"
+      media_class: "playlist"
+      area: "ਬੈਠਕ"
+    response: "ਗਾਣਾ ਚਲਾ ਦਿੱਤਾ"
