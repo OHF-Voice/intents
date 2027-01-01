@@ -13,6 +13,11 @@ entities:
     state: "closed"
     attributes:
       device_class: "window"
+  - name: "Haustür"
+    domain: "cover"
+    state: "closed"
+    attributes:
+      device_class: "door"
 
 tests:
   - sentences: ["ist irgendein Fenster offen"]
@@ -27,3 +32,6 @@ tests:
   - sentences: ["wie viele Fenster sind offen"]
     slots: { device_class: "window", state: "open" }
     response: "1"
+  - sentences: ["welche Türen sind offen"]
+    slots: { device_class: "door", state: "open" }
+    response: "Keine"
