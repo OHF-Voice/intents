@@ -6,6 +6,12 @@ entities:
   - name: Dagligvarer
     domain: todo
     state: ""
+  - name: To-do
+    domain: todo
+    state: ""
+  - name: Opgaveliste
+    domain: todo
+    state: ""
 tests:
   - sentences:
       - læg æbler til dagligvarer
@@ -17,3 +23,32 @@ tests:
       item: æbler
       name: Dagligvarer
     response: Æbler lagt til
+  - sentences:
+      - skriv vasketøj på min to-do liste
+      - skriv vasketøj på to-do listen
+      - skriv vasketøj på vores to-do liste
+      - put vasketøj på min to-do liste
+      - sæt vasketøj på min to-do liste
+      - vil du sætte vasketøj på min to-do liste
+      - skriv lige vasketøj på min to-do liste
+      - sæt lige vasketøj på to-do listen
+      - vil du skrive vasketøj på min to-do liste
+      - vil du putte vasketøj på min to-do liste
+      - tilføj vasketøj til min to-do liste
+      - tilføj vasketøj til vores to-do liste
+      - læg vasketøj på vores to-do liste
+      - tilføj lige vasketøj til min to-do liste
+      - læg lige vasketøj på min to-do liste
+    slots:
+      item: vasketøj
+      name: To-do
+    response: Vasketøj lagt til
+  - sentences:
+      - skriv vasketøj på min opgaveliste
+      - skriv vasketøj på opgavelisten
+      - tilføj vasketøj til opgavelisten
+      - læg vasketøj på opgavelisten
+    slots:
+      item: vasketøj
+      name: Opgaveliste
+    response: Vasketøj lagt til

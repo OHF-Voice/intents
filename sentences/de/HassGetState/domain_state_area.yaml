@@ -18,7 +18,7 @@ data:
     response: "any"
   - sentences:
       - "(ist|sind|stehen) <area> (<alle>|<alle_genitiv>) (Lichter|Lampen|Beleuchtungen) {on_off_states:state}"
-      - "<are_all> (Lichter|Lampen|Beleuchtungen) {on_off_states:state} <area>"
+      - "<are_all> (Lichter|Lampen|Beleuchtungen) ({on_off_states:state}; <area>)"
     example: "sind alle Lichter in der Küche aus"
     inferred_domain: "light"
     response: "all"
@@ -47,7 +47,7 @@ data:
     response: "any"
   - sentences:
       - "(ist|sind|stehen) <area> (<alle>|<alle_genitiv>) (Ventilatoren|Lüfter) {on_off_states:state}"
-      - "<are_all> (Ventilatoren|Lüfter) {on_off_states:state} <area>"
+      - "<are_all> (Ventilatoren|Lüfter) ({on_off_states:state}; <area>)"
     example: "sind alle Ventilatoren im Schlafzimmer aus"
     inferred_domain: "fan"
     response: "all"
@@ -76,7 +76,7 @@ data:
     response: "any"
   - sentences:
       - "(ist|sind|stehen) <area> (<alle>|<alle_genitiv>) (Schalter|Steckdosen) {on_off_states:state}"
-      - "<are_all> (Schalter|Steckdosen) {on_off_states:state} <area>"
+      - "<are_all> (Schalter|Steckdosen) ({on_off_states:state}; <area>)"
     example: "sind alle Schalter im Büro aus"
     inferred_domain: "switch"
     response: "all"
@@ -105,7 +105,7 @@ data:
     response: "any"
   - sentences:
       - "(ist|sind|stehen) <area> (<alle>|<alle_genitiv>) {lock_domains:domain} {lock_states:state}"
-      - "<are_all> {lock_domains:domain} {lock_states:state} <area>"
+      - "<are_all> {lock_domains:domain} ({lock_states:state}; <area>)"
     example: "sind alle Türen in der Garage abgeschlossen"
     inferred_domain: "lock"
     response: "all"
