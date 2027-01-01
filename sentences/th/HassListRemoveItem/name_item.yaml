@@ -1,0 +1,19 @@
+---
+# HassListRemoveItem - name_item
+# example: ลบซักผ้าออกจากรายการงานบ้าน
+# slots:
+# - {item}
+# - {name}
+
+language: "th"
+data:
+  - sentences:
+      - "[<polite_prefix>]ลบ{todo_list_item:item}ออกจาก[รายการ|ลิสต์]{name}[<polite_suffix>]"
+      - "[<polite_prefix>]เอา{todo_list_item:item}ออกจาก[รายการ|ลิสต์]{name}[<polite_suffix>]"
+      - "[<polite_prefix>]ตัด{todo_list_item:item}ออกจาก[รายการ|ลิสต์]{name}[<polite_suffix>]"
+      - "[<polite_prefix>]ลบ{todo_list_item:item}ใน[รายการ|ลิสต์]{name}[<polite_suffix>]"
+      - "[<polite_prefix>]ลบ{todo_list_item:item}จาก[รายการ|ลิสต์]{name}[<polite_suffix>]"
+    example: "ลบแอปเปิลออกจากรายการของฉัน"
+    name_domains:
+      - "todo"
+    response: "item_deleted"
