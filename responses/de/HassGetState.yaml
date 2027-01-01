@@ -77,7 +77,7 @@ responses:
 
       which: |
         {% if not query.matched %}
-          Keins
+          {{ "Keine" if slots.get("device_class") == "door" else "Keins" }}
         {% else: %}
           {% set match = query.matched | map(attribute="name") | sort | list %}
           {% if match | length > 4 %}
