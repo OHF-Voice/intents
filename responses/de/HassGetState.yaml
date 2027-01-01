@@ -77,7 +77,16 @@ responses:
 
       which: |
         {% if not query.matched %}
-          Keins
+          {% set device_class = state.attributes.device_class if state else "" %}
+          {% set female_classes = ["awning", "blind", "door"] %}
+          {% set male_classes = ["curtain", "shade", "shutter"] %}
+          {% if device_class in female_classes %}
+            Keine
+          {% elif device_class in male_classes %}
+            Keiner
+          {% else %}
+            Keins
+          {% endif %}
         {% else: %}
           {% set match = query.matched | map(attribute="name") | sort | list %}
           {% if match | length > 4 %}
