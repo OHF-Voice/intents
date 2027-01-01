@@ -6,6 +6,9 @@ entities:
   - name: Opgaveliste
     domain: todo
     state: ""
+  - name: To-do
+    domain: todo
+    state: ""
 tests:
   - sentences:
       - marker gå ud med skraldet som færdig på min opgaveliste
@@ -18,3 +21,13 @@ tests:
       item: gå ud med skraldet
       name: Opgaveliste
     response: Markerede gå ud med skraldet som færdig
+  - sentences:
+      - kryds vasketøj af på min to-do liste
+      - fjern vasketøj fra min to-do liste
+      - slet vasketøj fra to-do listen
+      - marker vasketøj som færdig på min to-do liste
+      - marker vasketøj på min to-do liste som færdig
+    slots:
+      item: vasketøj
+      name: To-do
+    response: Markerede vasketøj som færdig
