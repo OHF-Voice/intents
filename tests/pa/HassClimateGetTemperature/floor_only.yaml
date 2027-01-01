@@ -1,0 +1,23 @@
+---
+# HassClimateGetTemperature - floor_only
+language: "pa"
+floors:
+  - name: "ਪਹਿਲੀ"
+areas:
+  - name: "ਰਸੋਈ"
+    floor: "ਪਹਿਲੀ"
+entities:
+  - name: "ਥਰਮੋਸਟੈਟ"
+    domain: "climate"
+    area: "ਰਸੋਈ"
+    state: "22"
+    attributes:
+      current_temperature: 22
+tests:
+  - sentences:
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦਾ ਤਾਪਮਾਨ ਕਿੰਨਾ ਹੈ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਦਾ ਤਾਪਮਾਨ ਦੱਸੋ"
+      - "ਪਹਿਲੀ ਮੰਜ਼ਿਲ ਵਿੱਚ ਕਿੰਨੀ ਗਰਮੀ ਹੈ"
+    slots:
+      floor: "ਪਹਿਲੀ"
+    response: "22 ਡਿਗਰੀ"
