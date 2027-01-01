@@ -1,0 +1,15 @@
+---
+language: tr
+
+expansion_rules:
+  # Soru cümlesinin sonuna eklenen, anlamı değiştirmeyen kısım:
+  # "bugün ayın kaçı acaba", "bugün hangi gün biliyor musunuz"
+  soru_sonu: "(acaba|biliyor musun|biliyor musunuz)"
+
+  # Bir şeyi söylemesini isteme. Yan cümle de alır:
+  # "bugün hangi gün olduğunu söyler misin"
+  soyle: "(söyle|söyler misin|söyler misiniz|söyleyebilir misin|söyleyebilir misiniz)"
+
+  # Bir bilgiyi isteme. "ver" ve "bildir" yalnız ad alır, yan cümle almaz:
+  # "bana bugünkü tarihi ver" olur, "bugün hangi gün olduğunu ver" olmaz.
+  bilgi_iste: "(<soyle>|ver|verir misin|bildir)"
