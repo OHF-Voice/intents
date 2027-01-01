@@ -77,7 +77,15 @@ responses:
 
       which: |
         {% if not query.matched %}
-          {{ "Keine" if slots.get("device_class") == "door" else "Keins" }}
+          {% set female_classes = ["awning", "door"] %}
+          {% set male_classes = ["curtain", "shade", "shutter"] %}
+          {% if slots.get("device_class") in female_classes %}
+            Keine
+          {% elif slots.get("device_class") in male_classes %}
+            Keiner
+          {% else %}
+            Keins
+          {% endif %}
         {% else: %}
           {% set match = query.matched | map(attribute="name") | sort | list %}
           {% if match | length > 4 %}

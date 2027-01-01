@@ -18,6 +18,16 @@ entities:
     state: "closed"
     attributes:
       device_class: "door"
+  - name: "Wohnzimmervorhang"
+    domain: "cover"
+    state: "closed"
+    attributes:
+      device_class: "curtain"
+  - name: "Küchenrollo"
+    domain: "cover"
+    state: "closed"
+    attributes:
+      device_class: "blind"
 
 tests:
   - sentences: ["ist irgendein Fenster offen"]
@@ -32,6 +42,17 @@ tests:
   - sentences: ["wie viele Fenster sind offen"]
     slots: { device_class: "window", state: "open" }
     response: "1"
+  # gender-specific response if nothing matches
   - sentences: ["welche Türen sind offen"]
     slots: { device_class: "door", state: "open" }
     response: "Keine"
+  - sentences: ["welche Vorhänge sind offen"]
+    slots: { device_class: "curtain", state: "open" }
+    response: "Keiner"
+  - sentences: ["welche Fenster sind am Öffnen"]
+    slots: { device_class: "window", state: "opening" }
+    response: "Keins"
+  # "blind" is both "die Jalousie" and "das Rollo", so it keeps the neutral response
+  - sentences: ["welches Rollo ist offen"]
+    slots: { device_class: "blind", state: "open" }
+    response: "Keins"
