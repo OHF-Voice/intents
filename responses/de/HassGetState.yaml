@@ -77,11 +77,12 @@ responses:
 
       which: |
         {% if not query.matched %}
-          {% set female_classes = ["awning", "door"] %}
+          {% set device_class = state.attributes.device_class if state else "" %}
+          {% set female_classes = ["awning", "blind", "door"] %}
           {% set male_classes = ["curtain", "shade", "shutter"] %}
-          {% if slots.get("device_class") in female_classes %}
+          {% if device_class in female_classes %}
             Keine
-          {% elif slots.get("device_class") in male_classes %}
+          {% elif device_class in male_classes %}
             Keiner
           {% else %}
             Keins

@@ -23,7 +23,7 @@ entities:
     state: "closed"
     attributes:
       device_class: "curtain"
-  - name: "Küchenrollo"
+  - name: "Küchenjalousie"
     domain: "cover"
     state: "closed"
     attributes:
@@ -52,7 +52,6 @@ tests:
   - sentences: ["welche Fenster sind am Öffnen"]
     slots: { device_class: "window", state: "opening" }
     response: "Keins"
-  # "blind" is both "die Jalousie" and "das Rollo", so it keeps the neutral response
-  - sentences: ["welches Rollo ist offen"]
+  - sentences: ["welche Jalousien sind offen"]
     slots: { device_class: "blind", state: "open" }
-    response: "Keins"
+    response: "Keine"
