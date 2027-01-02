@@ -1,0 +1,16 @@
+---
+# HassSetVolume - name_only
+# example: டிவி ஒலி அளவை 90 ஆக வைக்கவும்
+# slots:
+# - {name}
+# - {volume_level}
+
+language: "ta"
+data:
+  - sentences:
+      - "{name}[(-இன்|யின்|-ஓட|யோட|-ல|ல|யில்|யில)] <volume_word> <volume_level> <volume_set>"
+      - "{name}[(-இன்|யின்|-ஓட|யோட|-ல|ல|யில்|யில)] <volume_word> <volume_level_to> <volume_change>"
+    example: "டிவி ஒலி அளவை 90 ஆக வைக்கவும்"
+    name_domains:
+      - "media_player"
+    response: "default"
