@@ -1,0 +1,25 @@
+---
+language: "ta"
+
+expansion_rules:
+  # "temperature"
+  climate_set_temp: "(வெப்பநிலை|வெப்பநிலையை|டெம்பரேச்சர்|டெம்பரேச்சரை|டெம்பரேச்சர|டெம்ப்ரேச்சர்|டெம்ப்ரேச்சரை|டெம்ப்ரேச்சர)"
+  # generic "AC / thermostat" (nominative, accusative, locative, genitive)
+  climate_set_ac: "(ஏசி|ஏசியை|ஏசிய|ஏசில|ஏசியில்|ஏசியில|ஏசியின்|ஏசியோட|தெர்மோஸ்டாட்|தெர்மோஸ்டாட்டை)"
+  # accusative, locative or genitive ending joined to a name (bare forms also
+  # catch en-dash spellings, because the en dash is stripped as punctuation)
+  climate_set_name_end: "(-ஐ|ஐ|யை|ய|-இல்|இல்|யில்|யில|ல|-ல|-இன்|யின்|யோட|-ஓட)"
+  # locative "in" ending, joined to an area or floor
+  climate_set_loc: "(-இல்|இல்|யில்|யில|ல|-ல)"
+  # genitive "of" ending, joined to an area or floor
+  climate_set_gen: "(-இன்|யின்|யோட|-ஓட)"
+  # "set / keep / change"
+  climate_set_verb: "(வை|வைக்கவும்|வையுங்கள்|வைங்க|வச்சிடு|வெச்சிடு|அமைக்கவும்|அமையுங்கள்|மாற்று|மாற்றவும்|மாற்றுங்கள்|மாத்து|மாத்துங்க|மாத்திடு|ஆக்கு|ஆக்கவும்|ஆக்குங்க|செட் (செய்|செய்யவும்|பண்ணு|பண்ணுங்க|பண்ணவும்|பண்ணிடு))"
+  # "lower / raise" - only valid with a "to" value, otherwise it is a relative change
+  climate_set_change: "(குறை|குறைக்கவும்|குறைங்க|குறைச்சிடு|குறைச்சு (வை|வைங்க)|கம்மி (பண்ணு|பண்ணுங்க|செய்)|கூட்டு|கூட்டவும்|கூட்டுங்க|ஏத்து|ஏத்துங்க|அதிகரி|அதிகரிக்கவும்)"
+  # value with a required "to" ending
+  climate_set_value_to: "{temperature}([[ ]°](க்கு|-க்கு)|[ ]க்கு|[ ]டிகிரிக்கு)"
+  # value with a required degree word or sign, and an optional ending
+  climate_set_value_deg: "{temperature}([ ]டிகிரி[(யில்|யில|ல|யாக|யா|[ ]ஆக|க்கு)]|[ ]°[(ல|-ல|[ ]ஆக|க்கு)])"
+  # any value, including the bare number
+  climate_set_value: "(<climate_set_value_to>|<climate_set_value_deg>|{temperature}[(ல|-ல|[ ]ஆக)])"
