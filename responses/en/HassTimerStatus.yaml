@@ -41,26 +41,21 @@ responses:
 
         {% if next_timer: %}
           {# At least one active timer #}
-          {% if (next_timer.rounded_hours_left == 1) and (next_timer.rounded_minutes_left > 0): %}
-            1 hour and {{ next_timer.rounded_minutes_left }} minutes
-          {% elif (next_timer.rounded_hours_left == 1): %}
-            1 hour
-          {% elif (next_timer.rounded_hours_left > 1) and (next_timer.rounded_minutes_left > 0): %}
-            {{ next_timer.rounded_hours_left }} hours and {{ next_timer.rounded_minutes_left }} minutes
-          {% elif (next_timer.rounded_hours_left > 1): %}
-            {{ next_timer.rounded_hours_left }} hours
-          {% elif (next_timer.rounded_minutes_left == 1) and (next_timer.rounded_seconds_left > 0): %}
-            1 minute and {{ next_timer.rounded_seconds_left }} seconds
-          {% elif (next_timer.rounded_minutes_left == 1): %}
-            1 minute
-          {% elif (next_timer.rounded_minutes_left > 1) and (next_timer.rounded_seconds_left > 0): %}
-            {{ next_timer.rounded_minutes_left }} minutes and {{ next_timer.rounded_seconds_left }} seconds
-          {% elif (next_timer.rounded_minutes_left > 1): %}
-            {{ next_timer.rounded_minutes_left }} minutes
-          {% elif (next_timer.rounded_seconds_left == 1): %}
-            1 second
-          {% elif (next_timer.rounded_seconds_left > 1): %}
-            {{ next_timer.rounded_seconds_left }} seconds
+          {% set hours = next_timer.total_seconds_left // 3600 %}
+          {% set minutes = next_timer.total_seconds_left % 3600 // 60 %}
+          {% set seconds = next_timer.total_seconds_left % 60 %}
+          {% if hours > 0: %}
+            {{ hours }} {{ 'hour' if hours == 1 else 'hours' }}
+            {% if minutes > 0: %}
+              and {{ minutes }} {{ 'minute' if minutes == 1 else 'minutes' }}
+            {% endif %}
+          {% elif minutes > 0: %}
+            {{ minutes }} {{ 'minute' if minutes == 1 else 'minutes' }}
+            {% if seconds > 0: %}
+              and {{ seconds }} {{ 'second' if seconds == 1 else 'seconds' }}
+            {% endif %}
+          {% else: %}
+            {{ seconds }} {{ 'second' if seconds == 1 else 'seconds' }}
           {% endif %}
 
           {% if num_timers > 1: %}
