@@ -2,7 +2,7 @@
 language: "pa"
 
 expansion_rules:
-  temperature_word: "(ਤਾਪਮਾਨ|ਟੈਂਪਰੇਚਰ|ਟੈਮਪਰੇਚਰ|ਟੈਂਪ੍ਰੇਚਰ)"
+  temperature_word: "(ਤਾਪਮਾਨ|ਟੈਂਪਰੇਚਰ|ਟੈਂਪਰੀਚਰ|ਟੈਮਪਰੇਚਰ|ਟੈਂਪ੍ਰੇਚਰ)"
   # "what is the temperature" / "how hot or cold is it"
   temperature_ask: "<temperature_word> ([ਹੁਣ] (ਕਿੰਨਾ|ਕੀ) [ਹੈ]|<tell>)"
   how_hot: "[ਹੁਣ] ਕਿੰਨੀ (ਗਰਮੀ|ਠੰਡ|ਠੰਢ) [ਹੈ]"
@@ -10,8 +10,8 @@ expansion_rules:
   degrees: "(°|ਡਿਗਰੀ)"
   temperature_value: "({temperature}[[ ]<degrees>]|{temperature_number:temperature}[[ ]<degrees>])"
   # "make / set", optionally preceded by "to"
-  temperature_set: "[(ਤੇ|ਉੱਤੇ)] (<do>|ਸੈੱਟ <do>|ਰੱਖੋ|ਰੱਖ)"
+  temperature_set: "[(ਤੇ|ਉੱਤੇ)] (<do>|(ਸੈੱਟ|ਸੈਟ) <do>|ਰੱਖੋ|ਰੱਖ)"
   fan_mode_word: "(ਫੈਨ|ਫ਼ੈਨ) ਮੋਡ"
   # the AC's own fan: only use next to <ac> or a climate {name}, so ceiling fans are not affected
   ac_fan: "((ਪੱਖਾ|ਪੱਖੇ|ਫੈਨ|ਫ਼ੈਨ)|(ਪੱਖੇ <of>|ਫੈਨ|ਫ਼ੈਨ) <fan_speed_word>|<fan_mode_word>)"
-  fan_mode_set: "{fan_mode} [ਮੋਡ] [(ਤੇ|ਉੱਤੇ)] (<do>|ਸੈੱਟ <do>|ਰੱਖੋ|ਰੱਖ|ਚਲਾਓ|ਚਲਾ ਦਿਓ|ਚਲਾਦੋ|ਚਲਾ[[ ]ਦੇ])"
+  fan_mode_set: "{fan_mode} [ਮੋਡ] [(ਤੇ|ਉੱਤੇ)] (<do>|(ਸੈੱਟ|ਸੈਟ) <do>|ਰੱਖੋ|ਰੱਖ|ਚਲਾਓ|ਚਲਾ[ ]ਦਿਓ|ਚਲਾ[ ]ਦੋ|ਚਲਾ[[ ]ਦੇ])"
