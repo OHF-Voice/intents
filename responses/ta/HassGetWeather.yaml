@@ -2,13 +2,31 @@ language: ta
 responses:
   intents:
     HassGetWeather:
-      default:
-        "TODO: {% set weather_condition = {\n  'clear': 'and clear',\n  'clear-night':\
-        \ 'and clear',\n  'cloudy': 'and cloudy',\n  'exceptional': 'and exceptional',\n\
-        \  'fog': 'with fog',\n  'hail': 'with hail',\n  'lightning': 'with lightning',\n\
-        \  'lightning-rainy': 'with lightning and rain',\n  'partlycloudy': 'and partly\
-        \ cloudy',\n  'pouring': 'and pouring rain',\n  'rainy': 'and raining',\n\
-        \  'snowy': 'and snowing',\n  'snowy-rainy': 'with snow and rain',\n  'sunny':\
-        \ 'and sunny',\n  'windy': 'and windy',\n  'windy-variant': 'with wind and\
-        \ clouds'\n} %} {{ state.attributes.get('temperature') }} {{ state.attributes.get('temperature_unit')\
-        \ }} {{ weather_condition.get((state.state | string).lower(), \"\") }}\n"
+      default: >
+        {% set conditions = {
+          'clear': 'வானம் தெளிவாக உள்ளது',
+          'clear-night': 'வானம் தெளிவாக உள்ளது',
+          'cloudy': 'மேகமூட்டமாக உள்ளது',
+          'exceptional': 'வானிலை வழக்கத்திற்கு மாறாக உள்ளது',
+          'fog': 'மூடுபனி உள்ளது',
+          'hail': 'ஆலங்கட்டி மழை பெய்கிறது',
+          'lightning': 'மின்னல் அடிக்கிறது',
+          'lightning-rainy': 'மின்னலுடன் மழை பெய்கிறது',
+          'partlycloudy': 'ஓரளவு மேகமூட்டமாக உள்ளது',
+          'pouring': 'கனமழை பெய்கிறது',
+          'rainy': 'மழை பெய்கிறது',
+          'snowy': 'பனி பொழிகிறது',
+          'snowy-rainy': 'மழையும் பனியும் பெய்கின்றன',
+          'sunny': 'வெயில் அடிக்கிறது',
+          'windy': 'காற்று வீசுகிறது',
+          'windy-variant': 'மேகமூட்டத்துடன் காற்று வீசுகிறது'
+        } %}
+        {% set condition = conditions.get((state.state | string).lower(), '') %}
+        {% set temperature = state.attributes.get('temperature') %}
+        {% set unit = state.attributes.get('temperature_unit') %}
+        {% set unit_word = {'°C': 'டிகிரி', '°F': 'டிகிரி ஃபாரன்ஹீட்'}.get(unit, unit) %}
+        {% if temperature is none %}
+          {{ condition }}
+        {% else %}
+          {{ temperature }}{{ ' ' ~ unit_word if unit_word else '' }}{{ ', ' ~ condition if condition else '' }}
+        {% endif %}

@@ -1,0 +1,14 @@
+---
+# HassGetWeather - name_only
+# example: சென்னையில் வானிலை எப்படி இருக்கு
+# slots: {name}
+
+language: "ta"
+data:
+  - sentences:
+      - "[<weather_now>] {name}[(<weather_loc>|<weather_gen>)] [<weather_now>] <weather_word> [<weather_now>] <weather_ask>"
+      - "[<weather_now>] <weather_word> {name}[<weather_loc>] [<weather_now>] <weather_ask>"
+    example: "சென்னையில் வானிலை எப்படி இருக்கு"
+    name_domains:
+      - "weather"
+    response: "default"
