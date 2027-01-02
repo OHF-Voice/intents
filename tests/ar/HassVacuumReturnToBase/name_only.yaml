@@ -6,11 +6,22 @@ entities:
   - name: المكنسة
     domain: vacuum
     state: idle
+  - name: روبو
+    domain: vacuum
+    state: idle
 tests:
   - sentences:
       - أطفئ المكنسة
       - اعد المكنسة الى الشاحن
       - اذهبي ايتها المكنسة الى القاعدة
+      - رجع المكنسة للشاحن
+      - رد المكنسة لبلاصتها
+      - رجع المكنسة للقاعدة
     slots:
       name: المكنسة
+    response: يتم العودة
+  - sentences:
+      - رد روبو لبلاصتو
+    slots:
+      name: روبو
     response: يتم العودة
