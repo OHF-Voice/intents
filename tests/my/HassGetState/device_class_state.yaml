@@ -1,0 +1,33 @@
+language: my
+entities:
+  - name: Living Room Window
+    domain: cover
+    state: open
+    attributes:
+      device_class: window
+  - name: Bedroom Window
+    domain: cover
+    state: closed
+    attributes:
+      device_class: window
+tests:
+  - sentences: []
+    slots:
+      device_class: window
+      state: open
+    response: Yes, Living Room Window
+  - sentences: []
+    slots:
+      device_class: window
+      state: closed
+    response: No, Living Room Window is not closed
+  - sentences: []
+    slots:
+      device_class: window
+      state: open
+    response: Living Room Window
+  - sentences: []
+    slots:
+      device_class: window
+      state: open
+    response: "1"

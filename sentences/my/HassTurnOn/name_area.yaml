@@ -1,0 +1,61 @@
+# HassTurnOn - name_area
+# example: မီးဖိုချောင် ထဲက မျက်နှာကြက်မီး ဖွင့်ပါ
+# slots:
+# - {name}
+# - {area}
+
+language: my
+data:
+  # on-able domains
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (ဖွင့်|ဖွင့်ပါ|ဖွင့်ပေး|ဖွင့်ပေးပါ|ဖွင့်လိုက်ပါ)"
+      - "{area} {name} [ကို] (ဖွင့်|ဖွင့်ပါ|ဖွင့်ပေး|ဖွင့်ပေးပါ|ဖွင့်လိုက်ပါ)"
+    example: "မီးဖိုချောင် ထဲက မျက်နှာကြက်မီး ဖွင့်ပါ"
+    name_domains: default
+    response: default
+
+  # lights named with a trailing "light(s)/lamp(s)" word
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} (မီး|မီးလုံး|မီးအိမ်) [ကို] (ဖွင့်|ဖွင့်ပါ|ဖွင့်ပေး|ဖွင့်ပေးပါ|ဖွင့်လိုက်ပါ)"
+      - "{area} {name} (မီး|မီးလုံး|မီးအိမ်) [ကို] (ဖွင့်|ဖွင့်ပါ|ဖွင့်ပေး|ဖွင့်ပေးပါ|ဖွင့်လိုက်ပါ)"
+    example: "မီးဖိုချောင် ထဲက စားပွဲတင် မီး ဖွင့်ပါ"
+    name_domains:
+      - light
+    response: default
+
+  # covers
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (ဖွင့်|ဖွင့်ပါ|ဖွင့်ပေး|ဖွင့်ပေးပါ|ဖွင့်လိုက်ပါ)"
+    example: "ဧည့်ခန်း ထဲက လိုက်ကာ ဖွင့်ပါ"
+    name_domains:
+      - cover
+    response: cover
+
+  # valves
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (ဖွင့်|ဖွင့်ပါ|ဖွင့်ပေး|ဖွင့်ပေးပါ|ဖွင့်လိုက်ပါ)"
+    example: "မီးဖိုချောင် ထဲက ရေဘုံဘိုင် ဖွင့်ပါ"
+    name_domains:
+      - valve
+    response: valve
+
+  # locks
+  - sentences:
+      - "{area} (ထဲက|မှာရှိတဲ့|က|ရှိ) {name} [ကို] (သော့ခတ်|သော့ခတ်ပါ|သော့ခတ်ပေးပါ|လော့ချပါ)"
+    example: "မီးဖိုချောင် ထဲက အိမ်ရှေ့တံခါး သော့ခတ်ပါ"
+    name_domains:
+      - lock
+    response: lock
+
+  # Speech-to-Phrase: lean subset of the blocks above.
+  - sentences:
+      - "{area} ထဲက {name} ဖွင့်ပါ"
+      - "{area} {name} ဖွင့်ပါ"
+    name_domains:
+      - light
+      - switch
+      - fan
+      - media_player
+      - input_boolean
+    response: default
+    speech_to_phrase: true
