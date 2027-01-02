@@ -16,9 +16,26 @@ data:
     name_domains:
       - "media_player"
     response: "default"
+  # Only comparatives after mach/stell: "zu laut" and "zu leise" describe complaints.
+  - sentences:
+      - "(mach[e]|stell[e]) [<artikel_bestimmt> ]{name} [(etwas|ein bisschen|ein wenig) ]lauter"
+    slots:
+      volume_step: up
+    example: "stell den TV etwas lauter"
+    name_domains:
+      - "media_player"
+    response: "default"
+  - sentences:
+      - "(mach[e]|stell[e]) [<artikel_bestimmt> ]{name} [(etwas|ein bisschen|ein wenig) ]leiser"
+    slots:
+      volume_step: down
+    example: "mach den Fernseher leiser"
+    name_domains:
+      - "media_player"
+    response: "default"
   # by a percentage (up)
   - sentences:
-      - "[<artikel_bestimmt> ]{name}[ um] {volume_step_up:volume_step}[%| Prozent] lauter"
+      - "[(mach[e]|stell[e]) ][<artikel_bestimmt> ]{name}[ um] {volume_step_up:volume_step}[%| Prozent] lauter"
       - "erhöhe die lautstärke[ der Musik] <von_dem> [<artikel_bestimmt> ]{name}[ um] {volume_step_up:volume_step}[%| Prozent]"
       - "[die ]lautstärke[ der Musik] <von_dem> [<artikel_bestimmt> ]{name}[ um] {volume_step_up:volume_step}[%| Prozent] (lauter|erhöhen|[her]aufdrehen)"
       - "dreh[e] die lautstärke[ der Musik] <von_dem> [<artikel_bestimmt> ]{name}[ um] {volume_step_up:volume_step}[%| Prozent] ([he]rauf|auf)"
@@ -28,7 +45,7 @@ data:
     response: "default"
   # by a percentage (down)
   - sentences:
-      - "[<artikel_bestimmt> ]{name}[ um] {volume_step_down:volume_step}[%| Prozent] leiser"
+      - "[(mach[e]|stell[e]) ][<artikel_bestimmt> ]{name}[ um] {volume_step_down:volume_step}[%| Prozent] leiser"
       - "(verringere|reduziere|senke) die lautstärke[ der Musik] <von_dem> [<artikel_bestimmt> ]{name}[ um] {volume_step_down:volume_step}[%| Prozent]"
       - "[die ]lautstärke[ der Musik] <von_dem> [<artikel_bestimmt> ]{name}[ um] {volume_step_down:volume_step}[%| Prozent] (leiser|verringern|reduzieren|[ab]senken|[he]runterdrehen)"
       - "dreh[e] die lautstärke[ der Musik] <von_dem> [<artikel_bestimmt> ]{name}[ um] {volume_step_down:volume_step}[%| Prozent] [he]runter"
