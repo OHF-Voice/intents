@@ -1,0 +1,20 @@
+---
+# HassListAddItem - name_item
+# example: வேலை லிஸ்ட்ல துணி துவைக்கணும் சேர்
+# slots:
+# - {item}
+# - {name}
+
+language: "ta"
+data:
+  - sentences:
+      - "[<list_add_my>] {name} <list_add_to> {todo_list_item:item}[<list_add_item_end>] <list_add_verb>"
+      - "[<list_add_my>] {name}<list_add_name_end> {todo_list_item:item}[<list_add_item_end>] <list_add_verb>"
+      - "{todo_list_item:item}[<list_add_item_end>] [<list_add_my>] {name} <list_add_to> <list_add_verb>"
+      - "{todo_list_item:item}[<list_add_item_end>] [<list_add_my>] {name}<list_add_name_end> <list_add_verb>"
+      # English sentence as Tamil speech recognition writes it
+      - "ஆட் {todo_list_item:item} (டு|டூ) [மை|த|தி] {name} [லிஸ்ட்]"
+    example: "வேலை லிஸ்ட்ல துணி துவைக்கணும் சேர்"
+    name_domains:
+      - "todo"
+    response: "item_added"
