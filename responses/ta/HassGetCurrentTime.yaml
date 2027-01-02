@@ -2,11 +2,8 @@ language: ta
 responses:
   intents:
     HassGetCurrentTime:
-      default: "TODO: {% set minute_str = '{0:02d}'.format(slots.time.minute) %}
-
-        {% if slots.time.hour == 0: %} 12:{{ minute_str }} AM {% elif slots.time.hour
-        < 12: %} {{ slots.time.hour }}:{{ minute_str }} AM {% elif slots.time.hour
-        == 12: %} 12:{{ minute_str }} PM {% else: %} {{ slots.time.hour - 12 }}:{{
-        minute_str }} PM {% endif %}
-
-        "
+      default: >
+        {% set h = slots.time.hour %}
+        {% set m = slots.time.minute %}
+        {% if 4 <= h < 12 %}காலை{% elif 12 <= h < 16 %}மதியம்{% elif 16 <= h < 19 %}மாலை{% else %}இரவு{% endif %}
+        {{ h % 12 or 12 }} மணி{% if m %} {{ m }} நிமிடம்{% endif %}
