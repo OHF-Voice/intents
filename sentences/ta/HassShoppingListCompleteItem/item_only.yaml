@@ -1,0 +1,16 @@
+---
+# HassShoppingListCompleteItem - item_only
+# example: ஷாப்பிங் லிஸ்ட்ல இருந்து பால் எடுத்துடு
+# slots: {item}
+
+language: "ta"
+data:
+  - sentences:
+      - "[<shopping_list_done_my>] [<shopping_list_done_shop>] (<shopping_list_done_from>|<shopping_list_done_in>) {shopping_list_item:item}[<shopping_list_done_acc>] <shopping_list_done_verb>"
+      # item first needs "shopping/grocery" or "from", otherwise a sentence without
+      # an item would take "ஷாப்பிங்" as the item
+      - "{shopping_list_item:item}[<shopping_list_done_acc>] [<shopping_list_done_my>] (<shopping_list_done_shop> <shopping_list_done_in>|[<shopping_list_done_shop>] <shopping_list_done_from>) <shopping_list_done_verb>"
+      # English sentence as Tamil speech recognition writes it
+      - "(ரிமூவ்|டெலீட்|செக் ஆஃப்) {shopping_list_item:item} (ஃப்ரம்|பிரம்) [மை|த|தி] ஷாப்பிங் லிஸ்ட்"
+    example: "ஷாப்பிங் லிஸ்ட்ல இருந்து பால் எடுத்துடு"
+    response: "item_completed"
