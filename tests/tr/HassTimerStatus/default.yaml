@@ -1,0 +1,41 @@
+---
+# HassTimerStatus - default
+
+language: "tr"
+timers:
+  - is_active: true
+    total_seconds_left: 300
+    rounded_hours_left: 0
+    rounded_minutes_left: 5
+    rounded_seconds_left: 0
+    start_minutes: 5
+tests:
+  - sentences:
+      - "zamanlayıcı durumu"
+      - "sayaç durumu"
+      - "zamanlayıcının durumu ne"
+      - "sayacın durumu nedir"
+      - "zamanlayıcıda ne kadar süre kaldı"
+      - "sayaçta ne kadar zaman kaldı"
+      - "zamanlayıcının bitmesine ne kadar var"
+      - "sayacın bitmesine ne kadar kaldı"
+    response: "5 dakika kaldı."
+
+  # Birden çok isimsiz zamanlayıcı: en erken bitecek olan
+  # iyelik eki almadan anlatılır ("5 dakikalık zamanlayıcı").
+  - sentences:
+      - "sayacın durumu ne"
+    timers:
+      - is_active: true
+        total_seconds_left: 180
+        rounded_hours_left: 0
+        rounded_minutes_left: 3
+        rounded_seconds_left: 0
+        start_minutes: 5
+      - is_active: true
+        total_seconds_left: 600
+        rounded_hours_left: 0
+        rounded_minutes_left: 10
+        rounded_seconds_left: 0
+        start_minutes: 10
+    response: "2 çalışan zamanlayıcı var. 3 dakika kaldı. En erken bitecek olan 5 dakikalık zamanlayıcı."

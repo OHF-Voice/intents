@@ -1,0 +1,29 @@
+---
+# HassTimerStatus - minutes_only
+
+language: "tr"
+timers:
+  - is_active: true
+    total_seconds_left: 180
+    rounded_hours_left: 0
+    rounded_minutes_left: 3
+    rounded_seconds_left: 0
+    start_minutes: 5
+tests:
+  - sentences:
+      - "5 dakikalık zamanlayıcı durumu"
+      - "5 dakikalık zamanlayıcının durumu ne"
+      - "5 dakikalık sayaçta ne kadar süre kaldı"
+      - "5 dakikalık zamanlayıcının bitmesine ne kadar var"
+    slots:
+      start_minutes: 5
+    response: "3 dakika kaldı."
+
+  - sentences:
+      - "yarım saatlik zamanlayıcı durumu"
+      - "yarım saatlik zamanlayıcının durumu ne"
+      - "yarım saatlik zamanlayıcıda ne kadar süre kaldı"
+      - "yarım saatlik zamanlayıcının bitmesine ne kadar var"
+    slots:
+      start_minutes: 30
+    response: "3 dakika kaldı."

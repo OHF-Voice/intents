@@ -1,0 +1,25 @@
+---
+# HassTimerStatus - area_only
+
+language: "tr"
+areas:
+  - name: "Mutfak"
+timers:
+  - is_active: true
+    area: "Mutfak"
+    total_seconds_left: 180
+    rounded_hours_left: 0
+    rounded_minutes_left: 3
+    rounded_seconds_left: 0
+    start_minutes: 5
+tests:
+  - sentences:
+      - "Mutfaktaki zamanlayıcının durumu ne"
+      - "Mutfak zamanlayıcısının durumu nedir"
+      - "Mutfaktaki zamanlayıcıda ne kadar süre kaldı"
+      - "Mutfaktaki sayacın bitmesine ne kadar var"
+      - "Mutfak zamanlayıcısında ne kadar süre kaldı"
+      - "Mutfak sayacının bitmesine ne kadar var"
+    slots:
+      area: "Mutfak"
+    response: "3 dakika kaldı."
